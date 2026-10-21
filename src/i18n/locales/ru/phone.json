@@ -1,0 +1,12 @@
+{
+  "phone": {
+    "country": "Выберите страну для номера телефона",
+    "countryList": "Список стран",
+    "selected": "Изменить страну: ${countryName} (${dialCode})",
+    "noResults": "Результатов нет",
+    "results": "Найдено: {{count}}",
+    "close": "Закрыть",
+    "search": "Поиск страны",
+    "clearSearch": "Очистить поиск"
+  }
+}

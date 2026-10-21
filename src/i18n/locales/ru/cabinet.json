@@ -1,0 +1,62 @@
+{
+  "cabinet": {
+    "bonuses": {
+      "cashback": "Cashback",
+      "invite": "Invite Bonus",
+      "step": "Step Bonus"
+    },
+    "payouts": {
+      "title": "Ожидаемые выплаты",
+      "period": "Период",
+      "expectedIncome": "Ожидаемый доход",
+      "accruedIncome": "Начисленный доход",
+      "allBonuses": "Все бонусы",
+      "giftBonuses": "Подарочные бонусы",
+      "approximately": "≈ {{amount}}",
+      "bonusList": "Бонусы по видам",
+      "branchTurnover": "Оборот <accent>веток</accent>",
+      "left": "Слева",
+      "right": "Справа",
+      "settledNote": "Период закрыт: показаны фактически начисленные бонусы.",
+      "pendingNote": "Период завершён: показан прогноз до окончательного расчёта бонусов.",
+      "activity": "Активность в периоде",
+      "periodVolumes": "Объёмы периода",
+      "yourStatus": "Ваш статус",
+      "balances": "Балансы"
+    },
+    "staff": {
+      "title": "Быстрые ссылки"
+    },
+    "balance": {
+      "current": "Ваш текущий баланс",
+      "gift": "Подарочные: {{amount}}",
+      "actions": "Действия с балансом",
+      "withdraw": "Вывести",
+      "sent": "Отправлено",
+      "received": "Получено",
+      "monthTotals": "Итог за месяц",
+      "transactions": "Транзакции",
+      "noData": "Нет данных"
+    },
+    "orders": {
+      "empty": "Заказов пока нет",
+      "emptyDescription": "Здесь появятся заказы, оформленные в магазине.",
+      "toShop": "Перейти в магазин",
+      "filters": "Фильтры заказов",
+      "all": "Все",
+      "summary": "Сводка",
+      "items": "Состав заказа",
+      "perUnit": "{{points}} за 1 шт."
+    },
+    "tree": {
+      "viewMode": "Вид дерева",
+      "treeView": "Дерево",
+      "listView": "Список"
+    },
+    "settings": {
+      "account": "Аккаунт",
+      "languageDescription": "Язык интерфейса личного кабинета",
+      "logoutDescription": "Завершить сеанс на этом устройстве"
+    }
+  }
+}

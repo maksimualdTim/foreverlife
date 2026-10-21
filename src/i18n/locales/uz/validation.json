@@ -1,0 +1,38 @@
+{
+  "validation": {
+    "required": {
+      "phone": "Telefon raqamingizni kiriting",
+      "password": "Parolingizni kiriting"
+    },
+    "phone": {
+      "invalid": "To‘g‘ri telefon raqamini kiriting"
+    },
+    "signup": {
+      "sponsor": {
+        "required": "Homiyni tanlang"
+      },
+      "firstName": {
+        "required": "Ismingizni kiriting"
+      },
+      "lastName": {
+        "required": "Familiyangizni kiriting"
+      },
+      "phone": {
+        "required": "Telefon raqamingizni kiriting",
+        "invalid": "To‘g‘ri telefon raqamini kiriting"
+      },
+      "password": {
+        "min": "Parol kamida 8 ta belgidan iborat bo‘lishi kerak"
+      },
+      "confirmPassword": {
+        "required": "Parolni tasdiqlang",
+        "mismatch": "Parollar mos kelmaydi"
+      },
+      "agreement": {
+        "required": "Hujjat shartlarini qabul qilishingiz kerak"
+      }
+    },
+    "nameMax": "50 belgidan oshmasin",
+    "passwordMax": "128 belgidan oshmasin"
+  }
+}

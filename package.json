@@ -1,0 +1,44 @@
+{
+  "name": "foreverlife",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@heroui/react": "^3.2.6",
+    "@heroui/styles": "^3.2.6",
+    "@hookform/resolvers": "^5.9.1",
+    "@intl-tel-input/react": "^29.5.3",
+    "i18next": "^26.4.2",
+    "intl-tel-input": "^29.5.3",
+    "lucide-react": "^1.52.0",
+    "next": "16.4.2",
+    "react": "19.3.0",
+    "react-d3-tree": "^3.6.7",
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.89.0",
+    "react-i18next": "^17.0.15",
+    "swr": "^2.5.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.2",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "prettier": "3.9.9",
+    "@playwright/test": "^1.56.0"
+  }
+}

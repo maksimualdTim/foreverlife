@@ -1,0 +1,24 @@
+{
+  "site": {
+    "breadcrumbs": "Навигационная цепочка",
+    "previous": "Предыдущее",
+    "next": "Следующее",
+    "close": "Закрыть",
+    "viewImage": "Открыть изображение {{number}}",
+    "image": "Изображение {{number}}",
+    "video": "Видео {{number}}",
+    "slideCounter": "{{current}} из {{total}}",
+    "outOfStock": "Нет в наличии",
+    "opensInNewTab": "откроется в новой вкладке",
+    "programs": {
+      "periods": "Периодов активности: {{count}}",
+      "price": "Стоимость",
+      "choose": "Выбрать {{program}}"
+    },
+    "business": {
+      "join": "Стать партнёром",
+      "programs": "Программы активности",
+      "about": "Подробнее о компании"
+    }
+  }
+}

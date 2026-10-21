@@ -1,0 +1,40 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+import { useTranslation } from 'react-i18next';
+
+import { FormAlert } from '@/features/auth/components/form-field';
+import SignInForm from '@/features/auth/components/sign-in-form';
+import AuthLayout from '@/layouts/auth-layout';
+
+/**
+ * Sign-in. `?notice=password-reset` is set by the recovery screen after a
+ * successful reset; the notice is presentation state of this page only.
+ */
+export default function LoginPage({ notice }: { notice: string | null }) {
+  const { t } = useTranslation();
+  const [passwordReset] = useState(notice === 'password-reset');
+
+  useEffect(() => {
+    if (notice === null) {
+      return;
+    }
+
+    // Shown once: a reload or a shared link does not repeat it.
+    const url = new URL(window.location.href);
+    url.searchParams.delete('notice');
+    window.history.replaceState(window.history.state, '', url);
+  }, [notice]);
+
+  return (
+    <AuthLayout>
+      <div className="flex w-full flex-col gap-5">
+        {passwordReset && (
+          <FormAlert tone="success">{t('auth.recovery.success')}</FormAlert>
+        )}
+        <SignInForm />
+      </div>
+    </AuthLayout>
+  );
+}

@@ -1,0 +1,39 @@
+{
+  "common": {
+    "language": "Язык",
+    "selectLanguage": "Выберите язык",
+    "months": {
+      "january": "января",
+      "february": "февраля",
+      "march": "марта",
+      "april": "апреля",
+      "may": "мая",
+      "june": "июня",
+      "july": "июля",
+      "august": "августа",
+      "september": "сентября",
+      "october": "октября",
+      "november": "ноября",
+      "december": "декабря"
+    },
+    "standaloneMonths": {
+      "january": "Январь",
+      "february": "Февраль",
+      "march": "Март",
+      "april": "Апрель",
+      "may": "Май",
+      "june": "Июнь",
+      "july": "Июль",
+      "august": "Август",
+      "september": "Сентябрь",
+      "october": "Октябрь",
+      "november": "Ноябрь",
+      "december": "Декабрь"
+    },
+    "forbidden": {
+      "title": "Нет доступа",
+      "description": "У вашей учётной записи нет прав на этот раздел.",
+      "office": "В кабинет"
+    }
+  }
+}

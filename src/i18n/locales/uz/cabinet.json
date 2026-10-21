@@ -1,0 +1,62 @@
+{
+  "cabinet": {
+    "bonuses": {
+      "cashback": "Cashback",
+      "invite": "Invite Bonus",
+      "step": "Step Bonus"
+    },
+    "payouts": {
+      "title": "Kutilayotgan to‘lovlar",
+      "period": "Davr",
+      "expectedIncome": "Kutilayotgan daromad",
+      "accruedIncome": "Hisoblangan daromad",
+      "allBonuses": "Barcha bonuslar",
+      "giftBonuses": "Sovg‘a bonuslari",
+      "approximately": "≈ {{amount}}",
+      "bonusList": "Bonuslar turlari bo‘yicha",
+      "branchTurnover": "<accent>Tarmoqlar</accent> aylanmasi",
+      "left": "Chapda",
+      "right": "O‘ngda",
+      "settledNote": "Davr yopilgan: haqiqatda hisoblangan bonuslar ko‘rsatilgan.",
+      "pendingNote": "Davr tugagan: bonuslar yakuniy hisoblanguncha prognoz ko‘rsatilgan.",
+      "activity": "Davrdagi faollik",
+      "periodVolumes": "Davr hajmlari",
+      "yourStatus": "Sizning maqomingiz",
+      "balances": "Balanslar"
+    },
+    "staff": {
+      "title": "Tezkor havolalar"
+    },
+    "balance": {
+      "current": "Joriy balansingiz",
+      "gift": "Sovg‘a: {{amount}}",
+      "actions": "Balans bilan amallar",
+      "withdraw": "Yechib olish",
+      "sent": "Yuborilgan",
+      "received": "Qabul qilingan",
+      "monthTotals": "Oy yakuni",
+      "transactions": "Tranzaksiyalar",
+      "noData": "Ma’lumot yo‘q"
+    },
+    "orders": {
+      "empty": "Hozircha buyurtmalar yo‘q",
+      "emptyDescription": "Do‘konda rasmiylashtirilgan buyurtmalar shu yerda paydo bo‘ladi.",
+      "toShop": "Do‘konga o‘tish",
+      "filters": "Buyurtmalar filtrlari",
+      "all": "Barchasi",
+      "summary": "Umumiy ma’lumot",
+      "items": "Buyurtma tarkibi",
+      "perUnit": "1 dona uchun {{points}}"
+    },
+    "tree": {
+      "viewMode": "Daraxt ko‘rinishi",
+      "treeView": "Daraxt",
+      "listView": "Ro‘yxat"
+    },
+    "settings": {
+      "account": "Hisob",
+      "languageDescription": "Shaxsiy kabinet interfeysi tili",
+      "logoutDescription": "Ushbu qurilmadagi seansni yakunlash"
+    }
+  }
+}

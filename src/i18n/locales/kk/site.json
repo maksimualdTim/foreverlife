@@ -1,0 +1,24 @@
+{
+  "site": {
+    "breadcrumbs": "Навигация тізбегі",
+    "previous": "Алдыңғы",
+    "next": "Келесі",
+    "close": "Жабу",
+    "viewImage": "{{number}}-суретті ашу",
+    "image": "{{number}}-сурет",
+    "video": "{{number}}-бейне",
+    "slideCounter": "{{total}} ішінен {{current}}",
+    "outOfStock": "Қолжетімді емес",
+    "opensInNewTab": "жаңа қойындыда ашылады",
+    "programs": {
+      "periods": "Белсенділік кезеңдері: {{count}}",
+      "price": "Құны",
+      "choose": "{{program}} таңдау"
+    },
+    "business": {
+      "join": "Серіктес болу",
+      "programs": "Белсенділік бағдарламалары",
+      "about": "Компания туралы толығырақ"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "shell": {
+    "skipToContent": "Asosiy mazmunga o‘tish",
+    "home": "Forever Life bosh sahifasi",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "menu": "Menyu",
+    "mainNavigation": "Asosiy navigatsiya",
+    "cart": "Savat",
+    "cartWithCount": "Savat, mahsulotlar: {{count}}",
+    "profile": "Shaxsiy kabinet",
+    "signIn": "Kirish",
+    "signOut": "Chiqish",
+    "signingOut": "Chiqilmoqda…",
+    "soon": "Tez orada",
+    "language": "Til",
+    "chooseLanguage": "Tilni tanlash",
+    "region": "Hudud",
+    "chooseRegion": "Hududni tanlash",
+    "back": "Orqaga",
+    "tabs": {
+      "payouts": "To‘lovlar",
+      "balance": "Balans",
+      "shop": "Do‘kon",
+      "tree": "Daraxt",
+      "settings": "Sozlamalar"
+    },
+    "sections": {
+      "site": "Sayt",
+      "office": "Shaxsiy kabinet",
+      "extra": "Qo‘shimcha"
+    },
+    "site": {
+      "home": "Bosh sahifa",
+      "catalog": "Mahsulotlar katalogi",
+      "about": "Kompaniya haqida",
+      "business": "ForeverLife bilan biznes",
+      "team": "Bizning jamoa",
+      "contacts": "Kontaktlar"
+    },
+    "office": {
+      "status": "Mening statusim",
+      "verification": "Verifikatsiya",
+      "orders": "Buyurtmalar tarixi",
+      "withdrawals": "Pul yechish arizalari",
+      "partners": "Shaxsiy hamkorlar"
+    },
+    "regions": {
+      "UZ": "O‘zbekiston",
+      "KZ": "Qozog‘iston"
+    },
+    "currencies": {
+      "UZS": "so‘m",
+      "KZT": "tenge"
+    },
+    "units": {
+      "conventional": "sh.b.",
+      "points": "B"
+    },
+    "footer": {
+      "rights": "Barcha huquqlar himoyalangan",
+      "company": "Forever Life FZ-LLC",
+      "products": "Mahsulotlar",
+      "parfume": "Parfyumeriya",
+      "selfCare": "Parvarish",
+      "blog": "Yangiliklar",
+      "register": "Ro‘yxatdan o‘tish",
+      "cabinet": "Shaxsiy kabinet"
+    }
+  }
+}

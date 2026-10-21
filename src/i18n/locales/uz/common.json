@@ -1,0 +1,39 @@
+{
+  "common": {
+    "language": "Til",
+    "selectLanguage": "Tilni tanlang",
+    "months": {
+      "january": "yanvar",
+      "february": "fevral",
+      "march": "mart",
+      "april": "aprel",
+      "may": "may",
+      "june": "iyun",
+      "july": "iyul",
+      "august": "avgust",
+      "september": "sentabr",
+      "october": "oktabr",
+      "november": "noyabr",
+      "december": "dekabr"
+    },
+    "standaloneMonths": {
+      "january": "Yanvar",
+      "february": "Fevral",
+      "march": "Mart",
+      "april": "Aprel",
+      "may": "May",
+      "june": "Iyun",
+      "july": "Iyul",
+      "august": "Avgust",
+      "september": "Sentabr",
+      "october": "Oktabr",
+      "november": "Noyabr",
+      "december": "Dekabr"
+    },
+    "forbidden": {
+      "title": "Ruxsat yo‘q",
+      "description": "Hisobingizda ushbu bo‘limga kirish huquqi yo‘q.",
+      "office": "Kabinetga"
+    }
+  }
+}

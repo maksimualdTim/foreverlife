@@ -1,0 +1,12 @@
+{
+  "phone": {
+    "country": "Телефон нөмірі үшін елді таңдаңыз",
+    "countryList": "Елдер тізімі",
+    "selected": "Елді өзгерту: ${countryName} (${dialCode})",
+    "noResults": "Нәтиже жоқ",
+    "results": "Табылды: {{count}}",
+    "close": "Жабу",
+    "search": "Елді іздеу",
+    "clearSearch": "Іздеуді тазалау"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "shell": {
+    "skipToContent": "Перейти к содержимому",
+    "home": "Главная страница Forever Life",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню",
+    "menu": "Меню",
+    "mainNavigation": "Основная навигация",
+    "cart": "Корзина",
+    "cartWithCount": "Корзина, товаров: {{count}}",
+    "profile": "Личный кабинет",
+    "signIn": "Войти",
+    "signOut": "Выйти",
+    "signingOut": "Выходим…",
+    "soon": "Скоро",
+    "language": "Язык",
+    "chooseLanguage": "Выбор языка",
+    "region": "Регион",
+    "chooseRegion": "Выбор региона",
+    "back": "Назад",
+    "tabs": {
+      "payouts": "Выплаты",
+      "balance": "Баланс",
+      "shop": "Магазин",
+      "tree": "Дерево",
+      "settings": "Настройки"
+    },
+    "sections": {
+      "site": "Сайт",
+      "office": "Личный кабинет",
+      "extra": "Дополнительно"
+    },
+    "site": {
+      "home": "Главная",
+      "catalog": "Каталог продукции",
+      "about": "О компании",
+      "business": "Бизнес с ForeverLife",
+      "team": "Наша команда",
+      "contacts": "Контакты"
+    },
+    "office": {
+      "status": "Мой статус",
+      "verification": "Верификация",
+      "orders": "История заказов",
+      "withdrawals": "Заявки на вывод",
+      "partners": "Личные партнёры"
+    },
+    "regions": {
+      "UZ": "Узбекистан",
+      "KZ": "Казахстан"
+    },
+    "currencies": {
+      "UZS": "сум",
+      "KZT": "тг"
+    },
+    "units": {
+      "conventional": "у.е.",
+      "points": "Б"
+    },
+    "footer": {
+      "rights": "Все права защищены",
+      "company": "Forever Life FZ-LLC",
+      "products": "Продукция",
+      "parfume": "Парфюмерия",
+      "selfCare": "Уход",
+      "blog": "Новости",
+      "register": "Регистрация",
+      "cabinet": "Личный кабинет"
+    }
+  }
+}

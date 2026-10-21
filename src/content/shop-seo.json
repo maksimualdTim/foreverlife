@@ -1,0 +1,26 @@
+{
+  "ru": {
+    "shopTitle": "Магазин",
+    "shopDescription": "Программы активности PRO и ELITE, парфюмерия и уходовая косметика Forever Life. Цены в валюте вашей страны.",
+    "searchTitle": "Поиск: :query",
+    "categoryDescription": ":name Forever Life: описания, состав и цены в валюте вашей страны.",
+    "programTitle": "Программа :name",
+    "programDescription": "Программа :name: готовые наборы на :points Б и :months мес. активности."
+  },
+  "uz": {
+    "shopTitle": "Do‘kon",
+    "shopDescription": "PRO va ELITE faollik dasturlari, Forever Life parfyumeriyasi va parvarish kosmetikasi. Narxlar davlatingiz valyutasida.",
+    "searchTitle": "Qidiruv: :query",
+    "categoryDescription": "Forever Life :name: tavsif, tarkib va davlatingiz valyutasidagi narxlar.",
+    "programTitle": ":name dasturi",
+    "programDescription": ":name dasturi: :points B va :months oylik faollik uchun tayyor to‘plamlar."
+  },
+  "kk": {
+    "shopTitle": "Дүкен",
+    "shopDescription": "PRO және ELITE белсенділік бағдарламалары, Forever Life парфюмериясы мен күтім косметикасы. Бағалар еліңіздің валютасында.",
+    "searchTitle": "Іздеу: :query",
+    "categoryDescription": "Forever Life :name: сипаттамасы, құрамы және еліңіздің валютасындағы бағалар.",
+    "programTitle": ":name бағдарламасы",
+    "programDescription": ":name бағдарламасы: :points Б және :months ай белсенділікке арналған дайын жиынтықтар."
+  }
+}

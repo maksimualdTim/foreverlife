@@ -1,0 +1,15 @@
+{
+  "maintenance": {
+    "title": "Texnik xizmat",
+    "eyebrow": "Texnik ishlar",
+    "heading": "Sayt vaqtincha ishlamayapti",
+    "description": "Kabinet ishonchli ishlashi uchun tizimga texnik xizmat ko‘rsatmoqdamiz. Iltimos, keyinroq qayta urinib ko‘ring.",
+    "messageTitle": "Jamoamizdan xabar",
+    "safeTitle": "Hisobingiz va ma’lumotlaringiz xavfsiz",
+    "safeDescription": "Ishlar faqat kabinetga kirishga ta’sir qiladi. Hisobingiz ma’lumotlari saqlangan.",
+    "retry": "Kirishni tekshirish",
+    "illustrationLabel": "Texnik xizmat tasviri",
+    "systemCare": "Tizimga texnik xizmat ko‘rsatilmoqda",
+    "footer": "Sabringiz uchun rahmat"
+  }
+}

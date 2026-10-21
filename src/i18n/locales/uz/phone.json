@@ -1,0 +1,12 @@
+{
+  "phone": {
+    "country": "Telefon raqami uchun mamlakatni tanlang",
+    "countryList": "Mamlakatlar ro‘yxati",
+    "selected": "Mamlakatni o‘zgartirish: ${countryName} (${dialCode})",
+    "noResults": "Natija yo‘q",
+    "results": "Topildi: {{count}}",
+    "close": "Yopish",
+    "search": "Mamlakatni qidirish",
+    "clearSearch": "Qidiruvni tozalash"
+  }
+}

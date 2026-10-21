@@ -1,0 +1,350 @@
+{
+  "nav": {
+    "parfume": "Parfyumeriya",
+    "self-care": "Shaxsiy parvarish",
+    "home": "Bosh sahifa",
+    "about": "Kompaniya haqida",
+    "catalog": "Do‘kon",
+    "team": "Forever Life olami",
+    "blog": "Yangiliklar",
+    "contacts": "Aloqa",
+    "office": "Hamkor kabineti",
+    "menu": "Menyu",
+    "language": "Til",
+    "skip": "Asosiy mazmunga o‘tish"
+  },
+  "types": {
+    "packages": "Dastur paketlari",
+    "perfumery": "Parfyumeriya",
+    "cosmetics": "Shaxsiy parvarish"
+  },
+  "home": {
+    "title": "Baxt hamma narsadan ustun",
+    "description": "Forever Life bilan tanishing: atirlar va teri parvarishi to‘plamlari, jamoa, tadbirlar va hamkorlar uchun imkoniyatlar.",
+    "eyebrow": "Parfyumeriya · Parvarish · Hamjamiyat",
+    "hero": "Baxt\nhamma narsadan ustun.",
+    "intro": "Tabiiylik. Nafislik. Samaradorlik. Forever Life atirlar va parvarish to‘plamlari.",
+    "collections": "O‘ziga g‘amxo‘rlik san’ati",
+    "collections_text": "Parfyumeriya va parvarish — kundalik odatingizning ikki qirrasi.",
+    "featured": "To‘plamni kashf eting",
+    "team": "Kuchli jamoa.\nKatta imkoniyatlar.",
+    "team_text": "Kuchli va maqsadga intiluvchi insonlar hamjamiyati. O‘sish, harakat va haqiqiy natijalar. Odamlarni birlashtiradigan va imkoniyatlar ochadigan biznes.",
+    "partners": "O‘sish. Erkinlik. Qo‘llab-quvvatlash.",
+    "partners_text": "Forever Life bilan erkinlik va rivojlanish yo‘lini tanlagan har bir inson bilan faxrlanamiz.",
+    "process": "Boshlash oson. Birga o‘samiz.",
+    "process_text": "Bizda kirish uchun murakkab to‘siqlar va katta ko‘rsatmalar yo‘q. Hammasi oson boshlashingiz va tez tushunishingiz uchun tuzilgan.",
+    "news": "Tadbirlar va yangiliklar",
+    "partners_stat": "hamkor biz bilan",
+    "regions_stat": "faoliyat hududi",
+    "founded_stat": "tashkil etilgan yil"
+  },
+  "category_descriptions": {
+    "perfumery": "Forever Life by Seluz to‘plamidagi 12 atir: ayollar, erkaklar va uniseks kompozitsiyalar. Katalogda notalar piramidasi, tarkib va xususiyatlarni o‘rganing.",
+    "cosmetics": "Terini parvarish qilish uchun 9 Forever Life vositasi: tozalash, namlantirish, kunduzgi va tungi parvarish. Tavsiflar, INCI tarkibi va mahsulot sertifikatlari."
+  },
+  "discover": "Katalogni ochish",
+  "certificate": ":number-sertifikatni ochish (PDF)",
+  "not_found": "Sahifa topilmadi",
+  "not_found_description": "Manzil o‘zgargan bo‘lishi mumkin. Bosh sahifaga qayting yoki Forever Life katalogini oching.",
+  "footer": {
+    "line": "Baxt hamma narsadan ustun.",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "headquarters": "Bosh qarorgoh",
+    "dubai": "BAA, Dubay",
+    "offices": "Vakolatxonalar",
+    "tashkent": "O‘zbekiston — Toshkent",
+    "almaty": "Qozog‘iston — Olmaota"
+  },
+  "steps": [
+    {
+      "title": "Oson boshlash",
+      "text": "Bir qadam — va siz tizimdasiz. Birinchi kundanoq hammasi tushunarli."
+    },
+    {
+      "title": "Tayyor vositalar",
+      "text": "Samarali ishlash uchun vositalar va materiallarni darhol olasiz."
+    },
+    {
+      "title": "Jamoa ko‘magi",
+      "text": "Siz yolg‘iz emassiz. Atrofingizda hamfikrlar hamjamiyati bor."
+    },
+    {
+      "title": "Harakat erkinligi",
+      "text": "O‘z sur’atingizda ishlaysiz. Biz majburlamaymiz, ilhomlantiramiz."
+    },
+    {
+      "title": "O‘sish va imkoniyatlar",
+      "text": "Har kuni yangiliklarni o‘rganib, Forever Life bilan birga o‘sasiz."
+    }
+  ],
+  "founders": [
+    {
+      "name": "Gulandom Jumayeva",
+      "role": "Forever Life kompaniyasi asoschisi",
+      "quote": "Har kim qo‘rquv va cheklovlarsiz yaxshiroq hayotga loyiq. Biz bu yo‘lni hamma uchun ochdik."
+    },
+    {
+      "name": "Shohida Saidova",
+      "role": "Asoschilar kengashi a’zosi",
+      "quote": "Boshlash uchun mukammal bo‘lish shart emas. Ammo yo‘ldan qaytmaslik uchun dadil bo‘lish muhim."
+    },
+    {
+      "name": "Islambek Rixsiyev",
+      "role": "Asoschilar kengashi a’zosi",
+      "quote": "Tartibsiz dunyoda biz tizimlilik, halollik va o‘zimiz bo‘lish erkinligini tanladik."
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Malika Yunusova",
+      "quote": "Forever Life’ga kelganimda, uddalay olishimga ishonchim yo‘q edi. Ammo yarim yildan keyin oldingi ishimdagidan ko‘proq daromad ola boshladim. Asosiysi, tizim shaffof va doimo qo‘llab-quvvatlash bor."
+    },
+    {
+      "name": "Azamat Nurmetov",
+      "quote": "Oldin ikki joyda ishlardim, baribir yetmasdi. Forever Life’da natija o‘zingizga bog‘liq bo‘lgan tizimni ko‘rdim. Hozir barqaror daromad olaman va shaxs sifatida rivojlanaman."
+    },
+    {
+      "name": "Feruza Karimova",
+      "quote": "Bu yerda hammasi halol ekanligi yoqdi. Odamlar tajriba ulashadi, yordam beradi. Jamoamiz haqiqiy oila. Eng asosiysi, haqiqiy o‘sishni ko‘ryapman va ilgari o‘ylamagan maqsadlarim paydo bo‘ldi."
+    },
+    {
+      "name": "Gulnora Safarova",
+      "quote": "Forever Life’dagi ishni uch farzand tarbiyasi bilan birga olib boraman. Bu men uchun shunchaki daromad emas, o‘z ishimni qurish va oilam yonida bo‘lish imkoniyati. Bunday imkoniyat uchun juda minnatdorman."
+    }
+  ],
+  "pages": {
+    "about": {
+      "title": "Forever Life kompaniyasi haqida",
+      "description": "Forever Life FZ-LLC: parfyumeriya, shaxsiy parvarish va hamkorlar hamjamiyati. Kompaniya asoschilari va vakolatxonalari.",
+      "intro": "Erkinlik sari yo‘lingiz. Baxt hamma narsadan ustun!",
+      "sections": [
+        {
+          "title": "Biz kimmiz?",
+          "text": "Forever Life FZ-LLC. Bosh qarorgoh — BAA, Dubay. Vakolatxonalar — O‘zbekiston, Toshkent; Qozog‘iston, Olmaota. Kompaniya 2024-yilda tashkil etilgan."
+        },
+        {
+          "title": "Qadriyat yaratamiz",
+          "text": "Biz uni har kuni yaratamiz. Mahsulotlarimiz bilan. Falsafamiz bilan. Jamoamiz bilan."
+        }
+      ]
+    },
+    "parfume": {
+      "title": "Forever Life by Seluz atirlari",
+      "description": "Forever Life by Seluz atirlar to‘plami. Ayollar, erkaklar va uniseks atirlari, notalar piramidasi, tarkibi va xususiyatlari.",
+      "intro": "Tabiiylik. Nafislik. Samaradorlik.",
+      "sections": [
+        {
+          "title": "SELUZ bilan hamkorlik",
+          "text": "Atirlar ishlab chiqaruvchisi — Seluz Fragrance & Flavor Company, Turkiya. Parfyumeriya kompozitsiyasi — Fransiya. Har bir atirning xususiyatlari, notalari va tarkibi katalogda berilgan."
+        },
+        {
+          "title": "Afzalliklar",
+          "text": "Yuqori turg‘unlik. Noyob kompozitsiyalar. Kundalik va kechki foydalanish uchun mos. Premium toifadagi mahsulotlar uchun maqbul narx."
+        }
+      ]
+    },
+    "self-care": {
+      "title": "Forever Life bilan shaxsiy parvarish",
+      "description": "Forever Life parvarish kosmetikasi: tozalash, namlantirish, kunduzgi va tungi parvarish. INCI tarkiblari va ishlab chiqarish hujjatlari.",
+      "intro": "Tozalash. Namlantirish. Kundalik g‘amxo‘rlik.",
+      "sections": [
+        {
+          "title": "Ishlab chiqarish",
+          "text": "Forever Life parfyumeriya va kosmetika mahsulotlari Guangzhou Baiyunshan Jingxiutang Pharmaceutical Co., Ltd. korxonasida ishlab chiqariladi. Kompaniya 1790-yilda tashkil etilgan va farmatsevtika mahsulotlari, nutrisevtika va kosmetika ishlab chiqarishda 230 yildan ortiq tajribaga ega. Ishlab chiqarish quvvatlari Xitoyning Foshan shahri, Sanshui tumanida joylashgan."
+        },
+        {
+          "title": "Standartlar va sifat nazorati",
+          "text": "GMP standartlari bo‘yicha ishlab chiqarish. ISO 22716 / GMPC sertifikatsiyasi. Ichki sifat nazorati laboratoriyalari. Xomashyo, yarim tayyor va yakuniy mahsulotlarni ko‘p bosqichli tekshirish. HALAL sertifikatsiyasi: xomashyo, ishlab chiqarish jarayonlari va mahsulot tarkibini tekshirish."
+        }
+      ]
+    },
+    "team": {
+      "title": "Forever Life olami",
+      "description": "Forever Life hamjamiyati: sayohatlar, malaka darajalari, tadbirlar va avtobonuslar. Jamoa hikoyalari va fotosuratlari.",
+      "intro": "Kuchli va maqsadga intiluvchi insonlar hamjamiyati. O‘sish, harakat va haqiqiy natijalar. Odamlarni birlashtiradigan va imkoniyatlar ochadigan biznes. Sayohatlar. Malaka darajalari. Tadbirlar. Bonuslar. Forever Life — siz bo‘lishni istaydigan olam.",
+      "sections": [
+        {
+          "title": "Mukofotga aylangan sayohatlar",
+          "text": "Forever Life sayohatlari — faollik, o‘sish va jamoaviy ish uchun mukofot. Kompaniya hamkorlarni turli mamlakatlarga sayohatlar bilan rag‘batlantiradi. Ularda dam olish, muloqot, ta’lim va ilhom uyg‘unlashadi. Bu dunyoni ko‘rish, jamoa ruhini mustahkamlash va yangi maqsadlar uchun kuch olish imkoniyati."
+        },
+        {
+          "title": "Darajalar bo‘yicha o‘sish: yuksalish tizimi",
+          "text": "Forever Life malaka tizimi hamkorlarning bosqichma-bosqich o‘sishi uchun yaratilgan. Har bir yangi daraja ko‘nikmalar, tuzilma va yetakchilik fazilatlarining rivojini aks ettiradi. Malaka darajalari maqom bilan birga kompaniya ichidagi yangi imkoniyatlar, bonuslar va imtiyozlarga yo‘l ochadi."
+        },
+        {
+          "title": "Hamjamiyat quvvati: ta’lim, motivatsiya, tanishuvlar",
+          "text": "Forever Life tadbirlari — ta’lim, motivatsiya va jonli muloqot. Taqdimotlar, treninglar, yirik konferensiyalar va jamoa uchrashuvlari muntazam o‘tkaziladi. Ularda eng yaxshi spikerlar yangiliklar, bilim va ilhom ulashadi. Har bir tadbir o‘sish, yangi tanishuvlar va hamjamiyatni mustahkamlash sari qadamdir."
+        },
+        {
+          "title": "Natijani e’tirof etish: yutuqlar uchun avtobonuslar",
+          "text": "Forever Life’da o‘sish va natijalar e’tiborsiz qolmaydi. Muayyan maqomlarga erishgan hamkorlar kompaniyaning e’tirofi va ishonchi belgisi sifatida avtobonuslar oladilar. Bu oddiy rag‘batdan ko‘proq: Forever Life bilan oldinga harakat, erishilgan daraja va yangi imkoniyatlar ramzi."
+        }
+      ]
+    },
+    "blog": {
+      "title": "Forever Life tadbirlari va yangiliklari",
+      "description": "Forever Life hamjamiyati yangiliklari: ta’lim, tadbirlar va hamkorlar uchun ma’lumotlar.",
+      "intro": "Bizni kuzating va Forever Life yangiliklaridan xabardor bo‘ling.",
+      "sections": []
+    },
+    "contacts": {
+      "title": "Forever Life bilan aloqa",
+      "description": "Forever Life bilan bog‘laning: Telegram @foreveradmin, +998 20 008 55 28, foreverlifepro@gmail.com. Toshkent va Olmaotadagi vakolatxonalar.",
+      "intro": "Savollaringiz bormi? Biz aloqadamiz.",
+      "sections": []
+    }
+  },
+  "experience": {
+    "scroll": "Forever Life olamini kashf eting",
+    "collection": "To‘plam",
+    "explore": "To‘plamni kashf etish",
+    "story": "Brend tarixi",
+    "view_gallery": "Galereyani ochish",
+    "previous": "Oldingi",
+    "next": "Keyingi",
+    "close": "Yopish",
+    "view_image": "Tasvirni ochish",
+    "product_info": "Mahsulot haqida",
+    "bestsellers": "Eng ko‘p sotilganlar",
+    "people": "Ilhom beruvchi insonlar",
+    "all_products": "Barcha mahsulotlar",
+    "community_labels": [
+      "Sayohatlar",
+      "Malakalar",
+      "Tadbirlar",
+      "Avtobonuslar"
+    ],
+    "details": "Har bir tafsilot muhim",
+    "since": "2024-yildan beri birgamiz",
+    "home_headline": ["Baxt", "hamma narsadan", "ustun."],
+    "home_manifesto": "Sevimli mahsulotlar. Birga rivojlanadigan insonlar. O‘zingiz tanlaydigan hayot.",
+    "care_caption": "Har kungi o‘ziga g‘amxo‘rlik odati",
+    "perfume_caption": "Sizning xarakteringiz. Sizning iforingiz.",
+    "founder_caption": "Forever Life asoschilari",
+    "partner_caption": "Hamjamiyatimiz fikrlari",
+    "process_caption": "Bir qadam. Yangi imkoniyatlar.",
+    "about": {
+      "hero": ["Erkinlik sari", "sizning yo‘lingiz."],
+      "intro": "Forever Life — shunchaki biznes emas. Bu hayotning yangi modeli. Tizimning bir qismi bo‘lish yoki o‘z tizimingizni qurishni o‘zingiz tanlaysiz.",
+      "company": "Biz kimmiz?",
+      "company_text": "Biz shunchaki mahsulot sotmaymiz. Minglab insonlar uchun qadriyatlar, rivojlanish va erkinlik hayot tarziga aylanadigan yangi voqelik yaratamiz.",
+      "history": "G‘oyadan hamjamiyatgacha",
+      "history_text": "Forever Life 2024-yilda tashkil etilgan. Shu vaqtdan beri biz g‘oyadan minglab hamkorlarni birlashtirgan xalqaro hamjamiyatgacha bo‘lgan yo‘lni bosib o‘tdik.",
+      "advantages": "Brenddan ham ko‘proq",
+      "advantages_text": "Forever Life — hamjamiyat. Mazmun. O‘zingizni anglash yo‘li. Biz quyidagilarni birlashtirdik:",
+      "values": [
+        "Sevib qolishga arziydigan sifatli mahsulotlar.",
+        "Shaffof va saxiy hamkorlik tizimi.",
+        "Insonni birinchi o‘ringa qo‘yadigan hayot falsafasi."
+      ],
+      "principles": [
+        {
+          "label": "Missiya",
+          "title": "O‘zingiz bo‘lish erkinligi",
+          "text": "Har bir insonga moliyaviy, hissiy va ichki erkinlikka erishishda yordam berish."
+        },
+        {
+          "label": "Ish tamoyili",
+          "title": "Tizim oddiy. iPhone kabi.",
+          "text": "Bir qadam — va siz tizimdasiz. Hammasi tushunarli, hammasi qo‘l ostida. Biz majburlamaymiz. Ilhomlantiramiz. Bizda boshliqlar yo‘q. Bizda hamkorlar bor."
+        },
+        {
+          "label": "Falsafa",
+          "title": "Qadriyat yaratamiz",
+          "text": "Uni har kuni yaratamiz. Mahsulotlarimiz bilan. Falsafamiz bilan. Jamoamiz bilan."
+        }
+      ],
+      "quote": "Baxt — natija emas. Bu yashash tarzi. Forever Life bilan siz chinakamiga yashay boshlaysiz."
+    },
+    "care": {
+      "hero": ["Go‘zallik odati.", "Parvarish ilmi."],
+      "intro": "Forever Life mahsulotlari yuqori sifatli parvarish falsafasi asosida yaratilgan: har bir tarkibiy qism natija uchun xizmat qiladi, har bir qo‘llash esa zavqqa aylanadi.",
+      "manufacturing": "Go‘zallik sifatdan boshlanadi",
+      "manufacturing_label": "Ishlab chiqarish · Xitoy",
+      "manufacturer": "Guangzhou Baiyunshan Jingxiutang Pharmaceutical Co., Ltd.",
+      "manufacturing_text": "Forever Life parfyumeriya va kosmetika mahsulotlari Xitoyning eng qadimiy va yirik farmatsevtika zavodlaridan birida ishlab chiqariladi. Kompaniya 1790-yilda tashkil etilgan bo‘lib, farmatsevtika, nutratsevtika va kosmetika ishlab chiqarishda 230 yildan ortiq tajribaga ega.",
+      "manufacturing_detail": "Ishlab chiqarish quvvatlari Foshan shahrining Sanshui tumanida joylashgan va xalqaro sifat hamda xavfsizlik standartlariga mos keladi. Bugun ushbu zavod Forever Life kompaniyasining ishlab chiqarish hamkori bo‘lib, barqaror sifat, xavfsizlik va xalqaro talablarga muvofiqlikni ta’minlaydi.",
+      "years": "yillik ishlab chiqarish tajribasi",
+      "founded": "ishlab chiqaruvchi tashkil etilgan yil",
+      "location": "Foshan, Xitoy",
+      "standards": "Standartlar va sifat nazorati",
+      "standards_intro": "Xomashyoni qabul qilishdan tayyor mahsulotni sinashgacha. Har bir bosqichda.",
+      "quality": [
+        {
+          "title": "GMP standartlari bo‘yicha ishlab chiqarish",
+          "text": "Reglamentlar, toza hududlar, jarayonlar nazorati, hujjatlashtirilgan tartiblar va barqaror sifat."
+        },
+        {
+          "title": "ISO 22716 / GMPC sertifikati",
+          "text": "Kosmetika ishlab chiqarish standarti: xavfsizlik, kuzatuvchanlik va tizimli sifat nazorati."
+        },
+        {
+          "title": "O‘z laboratoriyalari",
+          "text": "Ichki laboratoriyalar har bir partiyaning xavfsizlik va samaradorlik talablariga muvofiqligini tasdiqlaydi."
+        },
+        {
+          "title": "Ko‘p bosqichli tekshiruv",
+          "text": "Bozorga chiqarishdan oldin xomashyo, yarim tayyor va tayyor mahsulotlar nazoratdan o‘tkaziladi."
+        },
+        {
+          "title": "HALAL sertifikati",
+          "text": "HALAL talablariga muvofiqlikni tasdiqlash: xomashyo, ishlab chiqarish jarayonlari va mahsulot tarkibini tekshirish."
+        }
+      ],
+      "certificates": "Hujjatlar bilan tasdiqlangan sifat",
+      "certificates_intro": "Ishlab chiqaruvchining asl sertifikatlari. Hujjatni to‘liq hajmda ko‘rish uchun oching.",
+      "bestsellers_text": "Essence, Renaissance Toner va Sunset — Forever Life’ning kundalik parvarish uchun asl tanlovidagi vositalar."
+    },
+    "fragrance": {
+      "hero": ["Siz haqingizda", "so‘zlovchi ifor."],
+      "intro": "Xarakter bilan yaratilgan. Faxr bilan taqiladi. Biz shunchaki atir sotmaymiz. Biz yodda qoladigan, har bir kunni o‘zgacha qiladigan ifor yaratamiz.",
+      "partnership": "Ifor san’ati. Hamkorlik kuchi.",
+      "partnership_text": "Forever Life atirlari dunyoning eng yirik ifor ishlab chiqaruvchilaridan biri — Turkiyaning SELUZ zavodida yaratiladi. Kompaniya LVMH va Chanel kabi jahon brendlari bilan ishlaydi. Endi esa biz bilan ham.",
+      "features": [
+        {
+          "title": "Tabiiy moylar",
+          "text": "Sintetik almashtiruvchilarsiz sof ekstraktlar iforning chuqurligi va tabiiyligini yaratadi."
+        },
+        {
+          "title": "Yevropa IFRA standartlari",
+          "text": "Parfyumeriya tarkibiy qismlarining xavfsizligi va sifati bo‘yicha xalqaro sertifikatlash."
+        },
+        {
+          "title": "24 soatgacha saqlanadigan ifor",
+          "text": "Barqaror ifor izi: hid asta-sekin ochilib, teri va kiyimda kun davomida saqlanadi."
+        }
+      ],
+      "bestsellers_text": "Har bir atir zamonaviy va ixcham dizayndagi premium flakonga joylangan.",
+      "advantages": "Kuchli jihatlar",
+      "advantages_items": [
+        "Yuqori barqarorlik",
+        "Noyob kompozitsiyalar",
+        "Kundalik va kechki foydalanish uchun",
+        "Premium mahsulotlar uchun maqbul narx"
+      ]
+    },
+    "team": {
+      "hero": ["Yashash.", "Chinakamiga."],
+      "intro": "Forever Life bilan siz chinakamiga yashay boshlaysiz.",
+      "gallery_hint": "Suratlarni varaqlang, oching va videolarni tomosha qiling."
+    }
+  },
+  "business": {
+    "title": "Forever Life bilan biznes",
+    "description": "Forever Life bilan hamkorlik: PRO va ELITE faollik dasturlari, oson start, jamoa ko‘magi, sayohatlar, malakalar va avtobonuslar.",
+    "programs": "Faollik dasturlari",
+    "opportunities": "E’tirof va imkoniyatlar"
+  },
+  "articles": {
+    "1": {
+      "title": "Afsonaviy intensivning yangi, to‘rtinchi oqimi — Sinxronizatsiya vol.4!",
+      "excerpt": "Intensiv faqat LEADER va undan yuqori maqomdagi hamkorlar uchun. Kutilgan rivojlanish: bu safar yanada jiddiy, chuqur va mazmunli.",
+      "body": "Afsonaviy intensivning yangi, to‘rtinchi oqimi — Sinxronizatsiya vol.4!\nMuhim: intensiv faqat LEADER va undan yuqori maqomdagi hamkorlar uchun. Bu safar yanada jiddiy, chuqur va mazmunli.\nSizni 7 kun davomida kuchli bilimlar, yangi tushunchalar va amaliyot kutmoqda.\nFormat va sanalar\n1–6 fevral — Zoom orqali onlayn.\n7 fevral — Toshkentda jonli intensiv (joyi keyinroq e’lon qilinadi).\nSpikerlar\n1–2–3 fevral\nZuhra Primbetova — Platina\nDildora Rahmonova — Platina\nSaodat Qurbonova — Rubin\n4–5–6 fevral\nMushtariy Zokirova — Izumrud\nShohida Saidova — Forever Life hammuassisi, Izumrud\nIslambek Rixsiyev — Forever Life hammuassisi\nYakun\n7 fevral — Toshkentdagi yakuniy kun mutlaqo yangi formatda. Kutilmagan yangiliklar va syurprizlarga tayyor bo‘ling.\nNarxi: 200.000 so‘m\nRo‘yxatdan o‘tish: @muminzhanov"
+    },
+    "390": {
+      "title": "Forever Life Toshkent ofisining ish jadvali",
+      "excerpt": "Saqlab qo‘ying va hamkorlar bilan ulashing!",
+      "body": "Toshkent ofisida taqdimot o‘tish jadvali\nDushanba–juma va yakshanba: 11:00, 14:00 va 16:00 da taqdimotlar.\nShanba: 11:00 va 16:00 da taqdimotlar; 15:00 da «Muvaffaqiyat sari 5 qadam» treningi.\nJadval 2026-yil 14-fevralda e’lon qilingan tasvir asosida berilgan."
+    }
+  }
+}

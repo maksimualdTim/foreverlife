@@ -1,0 +1,71 @@
+{
+  "shell": {
+    "skipToContent": "Негізгі мазмұнға өту",
+    "home": "Forever Life басты беті",
+    "openMenu": "Мәзірді ашу",
+    "closeMenu": "Мәзірді жабу",
+    "menu": "Мәзір",
+    "mainNavigation": "Негізгі навигация",
+    "cart": "Себет",
+    "cartWithCount": "Себет, тауарлар: {{count}}",
+    "profile": "Жеке кабинет",
+    "signIn": "Кіру",
+    "signOut": "Шығу",
+    "signingOut": "Шығып жатырмыз…",
+    "soon": "Жақында",
+    "language": "Тіл",
+    "chooseLanguage": "Тілді таңдау",
+    "region": "Аймақ",
+    "chooseRegion": "Аймақты таңдау",
+    "back": "Артқа",
+    "tabs": {
+      "payouts": "Төлемдер",
+      "balance": "Баланс",
+      "shop": "Дүкен",
+      "tree": "Ағаш",
+      "settings": "Баптаулар"
+    },
+    "sections": {
+      "site": "Сайт",
+      "office": "Жеке кабинет",
+      "extra": "Қосымша"
+    },
+    "site": {
+      "home": "Басты бет",
+      "catalog": "Өнімдер каталогы",
+      "about": "Компания туралы",
+      "business": "ForeverLife-пен бизнес",
+      "team": "Біздің команда",
+      "contacts": "Байланыс"
+    },
+    "office": {
+      "status": "Менің мәртебем",
+      "verification": "Верификация",
+      "orders": "Тапсырыстар тарихы",
+      "withdrawals": "Қаражат шығару өтінімдері",
+      "partners": "Жеке серіктестер"
+    },
+    "regions": {
+      "UZ": "Өзбекстан",
+      "KZ": "Қазақстан"
+    },
+    "currencies": {
+      "UZS": "сум",
+      "KZT": "тг"
+    },
+    "units": {
+      "conventional": "ш.б.",
+      "points": "Б"
+    },
+    "footer": {
+      "rights": "Барлық құқықтар қорғалған",
+      "company": "Forever Life FZ-LLC",
+      "products": "Өнімдер",
+      "parfume": "Парфюмерия",
+      "selfCare": "Күтім",
+      "blog": "Жаңалықтар",
+      "register": "Тіркелу",
+      "cabinet": "Жеке кабинет"
+    }
+  }
+}

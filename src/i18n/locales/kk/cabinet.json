@@ -1,0 +1,62 @@
+{
+  "cabinet": {
+    "bonuses": {
+      "cashback": "Cashback",
+      "invite": "Invite Bonus",
+      "step": "Step Bonus"
+    },
+    "payouts": {
+      "title": "Күтілетін төлемдер",
+      "period": "Кезең",
+      "expectedIncome": "Күтілетін табыс",
+      "accruedIncome": "Есептелген табыс",
+      "allBonuses": "Барлық бонустар",
+      "giftBonuses": "Сыйлық бонустары",
+      "approximately": "≈ {{amount}}",
+      "bonusList": "Бонустар түрлері бойынша",
+      "branchTurnover": "<accent>Тармақтар</accent> айналымы",
+      "left": "Сол жақта",
+      "right": "Оң жақта",
+      "settledNote": "Кезең жабылды: нақты есептелген бонустар көрсетілген.",
+      "pendingNote": "Кезең аяқталды: бонустар түпкілікті есептелгенге дейін болжам көрсетілген.",
+      "activity": "Кезеңдегі белсенділік",
+      "periodVolumes": "Кезең көлемдері",
+      "yourStatus": "Сіздің мәртебеңіз",
+      "balances": "Баланстар"
+    },
+    "staff": {
+      "title": "Жылдам сілтемелер"
+    },
+    "balance": {
+      "current": "Ағымдағы балансыңыз",
+      "gift": "Сыйлық: {{amount}}",
+      "actions": "Баланспен әрекеттер",
+      "withdraw": "Шығару",
+      "sent": "Жіберілді",
+      "received": "Алынды",
+      "monthTotals": "Ай қорытындысы",
+      "transactions": "Транзакциялар",
+      "noData": "Деректер жоқ"
+    },
+    "orders": {
+      "empty": "Әзірге тапсырыстар жоқ",
+      "emptyDescription": "Дүкенде рәсімделген тапсырыстар осында пайда болады.",
+      "toShop": "Дүкенге өту",
+      "filters": "Тапсырыс сүзгілері",
+      "all": "Барлығы",
+      "summary": "Жиынтық",
+      "items": "Тапсырыс құрамы",
+      "perUnit": "1 дана үшін {{points}}"
+    },
+    "tree": {
+      "viewMode": "Ағаш көрінісі",
+      "treeView": "Ағаш",
+      "listView": "Тізім"
+    },
+    "settings": {
+      "account": "Аккаунт",
+      "languageDescription": "Жеке кабинет интерфейсінің тілі",
+      "logoutDescription": "Осы құрылғыдағы сеансты аяқтау"
+    }
+  }
+}

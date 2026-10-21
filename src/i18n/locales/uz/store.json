@@ -1,0 +1,161 @@
+{
+  "store": {
+    "title": "Do‘kon",
+    "backToShop": "Do‘konga qaytish",
+    "months": "{{count}} oylik faollik",
+    "months_one": "{{count}} oylik faollik",
+    "months_few": "{{count}} oylik faollik",
+    "months_many": "{{count}} oylik faollik",
+    "priceUnavailable": "Narx aniqlanmoqda",
+    "staffOnly": "Xaridlar faqat hamkorlar uchun",
+    "loading": "Yuklanmoqda…",
+    "region": {
+      "label": "Narxlar mintaqasi va valyutasi",
+      "current": "{{country}} · {{currency}}",
+      "locked": "Mintaqa hisobingizdagi telefon raqami bo‘yicha aniqlanadi"
+    },
+    "programs": {
+      "title": "Faollik dasturlari",
+      "note": "Ballar va faollik dastur asosiy balansdan to‘langanda hisoblanadi.",
+      "choose": "Tanlash: {{name}}",
+      "pageTitle": "{{name}} dasturi",
+      "chooseSet": "Tayyor to‘plamni tanlang",
+      "eachSet": "Har bir to‘plam — {{points}}",
+      "select": "Tanlash",
+      "selectSet": "«{{name}}» to‘plamini tanlash",
+      "empty": "Bu dastur to‘plamlari tez orada paydo bo‘ladi.",
+      "backToSets": "To‘plamlarga qaytish",
+      "composition": "To‘plam tarkibi",
+      "fixed": "To‘plam tarkibi o‘zgarmas",
+      "cost": "To‘plam narxi",
+      "pay": "To‘lash",
+      "paying": "Qo‘shilmoqda…",
+      "unavailable": "Hozircha bu to‘plam mintaqangizda mavjud emas.",
+      "upgrade": "PRO dasturidamisiz? ELITE’ga o‘ting",
+      "pieces": "{{count}} dona"
+    },
+    "categories": {
+      "title": "Mahsulot toifalari",
+      "search": "Mahsulotlarni qidirish",
+      "empty": "Toifalar tez orada paydo bo‘ladi."
+    },
+    "category": {
+      "search": "«{{name}}» bo‘limidan qidirish",
+      "results": "Qidiruv natijalari",
+      "resultsFor": "«{{query}}» so‘rovi bo‘yicha",
+      "empty": "Hech narsa topilmadi",
+      "emptyHint": "So‘rovni o‘zgartirib ko‘ring yoki boshqa bo‘limni oching.",
+      "emptyCategory": "Bu bo‘limda hozircha mahsulot yo‘q.",
+      "clear": "Qidiruvni tozalash",
+      "products": "Mahsulotlar",
+      "loadMore": "Yana ko‘rsatish"
+    },
+    "product": {
+      "addToCart": "Savatga",
+      "addToCartNamed": "«{{name}}»ni savatga qo‘shish",
+      "added": "Savatga qo‘shildi",
+      "perUnit": "1 dona uchun",
+      "about": "Mahsulot haqida",
+      "details": "Batafsil",
+      "outOfStock": "Mavjud emas",
+      "notInRegion": "Mintaqangizda mavjud emas",
+      "quantity": "Miqdor",
+      "decrease": "Miqdorni kamaytirish",
+      "increase": "Miqdorni oshirish",
+      "favorite": "Sevimlilarga qo‘shish",
+      "unfavorite": "Sevimlilardan olib tashlash",
+      "gallery": "Mahsulot rasmlari",
+      "photo": "Rasm {{number}} / {{count}}",
+      "showPhoto": "{{number}}-rasmni ko‘rsatish",
+      "backTo": "Orqaga: {{name}}",
+      "related": "Shu bo‘limdan yana",
+      "noImage": "Rasm tez orada qo‘shiladi"
+    },
+    "cart": {
+      "title": "Savat",
+      "empty": "Savat hozircha bo‘sh",
+      "emptyHint": "Do‘kondan faollik dasturi yoki mahsulotlarni tanlang.",
+      "toShop": "Do‘konga o‘tish",
+      "remove": "«{{name}}»ni o‘chirish",
+      "removeShort": "O‘chirish",
+      "total": "To‘lovga",
+      "debit": "Balansdan yechiladi: {{amount}}",
+      "points": "Ballar",
+      "items": "Mahsulotlar soni",
+      "checkout": "To‘lovga o‘tish",
+      "unavailable": "Savatdagi mahsulotlar mavjudligi va miqdorini tekshiring.",
+      "perUnit": "1 dona — {{price}}",
+      "contents": "Tarkibi"
+    },
+    "checkout": {
+      "title": "To‘lov",
+      "backToCart": "Savatga qaytish",
+      "summary": "Buyurtmangiz",
+      "toPay": "To‘lovga",
+      "debit": "Balansdan yechiladi: {{amount}}",
+      "paymentMethod": "To‘lov usuli",
+      "regular": "Asosiy balans",
+      "gift": "Sovg‘a balansi",
+      "balance": "Mavjud: {{amount}}",
+      "giftRule": "Sovg‘a balansi bilan to‘langanda ballar va faollik hisoblanmaydi.",
+      "upgradeRegularOnly": "ELITE’ga o‘tish faqat asosiy balansdan to‘lanadi.",
+      "delivery": "Buyurtmani olish",
+      "pickup": "Olib ketish",
+      "pickupHint": "Buyurtmani tanlangan viloyatdagi ofisdan olib keting",
+      "courier": "Yetkazib berish",
+      "courierHint": "Ko‘rsatilgan manzilga yetkazib beramiz",
+      "region": "Viloyat",
+      "district": "Tuman",
+      "chooseRegion": "Viloyatni tanlang",
+      "chooseDistrict": "Tumanni tanlang",
+      "chooseRegionFirst": "Avval viloyatni tanlang",
+      "districtsError": "Tumanlarni yuklab bo‘lmadi. Qayta urinib ko‘ring.",
+      "address": "Manzil",
+      "addressHint": "Ko‘cha, uy, xonadon",
+      "postalCode": "Pochta indeksi",
+      "pay": "Balansdan to‘lash",
+      "paying": "To‘lanmoqda…",
+      "fixErrors": "Buyurtma ma’lumotlarini tekshiring."
+    },
+    "confirmation": {
+      "title": "Buyurtmangiz uchun rahmat",
+      "order": "Buyurtma {{id}}",
+      "hint": "Buyurtma to‘landi va ishlov berishga topshirildi. Tafsilotlar buyurtmalar tarixida.",
+      "payment": "To‘lov",
+      "points": "Ballar",
+      "paid": "Yechildi",
+      "delivery": "Olish usuli",
+      "openOrder": "Buyurtmani ochish",
+      "continue": "Xaridni davom ettirish"
+    },
+    "favorites": {
+      "title": "Sevimlilar",
+      "empty": "Yoqqan mahsulot va dasturlarni saqlab qo‘ying",
+      "remove": "«{{name}}»ni sevimlilardan olib tashlash"
+    },
+    "upgrades": {
+      "title": "{{name}} dasturiga o‘tish",
+      "rule": "Narx — dasturlarning joriy narxlari farqi. Faollik muddati dastlabki boshlanish sanasidan hisoblanadi.",
+      "empty": "Hozircha to‘plamlaringiz uchun o‘tish imkoniyati yo‘q.",
+      "source": "Sizning to‘plamingiz: {{name}}",
+      "price": "Narxi",
+      "points": "Qo‘shimcha ballar",
+      "expires": "Faollik {{date}} gacha",
+      "additional": "Qo‘shimcha mahsulotlar"
+    },
+    "intent": {
+      "title": "Xaridni davom ettirish",
+      "cart": "Savatga qo‘shish",
+      "favorites": "Sevimlilarga qo‘shish"
+    },
+    "types": {
+      "product_purchase": "Mahsulot",
+      "package_purchase": "Dastur",
+      "package_upgrade": "ELITE’ga o‘tish"
+    },
+    "orderStatus": {
+      "processing": "Ishlov berilmoqda",
+      "delivered": "Yetkazildi"
+    }
+  }
+}

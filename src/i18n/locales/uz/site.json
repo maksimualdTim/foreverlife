@@ -1,0 +1,24 @@
+{
+  "site": {
+    "breadcrumbs": "Navigatsiya zanjiri",
+    "previous": "Oldingisi",
+    "next": "Keyingisi",
+    "close": "Yopish",
+    "viewImage": "{{number}}-rasmni ochish",
+    "image": "{{number}}-rasm",
+    "video": "{{number}}-video",
+    "slideCounter": "{{total}} tadan {{current}}",
+    "outOfStock": "Mavjud emas",
+    "opensInNewTab": "yangi oynada ochiladi",
+    "programs": {
+      "periods": "Faollik davrlari: {{count}}",
+      "price": "Narxi",
+      "choose": "{{program}}ni tanlash"
+    },
+    "business": {
+      "join": "Hamkor bo‘lish",
+      "programs": "Faollik dasturlari",
+      "about": "Kompaniya haqida batafsil"
+    }
+  }
+}

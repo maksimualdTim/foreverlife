@@ -1,0 +1,177 @@
+import {
+  BarChart3,
+  Banknote,
+  ChartPie,
+  FileText,
+  Globe,
+  LayoutGrid,
+  Layers,
+  MapPin,
+  Package,
+  Settings,
+  UserRound,
+  Users,
+  Wallet,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react';
+
+import type { UserRole } from '@/features/office/types';
+
+export type AdminNavItem = {
+  id: string;
+  /** Translation key under `admin.shell.nav.` */
+  labelKey: string;
+  href: string;
+  icon: LucideIcon;
+  /** Shown as «Скоро», not clickable. */
+  soon?: boolean;
+};
+
+export type AdminNavSection = {
+  id: string;
+  /** Translation key under `admin.shell.sections.` */
+  labelKey: string;
+  items: AdminNavItem[];
+};
+
+const users: AdminNavItem = {
+  id: 'users',
+  labelKey: 'users',
+  href: '/office/admin/users',
+  icon: Users,
+};
+
+const statistics: AdminNavItem = {
+  id: 'statistics',
+  labelKey: 'statistics',
+  href: '/office/admin/statistics',
+  icon: ChartPie,
+  soon: true,
+};
+
+const finance: AdminNavItem = {
+  id: 'finance',
+  labelKey: 'finance',
+  href: '/office/admin/finance',
+  icon: Wallet,
+  soon: true,
+};
+
+const settings: AdminNavItem = {
+  id: 'settings',
+  labelKey: 'settings',
+  href: '/office/settings',
+  icon: Settings,
+};
+
+const shopItems: AdminNavItem[] = [
+  {
+    id: 'products',
+    labelKey: 'products',
+    href: '/office/admin/products',
+    icon: Package,
+  },
+  {
+    id: 'categories',
+    labelKey: 'categories',
+    href: '/office/admin/categories',
+    icon: LayoutGrid,
+  },
+  {
+    id: 'programs',
+    labelKey: 'programs',
+    href: '/office/admin/packages',
+    icon: Layers,
+  },
+  {
+    id: 'orders',
+    labelKey: 'orders',
+    href: '/office/admin/orders',
+    icon: FileText,
+  },
+];
+
+const systemItems: AdminNavItem[] = [
+  {
+    id: 'geography',
+    labelKey: 'geography',
+    href: '/office/admin/geography',
+    icon: MapPin,
+  },
+  {
+    id: 'bonuses',
+    labelKey: 'bonuses',
+    href: '/office/admin/bonuses',
+    icon: BarChart3,
+  },
+  {
+    id: 'paymentRates',
+    labelKey: 'paymentRates',
+    href: '/office/admin/settings/payments',
+    icon: Banknote,
+  },
+  {
+    id: 'maintenance',
+    labelKey: 'maintenance',
+    href: '/office/admin/settings/maintenance',
+    icon: Wrench,
+  },
+  settings,
+];
+
+function linkItems(locale: string): AdminNavItem[] {
+  return [
+    { id: 'toSite', labelKey: 'toSite', href: `/${locale}`, icon: Globe },
+    { id: 'toOffice', labelKey: 'toOffice', href: '/office', icon: UserRound },
+  ];
+}
+
+/**
+ * Admin navigation by role. Administrators get every section; the other
+ * staff roles keep their previous set (users, upcoming reports, settings).
+ */
+export function adminNavigation(
+  role: UserRole,
+  locale: string,
+): AdminNavSection[] {
+  const links = {
+    id: 'links',
+    labelKey: 'links',
+    items: linkItems(locale),
+  };
+
+  if (role === 'admin') {
+    return [
+      {
+        id: 'management',
+        labelKey: 'management',
+        items: [users, statistics, finance],
+      },
+      { id: 'shop', labelKey: 'shop', items: shopItems },
+      { id: 'system', labelKey: 'system', items: systemItems },
+      links,
+    ];
+  }
+
+  return [
+    {
+      id: 'management',
+      labelKey: 'management',
+      items: [users, statistics, finance],
+    },
+    { id: 'system', labelKey: 'system', items: [settings] },
+    links,
+  ];
+}
+
+export function isAdminNavItemActive(
+  item: AdminNavItem,
+  pathname: string,
+): boolean {
+  if (item.id === 'toSite' || item.id === 'toOffice') {
+    return false;
+  }
+
+  return pathname === item.href || pathname.startsWith(`${item.href}/`);
+}
