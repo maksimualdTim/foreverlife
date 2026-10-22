@@ -28,14 +28,34 @@ npm run dev                  # http://localhost:3000
 | Variable | Purpose |
 | --- | --- |
 | `LARAVEL_API_URL` | Origin of the Laravel API. Server side only. |
-| `NEXT_PUBLIC_SITE_URL` | Public origin, used for canonical URLs, the sitemap and Open Graph. |
+| `NEXT_PUBLIC_SITE_URL` | Public origin, used for redirects, canonical URLs, the sitemap and Open Graph. |
 | `COOKIE_SECURE` | Sets the `Secure` flag on session cookies. It is on by default in production builds. Set it to `false` only for local runs over plain HTTP. |
 | `TRUSTED_PROXY_COUNT` | Number of reverse proxies in front of Next.js that append to `X-Forwarded-For` (default 1). |
 
 To run in production:
 
 1. Run `npm ci && npm run build && npm start`.
-2. Put nginx, or another reverse proxy, in front of Next.js. It must set `X-Forwarded-For` with `$proxy_add_x_forwarded_for`.
+2. Set `NEXT_PUBLIC_SITE_URL` to the public origin (for example,
+   `https://dev.foreverlife.pro`) in `.env.production` before building. Next.js
+   inlines this public variable during the build, so rebuild and restart the
+   running process after changing it. Check that `.env.local` or the process
+   environment does not override it.
+3. Put nginx, or another reverse proxy, in front of Next.js. A typical nginx
+   location for HTTPS terminated at nginx is:
+
+   ```nginx
+   location / {
+       proxy_pass http://127.0.0.1:3000;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   }
+   ```
+
+Application redirects use `NEXT_PUBLIC_SITE_URL` rather than the internal
+upstream address in `request.url`. Without that variable, they fall back to the
+request origin for local development.
 
 Laravel rate-limits sign-in, OTP and transfers by the visitor address that
 Next.js forwards. For that to work:

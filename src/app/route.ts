@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { publicUrl } from '@/lib/site/public-url';
 import { siteConfig } from '@/lib/site/content';
 import {
   PRIVATE_REDIRECT_HEADERS,
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest) {
     for (const [slug, product] of Object.entries(siteConfig.products)) {
       if (String(product.id) === id) {
         return NextResponse.redirect(
-          new URL(`/${locale}/products/${slug}`, request.url),
+          publicUrl(`/${locale}/products/${slug}`, request),
           301,
         );
       }
@@ -45,7 +46,7 @@ export async function GET(request: NextRequest) {
     for (const [slug, article] of Object.entries(siteConfig.articles)) {
       if (String(article.id) === id) {
         return NextResponse.redirect(
-          new URL(`/${locale}/blog/${slug}`, request.url),
+          publicUrl(`/${locale}/blog/${slug}`, request),
           301,
         );
       }
@@ -55,16 +56,16 @@ export async function GET(request: NextRequest) {
 
     if (page) {
       return NextResponse.redirect(
-        new URL(`/${locale}/${page}`, request.url),
+        publicUrl(`/${locale}/${page}`, request),
         301,
       );
     }
   }
 
   const anchor = ANCHORS[search.get('fl') ?? ''] ?? '';
-  const target = new URL(
+  const target = publicUrl(
     `/${await preferredLocale(request)}${anchor}`,
-    request.url,
+    request,
   );
 
   return NextResponse.redirect(target, {

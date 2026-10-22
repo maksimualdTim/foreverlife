@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { publicUrl } from '@/lib/site/public-url';
 import {
   PRIVATE_REDIRECT_HEADERS,
   catalogQuery,
@@ -14,7 +15,7 @@ export async function GET(request: NextRequest) {
     catalogQuery(request.nextUrl.searchParams),
   );
 
-  return NextResponse.redirect(new URL(path, request.url), {
+  return NextResponse.redirect(publicUrl(path, request), {
     status: 302,
     headers: PRIVATE_REDIRECT_HEADERS,
   });

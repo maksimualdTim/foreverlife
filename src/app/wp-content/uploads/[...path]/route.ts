@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { publicUrl } from '@/lib/site/public-url';
 import { siteConfig } from '@/lib/site/content';
 
 const redirects = siteConfig.media_redirects as Record<string, string>;
@@ -19,5 +20,5 @@ export async function GET(
     return new NextResponse('Not Found', { status: 404 });
   }
 
-  return NextResponse.redirect(new URL(destination, request.url), 301);
+  return NextResponse.redirect(publicUrl(destination, request), 301);
 }

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { publicUrl } from '@/lib/site/public-url';
 import { isLocale } from '@/i18n/config';
 import {
   callLaravel,
@@ -41,7 +42,7 @@ export async function proxy(request: NextRequest) {
   const legacy = legacyRedirect(pathname, request.nextUrl.searchParams);
 
   if (legacy !== null) {
-    return NextResponse.redirect(new URL(legacy, request.url), 301);
+    return NextResponse.redirect(publicUrl(legacy, request), 301);
   }
 
   const credentials = readCredentials(request.cookies);
@@ -69,7 +70,7 @@ export async function proxy(request: NextRequest) {
   const signedIn = accessToken !== null;
 
   if (pathname.startsWith('/office') && !signedIn) {
-    const login = new URL('/login', request.url);
+    const login = publicUrl('/login', request);
     const next = safeReturnPath(`${pathname}${search}`);
 
     if (next !== null && next !== '/office') {
