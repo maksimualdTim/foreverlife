@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 
 import { getSession } from '@/lib/api/server';
+import { homePath } from '@/lib/auth/home-path';
 import { privateMetadata } from '@/lib/metadata';
 import LoginPage from '@/views/auth/login';
 
@@ -14,7 +15,7 @@ export default async function Page({
   const [session, query] = await Promise.all([getSession(), searchParams]);
 
   if (session.user !== null) {
-    redirect('/office');
+    redirect(homePath(session.user.role));
   }
 
   return (

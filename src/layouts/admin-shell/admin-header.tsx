@@ -154,10 +154,15 @@ function UserMenu({
           disabledKeys={isLoggingOut ? ['logout'] : []}
           onAction={handleAction}
         >
-          <Dropdown.Item id="office" textValue={t('admin.shell.nav.toOffice')}>
-            <UserRound aria-hidden="true" size={19} strokeWidth={1.75} />
-            <Label>{t('admin.shell.nav.toOffice')}</Label>
-          </Dropdown.Item>
+          {user.role === 'admin' ? null : (
+            <Dropdown.Item
+              id="office"
+              textValue={t('admin.shell.nav.toOffice')}
+            >
+              <UserRound aria-hidden="true" size={19} strokeWidth={1.75} />
+              <Label>{t('admin.shell.nav.toOffice')}</Label>
+            </Dropdown.Item>
+          )}
           <Dropdown.Item id="site" textValue={t('admin.shell.nav.toSite')}>
             <Globe aria-hidden="true" size={19} strokeWidth={1.75} />
             <Label>{t('admin.shell.nav.toSite')}</Label>

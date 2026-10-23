@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BrandLoop } from '@/components/ui/brand-loop';
 import { cn } from '@/components/ui/cn';
 import { Logo } from '@/components/ui/logo';
+import { ADMIN_HOME } from '@/lib/auth/home-path';
 import { useSession } from '@/lib/session/context';
 
 import { siteLinks } from './navigation';
@@ -83,16 +84,24 @@ export function SiteFooter({ flush = false }: { flush?: boolean }) {
         <FooterColumn
           title={t('shell.footer.cabinet')}
           links={
-            user
+            user?.role === 'admin'
               ? [
-                  { href: '/office', label: t('shell.tabs.payouts') },
-                  { href: '/office/balance', label: t('shell.tabs.balance') },
-                  { href: '/office/orders', label: t('shell.office.orders') },
+                  { href: ADMIN_HOME, label: t('admin.shell.title') },
+                  {
+                    href: '/office/settings',
+                    label: t('admin.shell.nav.settings'),
+                  },
                 ]
-              : [
-                  { href: '/login', label: t('shell.signIn') },
-                  { href: '/register', label: t('shell.footer.register') },
-                ]
+              : user
+                ? [
+                    { href: '/office', label: t('shell.tabs.payouts') },
+                    { href: '/office/balance', label: t('shell.tabs.balance') },
+                    { href: '/office/orders', label: t('shell.office.orders') },
+                  ]
+                : [
+                    { href: '/login', label: t('shell.signIn') },
+                    { href: '/register', label: t('shell.footer.register') },
+                  ]
           }
         />
 

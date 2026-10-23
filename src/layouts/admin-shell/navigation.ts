@@ -120,11 +120,26 @@ const systemItems: AdminNavItem[] = [
   settings,
 ];
 
-function linkItems(locale: string): AdminNavItem[] {
-  return [
-    { id: 'toSite', labelKey: 'toSite', href: `/${locale}`, icon: Globe },
-    { id: 'toOffice', labelKey: 'toOffice', href: '/office', icon: UserRound },
-  ];
+function linkItems(role: UserRole, locale: string): AdminNavItem[] {
+  const toSite: AdminNavItem = {
+    id: 'toSite',
+    labelKey: 'toSite',
+    href: `/${locale}`,
+    icon: Globe,
+  };
+
+  // Administrators have no partner office to go back to.
+  return role === 'admin'
+    ? [toSite]
+    : [
+        toSite,
+        {
+          id: 'toOffice',
+          labelKey: 'toOffice',
+          href: '/office',
+          icon: UserRound,
+        },
+      ];
 }
 
 /**
@@ -138,7 +153,7 @@ export function adminNavigation(
   const links = {
     id: 'links',
     labelKey: 'links',
-    items: linkItems(locale),
+    items: linkItems(role, locale),
   };
 
   if (role === 'admin') {

@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { buttonClass } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
 import { Logo } from '@/components/ui/logo';
+import { homePath } from '@/lib/auth/home-path';
 import { useSession } from '@/lib/session/context';
 
 import { LanguageSwitch } from './language-switch';
@@ -156,7 +157,7 @@ export function SiteHeader({
           <div className="hidden pl-1 lg:block">
             {user ? (
               <ShellLink
-                href="/office"
+                href={homePath(user.role)}
                 className={buttonClass({
                   variant: 'secondary',
                   size: 'sm',
@@ -166,7 +167,11 @@ export function SiteHeader({
                 <UserRound aria-hidden="true" size={18} strokeWidth={1.75} />
                 {/* Icon-only until there is room next to the site links. */}
                 <span className="sr-only 2xl:not-sr-only">
-                  {t('shell.profile')}
+                  {t(
+                    user.role === 'admin'
+                      ? 'admin.shell.title'
+                      : 'shell.profile',
+                  )}
                 </span>
               </ShellLink>
             ) : (

@@ -1,4 +1,7 @@
+import { redirect } from 'next/navigation';
+
 import { getSession, serverRead } from '@/lib/api/server';
+import { ADMIN_HOME } from '@/lib/auth/home-path';
 import { privateMetadata } from '@/lib/metadata';
 import OfficePage from '@/views/office/index';
 
@@ -15,7 +18,16 @@ export async function generateMetadata() {
 }
 
 export default async function Page({ searchParams }: Props) {
-  const { period } = await searchParams;
+  const [{ user }, { period }] = await Promise.all([
+    getSession(),
+    searchParams,
+  ]);
+
+  // Administrators have no partner office: every link to it opens the panel.
+  if (user?.role === 'admin') {
+    redirect(ADMIN_HOME);
+  }
+
   const query =
     typeof period === 'string' ? `?${new URLSearchParams({ period })}` : '';
   const { payouts } = await serverRead<{
