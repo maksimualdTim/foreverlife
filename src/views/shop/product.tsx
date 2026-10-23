@@ -28,7 +28,6 @@ import type {
   PublicShopPageProps,
 } from '@/features/shop/types';
 import { useFormatters } from '@/lib/format';
-import { CartLink } from '@/layouts/app-shell/site-header';
 
 type Props = PublicShopPageProps & {
   product: ProductDetailsData;
@@ -140,12 +139,9 @@ export default function Product({ product, related, seo, locale }: Props) {
     <>
       <Seo seo={seo} locale={locale} />
 
-      <div className="flex items-start justify-between gap-3">
-        <BackLink href={product.category.url}>
-          {t('store.product.backTo', { name: product.category.name })}
-        </BackLink>
-        <CartLink className="-mr-2 lg:hidden" />
-      </div>
+      <BackLink href={product.category.url}>
+        {t('store.product.backTo', { name: product.category.name })}
+      </BackLink>
       <div className="mb-3 flex justify-end lg:hidden">
         <RegionSelect />
       </div>

@@ -10,6 +10,7 @@ import {
   Settings,
   ShieldCheck,
   ShoppingBag,
+  ShoppingCart,
   Upload,
   UserRound,
   Users,
@@ -35,9 +36,11 @@ export type ShellTab = ShellLink & {
 const localized = (locale: string, path = '') => `/${locale}${path}`;
 
 const shopPattern =
-  /^\/(ru|uz|kk)\/(catalog|products|programs|packages|cart|checkout|favorites|orders|shopping)(\/|$)/;
+  /^\/(ru|uz|kk)\/(catalog|products|programs|packages|favorites|orders|shopping)(\/|$)/;
 
-/** Bottom navigation (mobile) and header tabs (desktop): same for everyone. */
+const cartPattern = /^\/(ru|uz|kk)\/(cart|checkout)(\/|$)/;
+
+/** Mobile bottom navigation; the cabinet sidebar reuses the first four. */
 export function shellTabs(locale: string): ShellTab[] {
   return [
     {
@@ -69,11 +72,11 @@ export function shellTabs(locale: string): ShellTab[] {
       isActive: (pathname) => pathname.startsWith('/office/tree'),
     },
     {
-      id: 'settings',
-      labelKey: 'tabs.settings',
-      href: '/office/settings',
-      icon: Settings,
-      isActive: (pathname) => pathname.startsWith('/office/settings'),
+      id: 'cart',
+      labelKey: 'tabs.cart',
+      href: localized(locale, '/cart'),
+      icon: ShoppingCart,
+      isActive: (pathname) => cartPattern.test(pathname),
     },
   ];
 }
@@ -146,6 +149,12 @@ export const officeLinks: ShellLink[] = [
     labelKey: 'office.partners',
     href: '/office/partners',
     icon: Users,
+  },
+  {
+    id: 'settings',
+    labelKey: 'tabs.settings',
+    href: '/office/settings',
+    icon: Settings,
   },
 ];
 

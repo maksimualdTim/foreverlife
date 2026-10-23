@@ -1,6 +1,6 @@
 'use client';
 
-import { LogOut, Settings } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/components/ui/badge';
@@ -95,13 +95,8 @@ export function CabinetSidebar({
   }
 
   const [payouts, balance, shop, tree] = shellTabs(locale);
-  const [status, verification, orders, withdrawals, partners] = officeLinks;
-  const settings: ShellLinkItem = {
-    id: 'settings',
-    labelKey: 'tabs.settings',
-    href: '/office/settings',
-    icon: Settings,
-  };
+  const [status, verification, orders, withdrawals, partners, settings] =
+    officeLinks;
 
   const items: Array<{ item: ShellLinkItem; active: boolean }> = [
     { item: payouts, active: payouts.isActive(pathname) },

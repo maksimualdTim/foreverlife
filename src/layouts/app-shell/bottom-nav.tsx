@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/components/ui/cn';
+import { useSession } from '@/lib/session/context';
 
 import type { ShellTab } from './navigation';
 import { ShellLink } from './shell-link';
 
-/** Mobile tab bar: Выплаты · Баланс · Магазин · Дерево · Настройки. */
+/** Mobile tab bar: Выплаты · Баланс · Магазин · Дерево · Корзина. */
 export function BottomNav({
   tabs,
   pathname,
@@ -14,6 +15,7 @@ export function BottomNav({
   pathname: string;
 }) {
   const { t } = useTranslation();
+  const { cartCount } = useSession();
 
   return (
     <nav
@@ -24,6 +26,7 @@ export function BottomNav({
         {tabs.map((tab) => {
           const active = tab.isActive(pathname);
           const Icon = tab.icon;
+          const count = tab.id === 'cart' ? cartCount : 0;
 
           return (
             <li key={tab.id} className="flex">
@@ -37,10 +40,25 @@ export function BottomNav({
                     : 'text-default-600 hover:text-primary',
                 )}
               >
-                <Icon aria-hidden="true" size={26} strokeWidth={1.6} />
+                <span className="relative">
+                  <Icon aria-hidden="true" size={26} strokeWidth={1.6} />
+                  {count > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-1.5 -right-2.5 inline-flex min-w-5 items-center justify-center rounded-full bg-primary-vivid px-1 text-[11px] leading-5 font-bold text-white"
+                    >
+                      {count > 99 ? '99+' : count}
+                    </span>
+                  )}
+                </span>
                 <span className="max-w-full truncate px-0.5">
                   {t(`shell.${tab.labelKey}`)}
                 </span>
+                {count > 0 && (
+                  <span className="sr-only">
+                    {t('shell.cartWithCount', { count })}
+                  </span>
+                )}
                 <span
                   aria-hidden="true"
                   className={cn(

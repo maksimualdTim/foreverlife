@@ -18,7 +18,6 @@ import type {
 } from '@/features/shop/types';
 import { useAddToCart, useMonths } from '@/features/shop/use-shop';
 import { useFormatters } from '@/lib/format';
-import { CartLink } from '@/layouts/app-shell/site-header';
 
 type Props = PublicShopPageProps & {
   program: ProgramData;
@@ -48,10 +47,7 @@ export default function ProgramVariant({
     <>
       <Seo seo={seo} locale={locale} />
 
-      <div className="flex items-start justify-between gap-3">
-        <BackLink href={program.url}>{t('store.programs.backToSets')}</BackLink>
-        <CartLink className="-mr-2 lg:hidden" />
-      </div>
+      <BackLink href={program.url}>{t('store.programs.backToSets')}</BackLink>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8">
         <div className="relative overflow-hidden rounded-card border border-line bg-lavender-soft shadow-card lg:sticky lg:top-24">
