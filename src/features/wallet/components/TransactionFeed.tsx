@@ -256,7 +256,7 @@ function TransactionRow({ transaction }: { transaction: LedgerTransaction }) {
         <p
           className={cn(
             'text-[15px] font-bold whitespace-nowrap tabular-nums sm:text-base',
-            isCredit ? 'text-emerald-700' : 'text-ink',
+            isCredit ? 'text-emerald-700' : 'text-red-700',
           )}
         >
           {isCredit ? '+' : '−'}

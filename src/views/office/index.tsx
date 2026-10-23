@@ -23,10 +23,7 @@ import { PageTitle } from '@/components/ui/typography';
 import { Panel } from '@/features/office/components/panel';
 import { ActivityVolumes } from '@/features/commerce/components';
 import type { Activity } from '@/features/commerce/types';
-import {
-  PeriodSelect,
-  type PayoutPeriod,
-} from '@/features/office/components/period-select';
+import { type PayoutPeriod } from '@/features/office/components/period-select';
 import { useSession } from '@/lib/session/context';
 import { useFormatters } from '@/lib/format';
 
@@ -92,7 +89,6 @@ export default function OfficePage(props: Props) {
 
 function PartnerPayouts({
   period,
-  periods,
   isCurrent,
   activity,
   bonuses,
@@ -120,12 +116,9 @@ function PartnerPayouts({
 
   return (
     <>
-      <div className="mb-5 flex items-end justify-between gap-3 sm:mb-7">
-        <h1 className="min-w-0 text-[2rem] leading-[1.08] font-extrabold tracking-tight text-ink sm:text-[2.5rem] lg:text-5xl">
-          {t('cabinet.payouts.title')}
-        </h1>
-        <PeriodSelect periods={periods} selectedId={period.id} />
-      </div>
+      <h1 className="mb-5 text-[2rem] leading-[1.08] font-extrabold tracking-tight text-ink sm:mb-7 sm:text-[2.5rem] lg:text-5xl">
+        {t('cabinet.payouts.title')}
+      </h1>
 
       <div className="grid gap-4 lg:gap-6">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-6">
