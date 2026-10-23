@@ -5,6 +5,7 @@ import kk from '@/content/site-kk.json';
 import ru from '@/content/site-ru.json';
 import uz from '@/content/site-uz.json';
 import type { Locale } from '@/i18n/config';
+import { withMediaUrls } from '@/lib/site/media-url';
 
 /**
  * Texts and media of the public website (formerly lang/{locale}/website.php
@@ -25,7 +26,7 @@ const texts: Record<Locale, SiteText> = {
   kk: kk as SiteText,
 };
 
-export const siteConfig = config;
+export const siteConfig = withMediaUrls(config);
 
 export const SITE_PAGES = [
   'about',
@@ -96,7 +97,7 @@ export function articles(locale: Locale): ArticleData[] {
   >;
 
   return Object.entries(
-    config.articles as Record<
+    siteConfig.articles as Record<
       string,
       { id: number; date: string; images: SiteImage[] }
     >,

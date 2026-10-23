@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
     return [
       // Catalogue images uploaded in the admin panel live on Laravel's public disk.
       { source: '/storage/:path*', destination: `${laravel}/storage/:path*` },
+      // Website media moved to the API; keeps relative and indexed URLs working.
+      {
+        source: '/website/media/:path*',
+        destination: `${laravel}/website/media/:path*`,
+      },
     ];
   },
 };

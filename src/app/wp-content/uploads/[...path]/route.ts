@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/site/content';
 
 const redirects = siteConfig.media_redirects as Record<string, string>;
 
-/** Files of the former WordPress site moved to /website/media. */
+/** Files of the former WordPress site moved to /website/media (served by the API). */
 export async function GET(
   request: NextRequest,
   context: { params: Promise<{ path: string[] }> },

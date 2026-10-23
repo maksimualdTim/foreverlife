@@ -1,10 +1,13 @@
+import { mediaUrl } from '@/lib/site/media-url';
+
 /**
  * Brand photography for the dark panels (perfume bottles on black with gold
  * bokeh — config('website.media.hero')).
  */
 export const brandPhoto = {
-  srcSet:
+  srcSet: mediaUrl(
     '/website/media/3ed3248550bbe267.webp 400w, /website/media/a7453303b729c63b.webp 800w',
+  ),
   width: 1024,
   height: 1536,
 };
