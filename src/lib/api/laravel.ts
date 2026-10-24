@@ -131,28 +131,43 @@ export function writeTokens(
   cookies: CookieWriter,
   pair: TokenPair,
   remember: boolean,
+  embedded = false,
 ): void {
   cookies.set(
     ACCESS_COOKIE,
     pair.access_token,
-    credentialCookie(Math.max(1, pair.expires_in - ACCESS_SKEW_SECONDS)),
+    credentialCookie(
+      Math.max(1, pair.expires_in - ACCESS_SKEW_SECONDS),
+      embedded,
+    ),
   );
   cookies.set(
     REFRESH_COOKIE,
     encodeRefresh(pair.refresh_token, remember),
     credentialCookie(
       remember ? Math.max(1, pair.refresh_expires_in) : undefined,
+      embedded,
     ),
   );
 }
 
-export function clearTokens(cookies: CookieWriter): void {
-  cookies.delete(ACCESS_COOKIE);
-  cookies.delete(REFRESH_COOKIE);
+export function clearTokens(cookies: CookieWriter, embedded = false): void {
+  for (const name of [ACCESS_COOKIE, REFRESH_COOKIE]) {
+    if (embedded) {
+      // A partitioned cookie is only removed by an expired partitioned one.
+      cookies.set(name, '', credentialCookie(0, true));
+    } else {
+      cookies.delete(name);
+    }
+  }
 }
 
-export function writeFlow(cookies: CookieWriter, flowToken: string): void {
-  cookies.set(FLOW_COOKIE, flowToken, credentialCookie(FLOW_MAX_AGE));
+export function writeFlow(
+  cookies: CookieWriter,
+  flowToken: string,
+  embedded = false,
+): void {
+  cookies.set(FLOW_COOKIE, flowToken, credentialCookie(FLOW_MAX_AGE, embedded));
 }
 
 /**

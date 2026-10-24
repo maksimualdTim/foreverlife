@@ -1,0 +1,13 @@
+{
+  "telegram": {
+    "signingIn": "Входим через Telegram…",
+    "accountUnavailable": "Аккаунт, привязанный к этому Telegram, заблокирован или не активирован.",
+    "failed": "Не удалось войти через Telegram.",
+    "signInWithPassword": "Войти по паролю",
+    "linkNotice": "Войдите один раз по номеру и паролю — Telegram привяжется к аккаунту, и дальше кабинет будет открываться сразу.",
+    "linkTitle": "Привязать Telegram?",
+    "linkQuestion": "Кабинет будет открываться в Telegram без пароля для аккаунта {{name}}.",
+    "link": "Привязать",
+    "notNow": "Не сейчас"
+  }
+}

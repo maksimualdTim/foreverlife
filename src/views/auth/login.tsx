@@ -12,7 +12,14 @@ import AuthLayout from '@/layouts/auth-layout';
  * Sign-in. `?notice=password-reset` is set by the recovery screen after a
  * successful reset; the notice is presentation state of this page only.
  */
-export default function LoginPage({ notice }: { notice: string | null }) {
+export default function LoginPage({
+  notice,
+  telegram = false,
+}: {
+  notice: string | null;
+  /** Opened from the Telegram Mini App: signing in also links Telegram. */
+  telegram?: boolean;
+}) {
   const { t } = useTranslation();
   const [passwordReset] = useState(notice === 'password-reset');
 
@@ -30,6 +37,7 @@ export default function LoginPage({ notice }: { notice: string | null }) {
   return (
     <AuthLayout>
       <div className="flex w-full flex-col gap-5">
+        {telegram && <FormAlert tone="info">{t('telegram.linkNotice')}</FormAlert>}
         {passwordReset && (
           <FormAlert tone="success">{t('auth.recovery.success')}</FormAlert>
         )}

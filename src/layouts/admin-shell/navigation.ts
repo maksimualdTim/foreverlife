@@ -1,13 +1,21 @@
 import {
   BarChart3,
   Banknote,
+  CalendarDays,
   ChartPie,
+  Clapperboard,
   FileText,
+  FolderOpen,
   Globe,
+  GraduationCap,
   LayoutGrid,
   Layers,
+  ListOrdered,
   MapPin,
+  Megaphone,
+  Newspaper,
   Package,
+  ShieldCheck,
   Settings,
   UserRound,
   Users,
@@ -92,6 +100,18 @@ const shopItems: AdminNavItem[] = [
   },
 ];
 
+/** MITI learning module: content, access and Telegram broadcasts. */
+const mitiItems: AdminNavItem[] = [
+  { id: 'mitiLearning', labelKey: 'mitiLearning', href: '/office/admin/miti/learning', icon: GraduationCap },
+  { id: 'mitiMedia', labelKey: 'mitiMedia', href: '/office/admin/miti/media', icon: Clapperboard },
+  { id: 'mitiMaterials', labelKey: 'mitiMaterials', href: '/office/admin/miti/materials', icon: FolderOpen },
+  { id: 'mitiFirstSteps', labelKey: 'mitiFirstSteps', href: '/office/admin/miti/first-steps', icon: ListOrdered },
+  { id: 'mitiNews', labelKey: 'mitiNews', href: '/office/admin/miti/news', icon: Newspaper },
+  { id: 'mitiEvents', labelKey: 'mitiEvents', href: '/office/admin/miti/events', icon: CalendarDays },
+  { id: 'mitiAccess', labelKey: 'mitiAccess', href: '/office/admin/miti/users', icon: ShieldCheck },
+  { id: 'mitiBroadcasts', labelKey: 'mitiBroadcasts', href: '/office/admin/miti/broadcasts', icon: Megaphone },
+];
+
 const systemItems: AdminNavItem[] = [
   {
     id: 'geography',
@@ -164,7 +184,17 @@ export function adminNavigation(
         items: [users, statistics, finance],
       },
       { id: 'shop', labelKey: 'shop', items: shopItems },
+      { id: 'miti', labelKey: 'miti', items: mitiItems },
       { id: 'system', labelKey: 'system', items: systemItems },
+      links,
+    ];
+  }
+
+  // Managers administer MITI, as in the legacy dashboard.
+  if (role === 'manager') {
+    return [
+      { id: 'miti', labelKey: 'miti', items: mitiItems },
+      { id: 'system', labelKey: 'system', items: [settings] },
       links,
     ];
   }

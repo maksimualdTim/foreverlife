@@ -19,7 +19,8 @@
         "management": "Boshqaruv",
         "shop": "Do‘kon",
         "system": "Tizim",
-        "links": "O‘tishlar"
+        "links": "O‘tishlar",
+        "miti": "MITI ta’limi"
       },
       "nav": {
         "users": "Foydalanuvchilar",
@@ -35,7 +36,15 @@
         "maintenance": "Texnik ishlar",
         "settings": "Sozlamalar",
         "toSite": "Saytga",
-        "toOffice": "Kabinetga"
+        "toOffice": "Kabinetga",
+        "mitiLearning": "Darslar",
+        "mitiMedia": "Mediateka",
+        "mitiMaterials": "Materiallar",
+        "mitiFirstSteps": "Birinchi qadamlar",
+        "mitiNews": "Yangiliklar",
+        "mitiEvents": "Tadbirlar",
+        "mitiAccess": "Kirish huquqi",
+        "mitiBroadcasts": "Xabarnomalar"
       }
     },
     "roles": {

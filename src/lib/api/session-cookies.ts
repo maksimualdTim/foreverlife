@@ -6,6 +6,7 @@ import {
   LOCALE_COOKIE,
   REFRESH_COOKIE,
   REGION_COOKIE,
+  TELEGRAM_COOKIE,
   decodeRefresh,
 } from '@/lib/auth/cookies';
 import { isLocale } from '@/i18n/config';
@@ -23,5 +24,7 @@ export function readCredentials(cookies: CookieReader) {
     flowToken: cookies.get(FLOW_COOKIE)?.value ?? null,
     locale: isLocale(locale) ? locale : null,
     region: region === 'UZ' || region === 'KZ' ? region : null,
+    /** The cabinet runs inside Telegram (set by the /tg entry). */
+    telegram: cookies.get(TELEGRAM_COOKIE)?.value === '1',
   };
 }

@@ -150,13 +150,18 @@ async function handle(
       signedOut: signedOut || isLogout || upstream.status === 401,
       remember: credentials.refresh?.remember ?? false,
       isLogout,
+      embedded: credentials.telegram,
     });
 
     // The language chosen in the switch is remembered for the next visit.
     if (path === 'locale' && upstream.ok) {
       const chosen = (payload as { locale?: unknown } | null)?.locale;
       if (isLocale(chosen)) {
-        response.cookies.set(LOCALE_COOKIE, chosen, preferenceCookie());
+        response.cookies.set(
+          LOCALE_COOKIE,
+          chosen,
+          preferenceCookie(credentials.telegram),
+        );
       }
     }
 
@@ -176,6 +181,8 @@ async function relay(
     signedOut: boolean;
     remember: boolean;
     isLogout: boolean;
+    /** Telegram Mini App: cookies usable inside Telegram Web's iframe. */
+    embedded: boolean;
   },
 ): Promise<{ response: NextResponse; payload: unknown }> {
   const contentType = upstream.headers.get('content-type') ?? '';
@@ -249,15 +256,15 @@ async function relay(
   const flow = upstream.headers.get('x-flow-token');
 
   if (flow) {
-    writeFlow(response.cookies, flow);
+    writeFlow(response.cookies, flow, state.embedded);
   }
 
   if (issued !== null) {
-    writeTokens(response.cookies, issued, remember);
+    writeTokens(response.cookies, issued, remember, state.embedded);
   } else if (state.signedOut) {
-    clearTokens(response.cookies);
+    clearTokens(response.cookies, state.embedded);
   } else if (state.rotated !== null) {
-    writeTokens(response.cookies, state.rotated, remember);
+    writeTokens(response.cookies, state.rotated, remember, state.embedded);
   }
 
   if (state.isLogout) {

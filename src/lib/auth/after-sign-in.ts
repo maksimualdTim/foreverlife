@@ -1,3 +1,5 @@
+import { telegramWebApp } from '@/features/telegram/web-app';
+import { api } from '@/lib/api/client';
 import { homePath } from '@/lib/auth/home-path';
 import { safeReturnPath } from '@/lib/auth/return-path';
 
@@ -18,7 +20,23 @@ export type SignedInResult = {
  * that asked for sign-in, or the account's home (admin panel or partner office). A full page load starts the
  * signed-in session with fresh server-rendered data.
  */
-export function continueAfterSignIn(result: SignedInResult): void {
+export async function continueAfterSignIn(
+  result: SignedInResult,
+): Promise<void> {
+  // Signed in with the password inside the Telegram Mini App: link this
+  // Telegram account (Laravel verifies initData) so the next launch signs in by itself.
+  const telegram = telegramWebApp();
+
+  if (telegram !== null) {
+    await api
+      .post(
+        'telegram/link',
+        { init_data: telegram.initData },
+        { handleSessionErrors: false },
+      )
+      .catch(() => undefined);
+  }
+
   if (result.intent !== null) {
     const notice =
       result.intent.status === 'failed' ? '?notice=intent-failed' : '';

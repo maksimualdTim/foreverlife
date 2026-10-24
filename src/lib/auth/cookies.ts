@@ -8,6 +8,8 @@ export const REFRESH_COOKIE = 'fl_rt';
 export const FLOW_COOKIE = 'fl_flow';
 export const LOCALE_COOKIE = 'locale';
 export const REGION_COOKIE = 'region';
+/** Set when the cabinet runs as a Telegram Mini App (the /tg entry). */
+export const TELEGRAM_COOKIE = 'fl_tg';
 
 /** Refresh before the access token actually lapses on Laravel's clock. */
 export const ACCESS_SKEW_SECONDS = 30;
@@ -21,9 +23,10 @@ export const FLOW_MAX_AGE = 60 * 120;
 export type CookieOptions = {
   httpOnly: boolean;
   secure: boolean;
-  sameSite: 'lax';
+  sameSite: 'lax' | 'none';
   path: string;
   maxAge?: number;
+  partitioned?: boolean;
 };
 
 export function cookieSecure(): boolean {
@@ -36,18 +39,30 @@ export function cookieSecure(): boolean {
   return process.env.NODE_ENV === 'production';
 }
 
-export function credentialCookie(maxAge?: number): CookieOptions {
+/**
+ * Telegram Web shows Mini Apps in a cross-site iframe, where SameSite=Lax
+ * cookies are not sent; there the cookies are SameSite=None and partitioned
+ * (CHIPS) to the Telegram page. The mobile and desktop apps open a top-level
+ * web view, where both variants work. Requires HTTPS.
+ */
+export function credentialCookie(
+  maxAge?: number,
+  embedded = false,
+): CookieOptions {
+  const crossSite = embedded && cookieSecure();
+
   return {
     httpOnly: true,
-    secure: cookieSecure(),
-    sameSite: 'lax',
+    secure: crossSite || cookieSecure(),
+    sameSite: crossSite ? 'none' : 'lax',
     path: '/',
+    ...(crossSite ? { partitioned: true } : {}),
     ...(maxAge === undefined ? {} : { maxAge }),
   };
 }
 
-export function preferenceCookie(): CookieOptions {
-  return { ...credentialCookie(PREFERENCE_MAX_AGE), httpOnly: false };
+export function preferenceCookie(embedded = false): CookieOptions {
+  return { ...credentialCookie(PREFERENCE_MAX_AGE, embedded), httpOnly: false };
 }
 
 /** The refresh cookie stores whether the person chose «remember me». */

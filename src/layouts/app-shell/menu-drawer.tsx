@@ -120,7 +120,7 @@ export function MenuDrawer({
   onLogout: () => void;
 }) {
   const { t } = useTranslation();
-  const { user, locale } = useSession();
+  const { user, locale, telegram } = useSession();
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -185,6 +185,7 @@ export function MenuDrawer({
         </h2>
 
         <nav aria-labelledby="shell-menu-title" className="flex-1">
+          {!telegram && (
           <MenuSection title={t('shell.sections.site')}>
             {siteLinks(locale).map((item) => (
               <MenuItem
@@ -197,6 +198,7 @@ export function MenuDrawer({
               />
             ))}
           </MenuSection>
+          )}
 
           {isStaff ? (
             <MenuSection title={t('shell.sections.office')}>
@@ -204,7 +206,11 @@ export function MenuDrawer({
                 item={{
                   id: 'admin',
                   labelKey: 'admin',
-                  href: '/office/admin/users',
+                  // Managers administer only MITI.
+                  href:
+                    user?.role === 'manager'
+                      ? '/office/admin/miti/learning'
+                      : '/office/admin/users',
                   icon: ShieldEllipsis,
                 }}
                 label={t('admin.shell.title')}

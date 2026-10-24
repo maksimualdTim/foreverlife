@@ -15,6 +15,7 @@ import {
   ACCESS_COOKIE,
   LOCALE_COOKIE,
   REFRESH_COOKIE,
+  TELEGRAM_COOKIE,
   encodeRefresh,
   preferenceCookie,
 } from '@/lib/auth/cookies';
@@ -30,12 +31,21 @@ import { legacyRedirect } from '@/lib/site/legacy';
  * - resolves the page language (URL prefix, then the remembered choice) and
  *   remembers a language chosen through a localized URL;
  * - answers the former WordPress URLs with permanent redirects;
- * - sends signed-out visitors of the partner office to the sign-in page.
+ * - sends signed-out visitors of the partner office to the sign-in page;
+ * - inside the Telegram Mini App (entered through /tg), keeps the visitor in
+ *   the cabinet: website pages redirect to the office.
  *
  * Laravel still authorizes every request; these checks only spare a round trip.
  */
 
 const LOCALIZED = /^\/(ru|uz|kk)(?=\/|$)/;
+
+/** Shop pages belong to the cabinet (bottom tabs «Магазин», «Корзина»). */
+const SHOP =
+  /^\/(ru|uz|kk)\/(catalog|products|programs|packages|cart|checkout|favorites|orders|shopping)(\/|$)/;
+
+/** The Mini App entry: every Telegram launch starts here. */
+const TELEGRAM_ENTRY = '/tg';
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -46,6 +56,16 @@ export async function proxy(request: NextRequest) {
   }
 
   const credentials = readCredentials(request.cookies);
+  const telegram = credentials.telegram || pathname === TELEGRAM_ENTRY;
+
+  // Public website pages are not part of the Mini App.
+  if (
+    credentials.telegram &&
+    (pathname === '/' || (LOCALIZED.test(pathname) && !SHOP.test(pathname)))
+  ) {
+    return NextResponse.redirect(publicUrl('/office', request));
+  }
+
   const pathLocale = LOCALIZED.exec(pathname)?.[1] ?? null;
   const locale = isLocale(pathLocale) ? pathLocale : credentials.locale;
   const context = {
@@ -79,7 +99,7 @@ export async function proxy(request: NextRequest) {
 
     const response = NextResponse.redirect(login);
 
-    if (signedOut) clearTokens(response.cookies);
+    if (signedOut) clearTokens(response.cookies, telegram);
 
     return response;
   }
@@ -121,6 +141,12 @@ export async function proxy(request: NextRequest) {
     requestHeaders.set('cookie', request.cookies.toString());
   }
 
+  if (pathname === TELEGRAM_ENTRY && !credentials.telegram) {
+    // This render already runs as the Mini App.
+    request.cookies.set(TELEGRAM_COOKIE, '1');
+    requestHeaders.set('cookie', request.cookies.toString());
+  }
+
   const response = NextResponse.next({ request: { headers: requestHeaders } });
 
   if (rotated !== null) {
@@ -128,13 +154,22 @@ export async function proxy(request: NextRequest) {
       response.cookies,
       rotated,
       credentials.refresh?.remember ?? false,
+      telegram,
     );
   } else if (signedOut) {
-    clearTokens(response.cookies);
+    clearTokens(response.cookies, telegram);
+  }
+
+  if (pathname === TELEGRAM_ENTRY) {
+    response.cookies.set(TELEGRAM_COOKIE, '1', preferenceCookie(true));
   }
 
   if (rememberLocale && pathLocale !== null) {
-    response.cookies.set(LOCALE_COOKIE, pathLocale, preferenceCookie());
+    response.cookies.set(
+      LOCALE_COOKIE,
+      pathLocale,
+      preferenceCookie(telegram),
+    );
   }
 
   return response;

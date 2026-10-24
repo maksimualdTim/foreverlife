@@ -115,7 +115,9 @@ export async function serverRead<T>(
 /** Who is visiting: account, region, cart size and impersonation (guests included). */
 export const getSession = cache(async (): Promise<SessionData> => {
   const context = await requestContext();
-  const session = await serverRead<Omit<SessionData, 'locale'>>('/session', {
+  const session = await serverRead<
+    Omit<SessionData, 'locale' | 'telegram'>
+  >('/session', {
     passThrough: [401],
   }).catch((error: unknown) => {
     if (error instanceof ApiError && error.status === 401) {
@@ -124,7 +126,7 @@ export const getSession = cache(async (): Promise<SessionData> => {
 
     throw error;
   });
-  const fallback: Omit<SessionData, 'locale'> = {
+  const fallback: Omit<SessionData, 'locale' | 'telegram'> = {
     user: null,
     region: { code: 'UZ', currency: 'UZS', rate: '0', locked: false },
     cartCount: 0,
@@ -136,6 +138,7 @@ export const getSession = cache(async (): Promise<SessionData> => {
   return {
     ...data,
     locale: context.locale ?? (isLocale(accountLocale) ? accountLocale : 'ru'),
+    telegram: context.telegram,
   };
 });
 

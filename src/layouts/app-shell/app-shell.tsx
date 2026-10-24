@@ -33,7 +33,7 @@ const SHOP_PATH =
  */
 export default function AppShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const { user, locale } = useSession();
+  const { user, locale, telegram } = useSession();
   const pathname = usePathname();
   const tabs = shellTabs(locale);
   const isPublicPage = PUBLIC_PATH.test(pathname);
@@ -108,7 +108,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           </main>
         </div>
 
-        {isPublicPage && <SiteFooter flush={isSitePage} />}
+        {isPublicPage && !telegram && <SiteFooter flush={isSitePage} />}
       </div>
 
       <BottomNav tabs={tabs} pathname={pathname} />
