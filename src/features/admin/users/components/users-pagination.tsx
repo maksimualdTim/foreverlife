@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { pagerItemClass } from '../../components/pager';
-import type { AdminUser, Pagination } from '../types';
+import type { Pagination } from '../types';
 
 type PaginationItem = number | 'ellipsis-left' | 'ellipsis-right';
 
@@ -46,7 +46,7 @@ export function UsersPagination({
   users,
   onPage,
 }: {
-  users: Pagination<AdminUser>;
+  users: Pagination<unknown>;
   onPage: (page: number) => void;
 }) {
   const { t } = useTranslation();

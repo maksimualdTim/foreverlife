@@ -6,6 +6,7 @@ import {
   Clapperboard,
   FileText,
   FolderOpen,
+  Gift,
   Globe,
   GraduationCap,
   LayoutGrid,
@@ -48,6 +49,13 @@ const users: AdminNavItem = {
   labelKey: 'users',
   href: '/office/admin/users',
   icon: Users,
+};
+
+const gifts: AdminNavItem = {
+  id: 'gifts',
+  labelKey: 'gifts',
+  href: '/office/admin/gifts',
+  icon: Gift,
 };
 
 const statistics: AdminNavItem = {
@@ -181,7 +189,7 @@ export function adminNavigation(
       {
         id: 'management',
         labelKey: 'management',
-        items: [users, statistics, finance],
+        items: [users, gifts, statistics, finance],
       },
       { id: 'shop', labelKey: 'shop', items: shopItems },
       { id: 'miti', labelKey: 'miti', items: mitiItems },
@@ -190,9 +198,10 @@ export function adminNavigation(
     ];
   }
 
-  // Managers administer MITI, as in the legacy dashboard.
+  // Managers administer gifts and MITI, as in the legacy dashboard.
   if (role === 'manager') {
     return [
+      { id: 'management', labelKey: 'management', items: [gifts] },
       { id: 'miti', labelKey: 'miti', items: mitiItems },
       { id: 'system', labelKey: 'system', items: [settings] },
       links,

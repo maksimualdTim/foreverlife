@@ -17,10 +17,10 @@ export default async function AdminLayout({
   children: ReactNode;
 }) {
   const [{ user }, { path }] = await Promise.all([getSession(), requestContext()]);
-  // Managers administer only the MITI learning module.
-  const isMitiManager = user?.role === 'manager' && /^\/office\/admin\/miti(\/|\?|$)/.test(path);
+  // Managers administer only gifts and the MITI learning module.
+  const isManagerSection = user?.role === 'manager' && /^\/office\/admin\/(miti|gifts)(\/|\?|$)/.test(path);
 
-  if (user?.role !== 'admin' && !isMitiManager) {
+  if (user?.role !== 'admin' && !isManagerSection) {
     forbidden();
   }
 

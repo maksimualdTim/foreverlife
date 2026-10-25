@@ -24,6 +24,7 @@
       },
       "nav": {
         "users": "Foydalanuvchilar",
+        "gifts": "Sovg‘alar",
         "statistics": "Statistika",
         "finance": "Moliya",
         "products": "Mahsulotlar",
@@ -168,6 +169,30 @@
         "unbanText": "Blokdan chiqarilgandan so‘ng foydalanuvchi yana shaxsiy kabinetga kira oladi.",
         "banned": "Foydalanuvchi bloklandi",
         "unbanned": "Foydalanuvchi blokdan chiqarildi"
+      }
+    },
+    "gifts": {
+      "title": "Sovg‘alar",
+      "description": "Foydalanuvchilar sovg‘alarini boshqarish. Jami yozuvlar: {{total}}",
+      "filters": "Filtrlar",
+      "list": "Foydalanuvchilar ro‘yxati",
+      "gift": "Sovg‘a",
+      "allUsers": "Barcha foydalanuvchilar",
+      "withGift": "Sovg‘a berilgan",
+      "withoutGift": "Sovg‘asiz",
+      "status": "Foydalanuvchi statusi",
+      "statusDateFrom": "Status olingan sanadan",
+      "statusDateTo": "Status olingan sanagacha",
+      "given": "Sovg‘a berildi",
+      "givenToast": "Sovg‘a berildi",
+      "revokedToast": "Sovg‘a bekor qilindi",
+      "noName": "Ismsiz",
+      "columns": {
+        "user": "Foydalanuvchi",
+        "status": "Status",
+        "statusDate": "Status olingan sana",
+        "gift": "Sovg‘a",
+        "giftDate": "Berilgan sana"
       }
     },
     "impersonation": {
