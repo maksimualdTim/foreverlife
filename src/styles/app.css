@@ -6,7 +6,8 @@
 
 /*
  * HeroUI: only the base, theme and the components the app still uses
- * (Modal, Dropdown/Menu, Popover, Toast, InputOTP, Spinner, Separator, Label).
+ * (Modal, Dropdown/Menu, Popover, Toast, InputOTP, Spinner, Separator, Label,
+ * Table).
  * Importing the whole library added ~400 KB of unused CSS to every page.
  */
 @import '@heroui/styles/base' layer(base);
@@ -27,6 +28,7 @@
 @import '@heroui/styles/components/modal.css' layer(components);
 @import '@heroui/styles/components/toast.css' layer(components);
 @import '@heroui/styles/components/input-otp.css' layer(components);
+@import '@heroui/styles/components/table.css' layer(components);
 @import '@heroui/styles/themes/default' layer(theme);
 @import '@heroui/styles/utilities';
 @import '@heroui/styles/variants';

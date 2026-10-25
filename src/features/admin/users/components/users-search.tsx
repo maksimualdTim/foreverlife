@@ -12,6 +12,7 @@ import {
 type Props = {
   initialValue: string;
   onSearch: (value: string | null) => void;
+  placeholder?: string;
   className?: string;
 };
 
@@ -21,6 +22,7 @@ const SEARCH_DELAY = 400;
 export default function UsersSearch({
   initialValue,
   onSearch,
+  placeholder,
   className,
 }: Props) {
   const { t } = useTranslation();
@@ -86,7 +88,7 @@ export default function UsersSearch({
             setValue(event.target.value);
             scheduleSearch(event.target.value);
           }}
-          placeholder={t('admin.users.searchPlaceholder')}
+          placeholder={placeholder ?? t('admin.users.searchPlaceholder')}
           autoComplete="off"
           className={cn(
             fieldControlClass,

@@ -195,6 +195,29 @@
         "giftDate": "Дата выдачи"
       }
     },
+    "orders": {
+      "title": "Заказы",
+      "total": "Всего заказов: {{total}}",
+      "filters": "Фильтры",
+      "list": "Список заказов",
+      "searchPlaceholder": "Номер заказа, ФИО или телефон",
+      "type": "Тип заказа",
+      "status": "Статус",
+      "allTypes": "Все типы",
+      "allStatuses": "Все статусы",
+      "allWallets": "Любая оплата",
+      "open": "Открыть заказ {{id}}",
+      "columns": {
+        "order": "Заказ",
+        "customer": "Покупатель",
+        "type": "Тип",
+        "payment": "Оплата",
+        "status": "Статус",
+        "items": "Товаров",
+        "pv": "PV",
+        "total": "Сумма"
+      }
+    },
     "impersonation": {
       "label": "Режим просмотра аккаунта",
       "signedInAs": "Вы вошли как",

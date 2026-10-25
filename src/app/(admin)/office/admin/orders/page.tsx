@@ -6,7 +6,6 @@ import AdminOrdersPage from '@/views/admin/orders/index';
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
-type OrdersProps = Parameters<typeof AdminOrdersPage>[0];
 
 export const generateMetadata = () => privateMetadata('commerce.orders');
 
@@ -18,16 +17,9 @@ export default async function Page({ searchParams }: Props) {
     'wallet',
     'page',
   ]);
-  const data = await serverRead<Pick<OrdersProps, 'orders' | 'filters'>>(
+  const data = await serverRead<Parameters<typeof AdminOrdersPage>[0]>(
     `/admin/orders${query}`,
   );
 
-  return (
-    <AdminOrdersPage
-      key={query}
-      orders={data.orders}
-      filters={data.filters}
-      isAdmin
-    />
-  );
+  return <AdminOrdersPage {...data} />;
 }

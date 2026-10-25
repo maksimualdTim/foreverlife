@@ -195,6 +195,29 @@
         "giftDate": "Berilgan sana"
       }
     },
+    "orders": {
+      "title": "Buyurtmalar",
+      "total": "Jami buyurtmalar: {{total}}",
+      "filters": "Filtrlar",
+      "list": "Buyurtmalar ro‘yxati",
+      "searchPlaceholder": "Buyurtma raqami, F.I.Sh. yoki telefon",
+      "type": "Buyurtma turi",
+      "status": "Holat",
+      "allTypes": "Barcha turlar",
+      "allStatuses": "Barcha holatlar",
+      "allWallets": "Har qanday to‘lov",
+      "open": "{{id}} buyurtmasini ochish",
+      "columns": {
+        "order": "Buyurtma",
+        "customer": "Xaridor",
+        "type": "Turi",
+        "payment": "To‘lov",
+        "status": "Holat",
+        "items": "Tovarlar",
+        "pv": "PV",
+        "total": "Summa"
+      }
+    },
     "impersonation": {
       "label": "Hisobni ko‘rish rejimi",
       "signedInAs": "Siz quyidagi hisobdasiz:",
