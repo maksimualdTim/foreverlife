@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { publicUrl } from '@/lib/site/public-url';
 import { clearTokens } from '@/lib/api/laravel';
+import { TELEGRAM_COOKIE } from '@/lib/auth/cookies';
 import { safeReturnPath } from '@/lib/auth/return-path';
 
 /**
@@ -17,7 +18,10 @@ export function GET(request: NextRequest) {
   }
 
   const response = NextResponse.redirect(login);
-  clearTokens(response.cookies);
+  clearTokens(
+    response.cookies,
+    request.cookies.get(TELEGRAM_COOKIE)?.value === '1',
+  );
   response.headers.set('Cache-Control', 'private, no-store');
 
   return response;

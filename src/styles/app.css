@@ -343,3 +343,16 @@ input:not([type='checkbox']):not([type='radio']) {
     animation-iteration-count: 1 !important;
   }
 }
+
+/*
+|--------------------------------------------------------------------------
+| Telegram Mini App
+|--------------------------------------------------------------------------
+| Telegram reports the areas its own controls cover (Bot API 8.0+); outside
+| Telegram the variables are unset and nothing moves.
+*/
+html[data-telegram] body {
+  padding-top: var(--tg-content-safe-area-inset-top, 0px);
+  padding-bottom: var(--tg-content-safe-area-inset-bottom, 0px);
+  overscroll-behavior-y: none;
+}

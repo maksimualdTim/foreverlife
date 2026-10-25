@@ -3,7 +3,7 @@ import { forbidden } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import AdminShell from '@/layouts/admin-shell/admin-shell';
-import { getSession } from '@/lib/api/server';
+import { getSession, requestContext } from '@/lib/api/server';
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -16,9 +16,11 @@ export default async function AdminLayout({
 }: {
   children: ReactNode;
 }) {
-  const { user } = await getSession();
+  const [{ user }, { path }] = await Promise.all([getSession(), requestContext()]);
+  // Managers administer only the MITI learning module.
+  const isMitiManager = user?.role === 'manager' && /^\/office\/admin\/miti(\/|\?|$)/.test(path);
 
-  if (user?.role !== 'admin') {
+  if (user?.role !== 'admin' && !isMitiManager) {
     forbidden();
   }
 

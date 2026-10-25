@@ -84,8 +84,9 @@ export function SiteHeader({
   onOpenMenu: () => void;
 }) {
   const { t } = useTranslation();
-  const { user, locale } = useSession();
-  const home = `/${locale}`;
+  const { user, locale, telegram } = useSession();
+  // Inside Telegram the logo leads to the cabinet, never to the website.
+  const home = telegram ? '/office' : `/${locale}`;
 
   return (
     <header className="border-b border-line/70 bg-canvas/90 backdrop-blur supports-[backdrop-filter]:bg-canvas/75 lg:bg-white/90">
@@ -118,7 +119,11 @@ export function SiteHeader({
 
         <nav
           aria-label={t('shell.sections.site')}
-          className="hidden flex-1 justify-center xl:flex"
+          className={cn(
+            'hidden flex-1 justify-center',
+            // The Telegram Mini App shows only the cabinet.
+            !telegram && 'xl:flex',
+          )}
         >
           <ul className="flex items-center gap-1">
             {siteLinks(locale).map((link) => {

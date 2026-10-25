@@ -21,6 +21,7 @@ export default async function Page({
   return (
     <LoginPage
       notice={typeof query.notice === 'string' ? query.notice : null}
+      telegram={query.telegram === 'link'}
     />
   );
 }

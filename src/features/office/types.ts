@@ -14,6 +14,8 @@ export type CurrentUser = {
 
   role: UserRole;
   market: string;
+  /** A Telegram account is linked (Mini App sign-in). */
+  telegramLinked?: boolean;
 };
 
 export type RegionCode = 'UZ' | 'KZ';

@@ -19,7 +19,8 @@
         "management": "Басқару",
         "shop": "Дүкен",
         "system": "Жүйе",
-        "links": "Өтулер"
+        "links": "Өтулер",
+        "miti": "MITI оқыту"
       },
       "nav": {
         "users": "Пайдаланушылар",
@@ -35,7 +36,15 @@
         "maintenance": "Техникалық жұмыстар",
         "settings": "Баптаулар",
         "toSite": "Сайтқа",
-        "toOffice": "Кабинетке"
+        "toOffice": "Кабинетке",
+        "mitiLearning": "Сабақтар",
+        "mitiMedia": "Медиатека",
+        "mitiMaterials": "Материалдар",
+        "mitiFirstSteps": "Алғашқы қадамдар",
+        "mitiNews": "Жаңалықтар",
+        "mitiEvents": "Іс-шаралар",
+        "mitiAccess": "Қолжетімділік",
+        "mitiBroadcasts": "Хабарламалар"
       }
     },
     "roles": {

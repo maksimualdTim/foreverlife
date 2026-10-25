@@ -19,7 +19,8 @@
         "management": "Управление",
         "shop": "Магазин",
         "system": "Система",
-        "links": "Переходы"
+        "links": "Переходы",
+        "miti": "Обучение MITI"
       },
       "nav": {
         "users": "Пользователи",
@@ -35,7 +36,15 @@
         "maintenance": "Техработы",
         "settings": "Настройки",
         "toSite": "На сайт",
-        "toOffice": "В кабинет"
+        "toOffice": "В кабинет",
+        "mitiLearning": "Уроки",
+        "mitiMedia": "Медиатека",
+        "mitiMaterials": "Материалы",
+        "mitiFirstSteps": "Первые шаги",
+        "mitiNews": "Новости",
+        "mitiEvents": "События",
+        "mitiAccess": "Доступ",
+        "mitiBroadcasts": "Рассылки"
       }
     },
     "roles": {

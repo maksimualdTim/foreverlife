@@ -12,4 +12,6 @@ export type SessionData = {
   };
   /** The language this page renders in. */
   locale: Locale;
+  /** The cabinet runs as a Telegram Mini App. */
+  telegram: boolean;
 };

@@ -1,6 +1,7 @@
 import {
   Database,
   FileText,
+  GraduationCap,
   Home,
   Info,
   Briefcase,
@@ -118,6 +119,12 @@ export function siteLinks(locale: string): ShellLink[] {
 }
 
 export const officeLinks: ShellLink[] = [
+  {
+    id: 'miti',
+    labelKey: 'office.miti',
+    href: '/office/miti',
+    icon: GraduationCap,
+  },
   {
     id: 'status',
     labelKey: 'office.status',

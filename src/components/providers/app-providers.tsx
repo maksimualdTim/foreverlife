@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { I18nextProvider } from 'react-i18next';
 
+import { TelegramBridge } from '@/features/telegram/telegram-bridge';
 import { createI18n, setActiveI18n } from '@/i18n';
 import { isLocale, type Locale } from '@/i18n/config';
 import { SessionProvider } from '@/lib/session/context';
@@ -56,7 +57,10 @@ export function AppProviders({
 
   return (
     <I18nextProvider i18n={i18n}>
-      <SessionProvider value={value}>{children}</SessionProvider>
+      <SessionProvider value={value}>
+        {session.telegram && <TelegramBridge />}
+        {children}
+      </SessionProvider>
     </I18nextProvider>
   );
 }

@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { REGION_COOKIE, preferenceCookie } from '@/lib/auth/cookies';
+import {
+  REGION_COOKIE,
+  TELEGRAM_COOKIE,
+  preferenceCookie,
+} from '@/lib/auth/cookies';
 
 /**
  * Remembers the market whose prices a guest sees (UZ or KZ). Laravel reads
@@ -24,7 +28,11 @@ export async function POST(request: NextRequest) {
   }
 
   const response = NextResponse.json({ region });
-  response.cookies.set(REGION_COOKIE, region, preferenceCookie());
+  response.cookies.set(
+    REGION_COOKIE,
+    region,
+    preferenceCookie(request.cookies.get(TELEGRAM_COOKIE)?.value === '1'),
+  );
 
   return response;
 }
