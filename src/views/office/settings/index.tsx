@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button';
 import { IconTile } from '@/components/ui/icon-tile';
 import { PageTitle } from '@/components/ui/typography';
 import { Panel } from '@/features/office/components/panel';
-import { ChangePasswordForm } from '@/features/settings/components/change-password-form';
 import { LanguageSwitch } from '@/layouts/app-shell/language-switch';
 import { signOut } from '@/lib/auth/sign-out';
 
@@ -33,9 +32,8 @@ export default function SettingsPage() {
         {t('office.settings.title')}
       </PageTitle>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-6">
-        <ChangePasswordForm />
-
+      {/* Accounts sign in with Telegram: there is no password to change. */}
+      <div className="grid max-w-2xl items-start gap-4 lg:gap-6">
         <Panel
           as="section"
           padding="none"

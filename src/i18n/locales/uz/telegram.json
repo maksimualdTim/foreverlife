@@ -3,11 +3,11 @@
     "signingIn": "Telegram orqali kirilmoqda…",
     "accountUnavailable": "Ushbu Telegramga bog‘langan akkaunt bloklangan yoki faollashtirilmagan.",
     "failed": "Telegram orqali kirib bo‘lmadi.",
-    "signInWithPassword": "Parol bilan kirish",
-    "linkNotice": "Bir marta raqam va parol bilan kiring — Telegram akkauntga bog‘lanadi va keyin kabinet darhol ochiladi.",
+    "linkNotice": "Bir marta Telegram orqali kiring — hisobingiz telefon raqami bo‘yicha topiladi va keyin kabinet darhol ochiladi.",
     "linkTitle": "Telegramni bog‘laysizmi?",
     "linkQuestion": "{{name}} akkaunti uchun kabinet Telegramda parolsiz ochiladi.",
     "link": "Bog‘lash",
-    "notNow": "Hozir emas"
+    "notNow": "Hozir emas",
+    "signIn": "Telegram orqali kirish"
   }
 }

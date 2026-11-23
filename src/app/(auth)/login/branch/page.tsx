@@ -9,7 +9,7 @@ import SelectBranchPage from '@/views/auth/select-branch';
 export const generateMetadata = () => privateMetadata('auth.branch.title');
 
 export default async function Page() {
-  // The accounts were verified by the password a moment ago (workflow session).
+  // The accounts were found by the phone Telegram verified a moment ago (workflow session).
   const state = await serverRead<Props>('/login/branch', {
     passThrough: [422],
   }).catch((error: unknown) => {
