@@ -5,12 +5,13 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FormAlert } from '@/features/auth/components/form-field';
-import SignInForm from '@/features/auth/components/sign-in-form';
+import TelegramSignIn from '@/features/auth/components/telegram-sign-in';
 import AuthLayout from '@/layouts/auth-layout';
 
 /**
- * Sign-in. `?notice=password-reset` is set by the recovery screen after a
- * successful reset; the notice is presentation state of this page only.
+ * Sign-in with Telegram. `?notice=password-reset` was set by the recovery
+ * screen after a successful reset; the notice is presentation state of this
+ * page only.
  */
 export default function LoginPage({
   notice,
@@ -37,11 +38,13 @@ export default function LoginPage({
   return (
     <AuthLayout>
       <div className="flex w-full flex-col gap-5">
-        {telegram && <FormAlert tone="info">{t('telegram.linkNotice')}</FormAlert>}
+        {telegram && (
+          <FormAlert tone="info">{t('telegram.linkNotice')}</FormAlert>
+        )}
         {passwordReset && (
           <FormAlert tone="success">{t('auth.recovery.success')}</FormAlert>
         )}
-        <SignInForm />
+        <TelegramSignIn />
       </div>
     </AuthLayout>
   );

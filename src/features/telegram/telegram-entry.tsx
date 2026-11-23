@@ -18,8 +18,8 @@ type State = 'loading' | 'unavailable' | 'error';
 
 /**
  * Signs the person in with Telegram's signed launch data. A linked account
- * goes straight to the cabinet; otherwise the sign-in form opens once and
- * links this Telegram account after the password is verified.
+ * goes straight to the cabinet; otherwise the person signs in once with
+ * Telegram Login, which saves this Telegram account on the account.
  */
 export default function TelegramEntry() {
   const { t } = useTranslation();
@@ -27,7 +27,9 @@ export default function TelegramEntry() {
 
   useEffect(() => {
     let cancelled = false;
-    const next = safeReturnPath(new URLSearchParams(window.location.search).get('next')) ?? '/office';
+    const next =
+      safeReturnPath(new URLSearchParams(window.location.search).get('next')) ??
+      '/office';
 
     void (async () => {
       const app = await waitForTelegram();
@@ -45,13 +47,21 @@ export default function TelegramEntry() {
       forgetSignOut();
 
       try {
-        const result = await api.post<{ status: string }>('auth/telegram', { init_data: app.initData }, { handleSessionErrors: false });
+        const result = await api.post<{ status: string }>(
+          'auth/telegram',
+          { init_data: app.initData },
+          { handleSessionErrors: false },
+        );
         window.location.replace(
-          result.status === 'authenticated' ? next : `/login?telegram=link&next=${encodeURIComponent(next)}`,
+          result.status === 'authenticated'
+            ? next
+            : `/login?telegram=link&next=${encodeURIComponent(next)}`,
         );
       } catch (error) {
         if (!cancelled) {
-          setState(isApiError(error) && error.status === 403 ? 'unavailable' : 'error');
+          setState(
+            isApiError(error) && error.status === 403 ? 'unavailable' : 'error',
+          );
         }
       }
     })();
@@ -71,10 +81,14 @@ export default function TelegramEntry() {
       ) : (
         <>
           <p role="alert" className="max-w-sm text-[17px] text-ink">
-            {t(state === 'unavailable' ? 'telegram.accountUnavailable' : 'telegram.failed')}
+            {t(
+              state === 'unavailable'
+                ? 'telegram.accountUnavailable'
+                : 'telegram.failed',
+            )}
           </p>
           <Link href="/login?telegram=link" className={buttonClass()}>
-            {t('telegram.signInWithPassword')}
+            {t('telegram.signIn')}
           </Link>
         </>
       )}

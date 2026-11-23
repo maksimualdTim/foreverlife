@@ -22,9 +22,11 @@ export type SignedInResult = {
  */
 export async function continueAfterSignIn(
   result: SignedInResult,
+  /** The return path when it is not in this page's ?next= (Telegram Login round trip). */
+  returnPath?: string | null,
 ): Promise<void> {
-  // Signed in with the password inside the Telegram Mini App: link this
-  // Telegram account (Laravel verifies initData) so the next launch signs in by itself.
+  // Signed in inside the Telegram Mini App: link this Telegram account
+  // (Laravel verifies initData) so the next launch signs in by itself.
   const telegram = telegramWebApp();
 
   if (telegram !== null) {
@@ -46,9 +48,9 @@ export async function continueAfterSignIn(
     return;
   }
 
-  const next = safeReturnPath(
-    new URLSearchParams(window.location.search).get('next'),
-  );
+  const next =
+    returnPath ??
+    safeReturnPath(new URLSearchParams(window.location.search).get('next'));
 
   window.location.assign(next ?? homePath(result.user.role));
 }
