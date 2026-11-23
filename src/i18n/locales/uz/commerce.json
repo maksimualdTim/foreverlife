@@ -162,6 +162,7 @@
       "points": "Ballar",
       "pricesHint": "Narxlar shartli birlikda; do‘konda ichki kurs bo‘yicha davlat valyutasida ko‘rsatiladi.",
       "saved": "Dastur saqlandi."
-    }
+    },
+    "legacyOrder": "Eski tizimdagi buyurtma: yangi kabinetda u uchun ballar va faollik hisoblanmaydi."
   }
 }

@@ -20,12 +20,12 @@
         "shop": "Do‘kon",
         "system": "Tizim",
         "links": "O‘tishlar",
-        "miti": "MITI ta’limi"
+        "miti": "MITI ta’limi",
+        "reports": "Hisobotlar"
       },
       "nav": {
         "users": "Foydalanuvchilar",
         "gifts": "Sovg‘alar",
-        "statistics": "Statistika",
         "finance": "Moliya",
         "products": "Mahsulotlar",
         "categories": "Kategoriyalar",
@@ -45,7 +45,15 @@
         "mitiNews": "Yangiliklar",
         "mitiEvents": "Tadbirlar",
         "mitiAccess": "Kirish huquqi",
-        "mitiBroadcasts": "Xabarnomalar"
+        "mitiBroadcasts": "Xabarnomalar",
+        "reportStatistics": "Umumiy statistika",
+        "reportTravelers": "Sayohatchilar",
+        "reportRanks": "Foydalanuvchi statusi",
+        "reportPackages": "Sotib olingan paketlar",
+        "reportUpgrades": "Yangilangan paketlar",
+        "reportInvite": "Invite bonus",
+        "reportCashback": "Cashback bonus",
+        "reportStep": "Step bonus"
       }
     },
     "roles": {
@@ -312,6 +320,141 @@
       "adminBypass": "Administratorlar va faol yordam seanslari kabinetga kira oladi.",
       "save": "Sozlamalarni saqlash",
       "saved": "Texnik xizmat sozlamalari saqlandi."
+    },
+    "reports": {
+      "filters": "Filtrlar",
+      "list": "Hisobot yozuvlari",
+      "empty": "Yozuvlar yo‘q",
+      "records": "Jami yozuvlar",
+      "found": "Topildi",
+      "amount": "Summa",
+      "legacy": "Eski tizim",
+      "paid": "To‘langan",
+      "unpaid": "To‘lanmagan",
+      "package": "Paket",
+      "allPackages": "Barcha paketlar",
+      "year": "Hisobot yili",
+      "market": "Davlat",
+      "allMarkets": "Barcha davlatlar",
+      "columns": {
+        "number": "№",
+        "package": "Paket",
+        "amount": "Summa",
+        "user": "Ism Familiya",
+        "time": "Vaqt",
+        "title": "Nomi",
+        "payment": "To‘lov summasi",
+        "status": "Holat"
+      },
+      "statistics": {
+        "title": "Umumiy statistika",
+        "description": "{{year}} yil oylar bo‘yicha ko‘rsatkichlar, summalar sh.b.da",
+        "list": "Oylar bo‘yicha statistika",
+        "total": "Jami",
+        "columns": {
+          "number": "№",
+          "month": "Oy nomi",
+          "users": "Yangi foydalanuvchilar",
+          "travels": "Sayohatlar",
+          "auto": "Avtobonus",
+          "islambek": "Islombek",
+          "shohida": "Shohida",
+          "step": "Step bonus",
+          "invite": "Invite bonus",
+          "cashback": "Cashback bonus",
+          "packages": "Sotib olingan paketlar",
+          "upgrades": "Yangilangan paketlar",
+          "turnover": "Umumiy tovar aylanmasi",
+          "cards": "Kartalar"
+        }
+      },
+      "travelers": {
+        "title": "Sayohatchilar",
+        "description": "Statuslar uchun yo‘llanmalar: hamkor sayohat qilganda belgilang.",
+        "users": "Foydalanuvchilar",
+        "period": "Davr",
+        "wholePeriod": "Butun davr",
+        "traveled": "Sayohat qilgan",
+        "traveledShort": "Bordi",
+        "all": "Barchasi",
+        "yes": "Ha",
+        "no": "Yo‘q",
+        "status": "Status",
+        "allStatuses": "Barcha statuslar",
+        "tripsCount": "Yo‘llanmalar soni",
+        "allTrips": "Barcha yo‘llanmalar",
+        "from": "Sanadan",
+        "to": "Sanagacha",
+        "trip": {
+          "rank": "Status",
+          "date": "Sana",
+          "amount": "Summa",
+          "traveled": "Bordi"
+        },
+        "tripsTotal": "Yo‘llanmalar",
+        "used": "Ishlatilgan",
+        "left": "Qolgan",
+        "amountTotal": "Summa",
+        "amountUsed": "Ishlatilgan",
+        "amountLeft": "Qolgan",
+        "ordersCount": "Buyurtmalar",
+        "orders": "Foydalanuvchi buyurtmalari",
+        "noOrders": "Foydalanuvchida paket buyurtmalari yo‘q",
+        "noTrips": "Sayohatlar yo‘q",
+        "showOrders": "Buyurtmalarni ko‘rsatish",
+        "hideOrders": "Buyurtmalarni yashirish",
+        "markedToast": "Sayohat belgilandi",
+        "unmarkedToast": "Belgi olib tashlandi"
+      },
+      "ranks": {
+        "title": "Foydalanuvchi statusi",
+        "description": "Hamkorlarning joriy statusi va olingan sanasi.",
+        "rank": "Status",
+        "allRanks": "Barcha statuslar",
+        "limit": "Sahifada",
+        "awardedAt": "Berilgan"
+      },
+      "packages": {
+        "title": "Sotib olingan paketlar",
+        "description": "Paket xaridlari, eski tizim tarixi bilan."
+      },
+      "upgrades": {
+        "title": "Yangilangan paketlar",
+        "description": "Paket apgreydlari, eski tizim tarixi bilan."
+      },
+      "bonuses": {
+        "from": "{{name}} dan",
+        "period": "Davr {{from}} — {{to}}",
+        "invite": {
+          "name": "Invite bonus",
+          "title": "Invite bonus",
+          "description": "Taklif qilingan hamkorlar uchun bonus (avvalgi Hamkor bonus)."
+        },
+        "cashback": {
+          "name": "Cashback bonus",
+          "title": "Cashback bonus",
+          "description": "Shaxsiy xaridlar uchun keshbek, sovg‘a balansiga tushadi."
+        },
+        "step": {
+          "name": "Step bonus",
+          "title": "Step bonus",
+          "description": "Kichik shox hajmi uchun binar bonus."
+        }
+      },
+      "months": {
+        "1": "Yanvar",
+        "2": "Fevral",
+        "3": "Mart",
+        "4": "Aprel",
+        "5": "May",
+        "6": "Iyun",
+        "7": "Iyul",
+        "8": "Avgust",
+        "9": "Sentyabr",
+        "10": "Oktyabr",
+        "11": "Noyabr",
+        "12": "Dekabr"
+      }
     }
   }
 }

@@ -1,11 +1,15 @@
 import {
+  Award,
   BarChart3,
   Banknote,
   CalendarDays,
   ChartPie,
+  CircleArrowUp,
   Clapperboard,
+  Coins,
   FileText,
   FolderOpen,
+  Footprints,
   Gift,
   Globe,
   GraduationCap,
@@ -16,8 +20,11 @@ import {
   Megaphone,
   Newspaper,
   Package,
+  PackageCheck,
+  Plane,
   ShieldCheck,
   Settings,
+  UserPlus,
   UserRound,
   Users,
   Wallet,
@@ -58,14 +65,6 @@ const gifts: AdminNavItem = {
   icon: Gift,
 };
 
-const statistics: AdminNavItem = {
-  id: 'statistics',
-  labelKey: 'statistics',
-  href: '/office/admin/statistics',
-  icon: ChartPie,
-  soon: true,
-};
-
 const finance: AdminNavItem = {
   id: 'finance',
   labelKey: 'finance',
@@ -73,6 +72,58 @@ const finance: AdminNavItem = {
   icon: Wallet,
   soon: true,
 };
+
+/** Reports restored from the legacy dashboard (/admin/reports/*, /admin/ranks). */
+const reportItems: AdminNavItem[] = [
+  {
+    id: 'reportStatistics',
+    labelKey: 'reportStatistics',
+    href: '/office/admin/reports/statistics',
+    icon: ChartPie,
+  },
+  {
+    id: 'reportTravelers',
+    labelKey: 'reportTravelers',
+    href: '/office/admin/reports/travelers?traveled=no',
+    icon: Plane,
+  },
+  {
+    id: 'reportRanks',
+    labelKey: 'reportRanks',
+    href: '/office/admin/reports/ranks',
+    icon: Award,
+  },
+  {
+    id: 'reportPackages',
+    labelKey: 'reportPackages',
+    href: '/office/admin/reports/packages',
+    icon: PackageCheck,
+  },
+  {
+    id: 'reportUpgrades',
+    labelKey: 'reportUpgrades',
+    href: '/office/admin/reports/upgrades',
+    icon: CircleArrowUp,
+  },
+  {
+    id: 'reportInvite',
+    labelKey: 'reportInvite',
+    href: '/office/admin/reports/invite-bonuses',
+    icon: UserPlus,
+  },
+  {
+    id: 'reportCashback',
+    labelKey: 'reportCashback',
+    href: '/office/admin/reports/cashback-bonuses',
+    icon: Coins,
+  },
+  {
+    id: 'reportStep',
+    labelKey: 'reportStep',
+    href: '/office/admin/reports/step-bonuses',
+    icon: Footprints,
+  },
+];
 
 const settings: AdminNavItem = {
   id: 'settings',
@@ -110,14 +161,54 @@ const shopItems: AdminNavItem[] = [
 
 /** MITI learning module: content, access and Telegram broadcasts. */
 const mitiItems: AdminNavItem[] = [
-  { id: 'mitiLearning', labelKey: 'mitiLearning', href: '/office/admin/miti/learning', icon: GraduationCap },
-  { id: 'mitiMedia', labelKey: 'mitiMedia', href: '/office/admin/miti/media', icon: Clapperboard },
-  { id: 'mitiMaterials', labelKey: 'mitiMaterials', href: '/office/admin/miti/materials', icon: FolderOpen },
-  { id: 'mitiFirstSteps', labelKey: 'mitiFirstSteps', href: '/office/admin/miti/first-steps', icon: ListOrdered },
-  { id: 'mitiNews', labelKey: 'mitiNews', href: '/office/admin/miti/news', icon: Newspaper },
-  { id: 'mitiEvents', labelKey: 'mitiEvents', href: '/office/admin/miti/events', icon: CalendarDays },
-  { id: 'mitiAccess', labelKey: 'mitiAccess', href: '/office/admin/miti/users', icon: ShieldCheck },
-  { id: 'mitiBroadcasts', labelKey: 'mitiBroadcasts', href: '/office/admin/miti/broadcasts', icon: Megaphone },
+  {
+    id: 'mitiLearning',
+    labelKey: 'mitiLearning',
+    href: '/office/admin/miti/learning',
+    icon: GraduationCap,
+  },
+  {
+    id: 'mitiMedia',
+    labelKey: 'mitiMedia',
+    href: '/office/admin/miti/media',
+    icon: Clapperboard,
+  },
+  {
+    id: 'mitiMaterials',
+    labelKey: 'mitiMaterials',
+    href: '/office/admin/miti/materials',
+    icon: FolderOpen,
+  },
+  {
+    id: 'mitiFirstSteps',
+    labelKey: 'mitiFirstSteps',
+    href: '/office/admin/miti/first-steps',
+    icon: ListOrdered,
+  },
+  {
+    id: 'mitiNews',
+    labelKey: 'mitiNews',
+    href: '/office/admin/miti/news',
+    icon: Newspaper,
+  },
+  {
+    id: 'mitiEvents',
+    labelKey: 'mitiEvents',
+    href: '/office/admin/miti/events',
+    icon: CalendarDays,
+  },
+  {
+    id: 'mitiAccess',
+    labelKey: 'mitiAccess',
+    href: '/office/admin/miti/users',
+    icon: ShieldCheck,
+  },
+  {
+    id: 'mitiBroadcasts',
+    labelKey: 'mitiBroadcasts',
+    href: '/office/admin/miti/broadcasts',
+    icon: Megaphone,
+  },
 ];
 
 const systemItems: AdminNavItem[] = [
@@ -172,7 +263,7 @@ function linkItems(role: UserRole, locale: string): AdminNavItem[] {
 
 /**
  * Admin navigation by role. Administrators get every section; the other
- * staff roles keep their previous set (users, upcoming reports, settings).
+ * staff roles keep their previous set (users, upcoming finance, settings).
  */
 export function adminNavigation(
   role: UserRole,
@@ -189,8 +280,9 @@ export function adminNavigation(
       {
         id: 'management',
         labelKey: 'management',
-        items: [users, gifts, statistics, finance],
+        items: [users, gifts, finance],
       },
+      { id: 'reports', labelKey: 'reports', items: reportItems },
       { id: 'shop', labelKey: 'shop', items: shopItems },
       { id: 'miti', labelKey: 'miti', items: mitiItems },
       { id: 'system', labelKey: 'system', items: systemItems },
@@ -212,7 +304,7 @@ export function adminNavigation(
     {
       id: 'management',
       labelKey: 'management',
-      items: [users, statistics, finance],
+      items: [users, finance],
     },
     { id: 'system', labelKey: 'system', items: [settings] },
     links,
@@ -227,5 +319,7 @@ export function isAdminNavItemActive(
     return false;
   }
 
-  return pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const href = item.href.split('?')[0];
+
+  return pathname === href || pathname.startsWith(`${href}/`);
 }

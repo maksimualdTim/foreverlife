@@ -29,7 +29,11 @@ export default function OrderDetails({
   const router = useRouter();
   const [delivering, setDelivering] = useState(false);
   const currency = (code: string) =>
-    code === 'UZS' || code === 'KZT' ? t(`shell.currencies.${code}`) : code;
+    code === 'UZS' || code === 'KZT'
+      ? t(`shell.currencies.${code}`)
+      : code === 'USD'
+        ? t('shell.units.conventional')
+        : code;
   const listPath = isAdmin ? '/office/admin/orders' : '/office/orders';
 
   return (
@@ -104,70 +108,78 @@ export default function OrderDetails({
                       {units(item.line_total)}
                     </strong>
                   </div>
-                  {item.type !== 'product_purchase' && (
-                    <div className="mt-4 rounded-control bg-lavender-soft p-4 text-[15px] text-ink">
-                      <p className="flex flex-wrap items-center gap-2 font-bold">
-                        {t('commerce.program')} {String(item.snapshot.program)}
-                        <Badge size="sm">
-                          {points(String(item.snapshot.granted_pv ?? '0'))}
-                        </Badge>
+                  {item.type !== 'product_purchase' &&
+                    item.snapshot.legacy === true && (
+                      <p className="mt-4 rounded-control bg-lavender-soft p-4 text-[15px] text-ink">
+                        {t('commerce.legacyOrder')}
                       </p>
-                      {item.snapshot.bonus_eligible === true ? (
-                        <>
-                          <p className="mt-2">
-                            {t('commerce.duration')}:{' '}
-                            {String(item.snapshot.activity_periods)}{' '}
-                            {t('commerce.periods')}
-                          </p>
-                          <p className="mt-2">
-                            {t('commerce.expiration')}:{' '}
-                            {date(String(item.snapshot.expires_at))}
-                          </p>
-                        </>
-                      ) : (
-                        <p className="mt-2">{t('commerce.giftRule')}</p>
-                      )}
-                      {Boolean(item.snapshot.source) && (
-                        <p className="mt-2">
-                          {t('commerce.sourcePackage')}:{' '}
-                          {String(
-                            (item.snapshot.source as Record<string, unknown>)
-                              .name,
-                          )}{' '}
-                          /{' '}
-                          {String(
-                            (item.snapshot.source as Record<string, unknown>)
-                              .variant,
-                          )}
+                    )}
+                  {item.type !== 'product_purchase' &&
+                    item.snapshot.legacy !== true && (
+                      <div className="mt-4 rounded-control bg-lavender-soft p-4 text-[15px] text-ink">
+                        <p className="flex flex-wrap items-center gap-2 font-bold">
+                          {t('commerce.program')}{' '}
+                          {String(item.snapshot.program)}
+                          <Badge size="sm">
+                            {points(String(item.snapshot.granted_pv ?? '0'))}
+                          </Badge>
                         </p>
-                      )}
-                      {Boolean(item.snapshot.original_start) && (
-                        <p className="mt-2">
-                          {t('commerce.originalStart')}:{' '}
-                          {date(String(item.snapshot.original_start))}
-                        </p>
-                      )}
-                      <ul className="mt-4 space-y-2">
-                        {item.contents.map((content, index) => (
-                          <li className="flex items-center gap-3" key={index}>
-                            {content.image && (
-                              <img
-                                src={content.image}
-                                alt=""
-                                width={40}
-                                height={40}
-                                loading="lazy"
-                                className="size-10 shrink-0 rounded-lg bg-white object-contain"
-                              />
+                        {item.snapshot.bonus_eligible === true ? (
+                          <>
+                            <p className="mt-2">
+                              {t('commerce.duration')}:{' '}
+                              {String(item.snapshot.activity_periods)}{' '}
+                              {t('commerce.periods')}
+                            </p>
+                            <p className="mt-2">
+                              {t('commerce.expiration')}:{' '}
+                              {date(String(item.snapshot.expires_at))}
+                            </p>
+                          </>
+                        ) : (
+                          <p className="mt-2">{t('commerce.giftRule')}</p>
+                        )}
+                        {Boolean(item.snapshot.source) && (
+                          <p className="mt-2">
+                            {t('commerce.sourcePackage')}:{' '}
+                            {String(
+                              (item.snapshot.source as Record<string, unknown>)
+                                .name,
+                            )}{' '}
+                            /{' '}
+                            {String(
+                              (item.snapshot.source as Record<string, unknown>)
+                                .variant,
                             )}
-                            <span>
-                              {content.name} × {content.quantity}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                          </p>
+                        )}
+                        {Boolean(item.snapshot.original_start) && (
+                          <p className="mt-2">
+                            {t('commerce.originalStart')}:{' '}
+                            {date(String(item.snapshot.original_start))}
+                          </p>
+                        )}
+                        <ul className="mt-4 space-y-2">
+                          {item.contents.map((content, index) => (
+                            <li className="flex items-center gap-3" key={index}>
+                              {content.image && (
+                                <img
+                                  src={content.image}
+                                  alt=""
+                                  width={40}
+                                  height={40}
+                                  loading="lazy"
+                                  className="size-10 shrink-0 rounded-lg bg-white object-contain"
+                                />
+                              )}
+                              <span>
+                                {content.name} × {content.quantity}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                 </li>
               ))}
             </ul>
