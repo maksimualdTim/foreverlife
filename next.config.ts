@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   experimental: {
     agentFeedback: true,
+    agentUpgrade: 'security',
     // forbidden() for 403 answers from Laravel.
     authInterrupts: true,
   },
