@@ -11,7 +11,7 @@
     "outOfStock": "Қолжетімді емес",
     "opensInNewTab": "жаңа қойындыда ашылады",
     "programs": {
-      "periods": "Белсенділік кезеңдері: {{count}}",
+      "periods": "Белсенділік айлары: {{count}}",
       "price": "Құны",
       "choose": "{{program}} таңдау"
     },

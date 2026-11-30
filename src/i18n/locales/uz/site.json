@@ -11,7 +11,7 @@
     "outOfStock": "Mavjud emas",
     "opensInNewTab": "yangi oynada ochiladi",
     "programs": {
-      "periods": "Faollik davrlari: {{count}}",
+      "periods": "Faollik oylari: {{count}}",
       "price": "Narxi",
       "choose": "{{program}}ni tanlash"
     },

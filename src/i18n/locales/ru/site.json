@@ -11,7 +11,7 @@
     "outOfStock": "Нет в наличии",
     "opensInNewTab": "откроется в новой вкладке",
     "programs": {
-      "periods": "Периодов активности: {{count}}",
+      "periods": "Месяцев активности: {{count}}",
       "price": "Стоимость",
       "choose": "Выбрать {{program}}"
     },
