@@ -22,6 +22,7 @@ import { NotificationBell } from '@/features/notifications/components/notificati
 import type { CurrentUser } from '@/features/office/types';
 import { LanguageSwitch } from '@/layouts/app-shell/language-switch';
 import { ShellLink } from '@/layouts/app-shell/shell-link';
+import { ADMIN_HOME } from '@/lib/auth/home-path';
 
 /**
  * The bell sits next to the burger on mobile and next to the user menu on
@@ -227,7 +228,7 @@ export function AdminHeader({
         </div>
 
         <ShellLink
-          href="/office/admin/users"
+          href={ADMIN_HOME}
           aria-label={t('admin.shell.home')}
           className="justify-self-center rounded-lg lg:hidden"
         >

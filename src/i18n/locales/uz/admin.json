@@ -24,6 +24,7 @@
         "reports": "Hisobotlar"
       },
       "nav": {
+        "home": "Bosh sahifa",
         "users": "Foydalanuvchilar",
         "gifts": "Sovg‘alar",
         "finance": "Moliya",
@@ -54,6 +55,52 @@
         "reportInvite": "Invite bonus",
         "reportCashback": "Cashback bonus",
         "reportStep": "Step bonus"
+      }
+    },
+    "dashboard": {
+      "title": "Bosh sahifa",
+      "description": "Tanlangan davrdagi dastur va mahsulotlar savdosi, summalar sh.b.da",
+      "summary": "Savdo xulosasi",
+      "turnover": "Umumiy tovar aylanmasi",
+      "programsTotal": "Dasturlar",
+      "productsTotal": "Mahsulotlar",
+      "foreverPlus": "Forever Plus (eski tizim)",
+      "fees": "Hududiy yig‘im (eski tizim)",
+      "programsTitle": "Dasturlar",
+      "programsDescription": "Asosiy balansdan xaridlar va yangilashlar",
+      "programs": {
+        "start": "START",
+        "pro": "PRO",
+        "elite": "ELITE",
+        "other": "Arxiv paketlar"
+      },
+      "activations": "Mahsulotlar orqali faollashtirish",
+      "activationsHint": "Dasturni faollashtirgan mahsulotlar summasi. «Mahsulotlar» bo‘limiga kiradi.",
+      "legacyPurchases": "Paket xaridlari (eski tizim)",
+      "purchases": "Xaridlar",
+      "upgrades": "Yangilashlar",
+      "programTotal": "Jami",
+      "purchasesTotal": "Xaridlar, summa",
+      "purchasesCount": "Xaridlar, soni",
+      "upgradesTotal": "Yangilashlar, summa",
+      "upgradesCount": "Yangilashlar, soni",
+      "productsTitle": "Mahsulotlar",
+      "productsDescription": "Dastur to‘plamlaridan tashqari sotib olingan alohida mahsulotlar",
+      "wallets": {
+        "regular": "Asosiy balans",
+        "gift": "Sovg‘a balansi"
+      },
+      "orders": "Buyurtmalar",
+      "quantity": "Mahsulotlar",
+      "otherTitle": "Qo‘shimcha",
+      "giftOrders": "Sovg‘a balansidan buyurtmalar",
+      "giftOrdersHint": "Barcha buyurtmalar, tovar aylanmasiga kirmaydi",
+      "topUp": {
+        "description": "To‘ldirish bepul. Tasdiqlash uchun bot Telegram orqali yuboradigan kodni kiriting.",
+        "codeDescription": "Balansga {{amount}} o‘tkazish uchun Telegramdagi kodni kiriting.",
+        "getCode": "Kod olish",
+        "changeAmount": "Summani o‘zgartirish",
+        "resend": "Yangi kod"
       }
     },
     "roles": {

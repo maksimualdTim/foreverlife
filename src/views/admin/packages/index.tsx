@@ -26,6 +26,7 @@ import {
 } from '@/features/shop/components/admin-fields';
 import { formatMinorUnits, moneyToMinorUnits } from '@/features/wallet/money';
 import { useFormatters } from '@/lib/format';
+import { programName } from '@/lib/program-name';
 
 type Props = { packages: Package[]; rules: UpgradeRule[] };
 
@@ -74,7 +75,8 @@ export default function Packages({ packages, rules }: Props) {
                       elite ? 'text-white/80' : 'text-muted',
                     )}
                   >
-                    {pkg.name} · {t('commerce.program')} {pkg.program}
+                    {pkg.name} · {t('commerce.program')}{' '}
+                    {programName(pkg.program)}
                   </p>
                 </div>
                 <Badge tone={pkg.is_active ? 'success' : 'muted'} size="sm">

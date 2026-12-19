@@ -17,6 +17,7 @@ import { cn } from '@/components/ui/cn';
 import { IconTile } from '@/components/ui/icon-tile';
 import { Logo } from '@/components/ui/logo';
 import { useSession } from '@/lib/session/context';
+import { ADMIN_HOME } from '@/lib/auth/home-path';
 
 import { LanguageSwitch } from './language-switch';
 import {
@@ -210,7 +211,7 @@ export function MenuDrawer({
                   href:
                     user?.role === 'manager'
                       ? '/office/admin/miti/learning'
-                      : '/office/admin/users',
+                      : ADMIN_HOME,
                   icon: ShieldEllipsis,
                 }}
                 label={t('admin.shell.title')}

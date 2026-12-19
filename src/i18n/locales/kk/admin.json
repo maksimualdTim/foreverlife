@@ -24,6 +24,7 @@
         "reports": "Есептер"
       },
       "nav": {
+        "home": "Басты бет",
         "users": "Пайдаланушылар",
         "gifts": "Сыйлықтар",
         "finance": "Қаржы",
@@ -54,6 +55,52 @@
         "reportInvite": "Invite бонус",
         "reportCashback": "Cashback бонус",
         "reportStep": "Step бонус"
+      }
+    },
+    "dashboard": {
+      "title": "Басты бет",
+      "description": "Таңдалған кезеңдегі бағдарламалар мен тауарлар сатылымы, сомалар ш.б.",
+      "summary": "Сатылым қорытындысы",
+      "turnover": "Жалпы тауар айналымы",
+      "programsTotal": "Бағдарламалар",
+      "productsTotal": "Тауарлар",
+      "foreverPlus": "Forever Plus (ескі жүйе)",
+      "fees": "Аймақтық алым (ескі жүйе)",
+      "programsTitle": "Бағдарламалар",
+      "programsDescription": "Негізгі баланстан сатып алу және жаңарту",
+      "programs": {
+        "start": "START",
+        "pro": "PRO",
+        "elite": "ELITE",
+        "other": "Мұрағаттағы пакеттер"
+      },
+      "activations": "Тауарлармен белсендіру",
+      "activationsHint": "Бағдарламаны белсендірген тауарлардың сомасы. «Тауарлар» бөліміне кіреді.",
+      "legacyPurchases": "Пакет сатып алу (ескі жүйе)",
+      "purchases": "Сатып алу",
+      "upgrades": "Жаңарту",
+      "programTotal": "Барлығы",
+      "purchasesTotal": "Сатып алу, сомасы",
+      "purchasesCount": "Сатып алу, саны",
+      "upgradesTotal": "Жаңарту, сомасы",
+      "upgradesCount": "Жаңарту, саны",
+      "productsTitle": "Тауарлар",
+      "productsDescription": "Бағдарлама жиынтықтарынан тыс сатып алынған жеке тауарлар",
+      "wallets": {
+        "regular": "Негізгі баланс",
+        "gift": "Сыйлық балансы"
+      },
+      "orders": "Тапсырыстар",
+      "quantity": "Тауарлар",
+      "otherTitle": "Қосымша",
+      "giftOrders": "Сыйлық балансынан тапсырыстар",
+      "giftOrdersHint": "Барлық тапсырыстар, тауар айналымына кірмейді",
+      "topUp": {
+        "description": "Толықтыру тегін. Растау үшін бот Telegram арқылы жіберетін кодты енгізіңіз.",
+        "codeDescription": "Балансқа {{amount}} түсіру үшін Telegram-дағы кодты енгізіңіз.",
+        "getCode": "Код алу",
+        "changeAmount": "Соманы өзгерту",
+        "resend": "Жаңа код"
       }
     },
     "roles": {

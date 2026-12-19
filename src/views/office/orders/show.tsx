@@ -16,6 +16,7 @@ import type { Order } from '@/features/commerce/types';
 import { Panel } from '@/features/office/components/panel';
 import { api } from '@/lib/api/client';
 import { useFormatters } from '@/lib/format';
+import { programName } from '@/lib/program-name';
 
 export default function OrderDetails({
   order,
@@ -119,7 +120,7 @@ export default function OrderDetails({
                       <div className="mt-4 rounded-control bg-lavender-soft p-4 text-[15px] text-ink">
                         <p className="flex flex-wrap items-center gap-2 font-bold">
                           {t('commerce.program')}{' '}
-                          {String(item.snapshot.program)}
+                          {programName(String(item.snapshot.program))}
                           <Badge size="sm">
                             {points(String(item.snapshot.granted_pv ?? '0'))}
                           </Badge>

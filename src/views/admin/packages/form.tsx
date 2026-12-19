@@ -26,6 +26,7 @@ import {
   FormErrors,
   ImagePicker,
 } from '@/features/shop/components/admin-fields';
+import { programName } from '@/lib/program-name';
 
 type VariantForm = {
   id: number | null;
@@ -128,7 +129,7 @@ export default function PackageForm({ package: pkg }: { package: Package }) {
       </BackLink>
       <AdminPageHeader
         title={label}
-        description={`${pkg.name} · ${t('commerce.program')} ${pkg.program}`}
+        description={`${pkg.name} · ${t('commerce.program')} ${programName(pkg.program)}`}
         actions={
           <Button type="submit" form="program-form" disabled={form.processing}>
             {t('commerce.save')}

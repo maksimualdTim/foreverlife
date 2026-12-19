@@ -12,6 +12,7 @@ import {
   Footprints,
   Gift,
   Globe,
+  House,
   GraduationCap,
   LayoutGrid,
   Layers,
@@ -33,6 +34,7 @@ import {
 } from 'lucide-react';
 
 import type { UserRole } from '@/features/office/types';
+import { ADMIN_HOME } from '@/lib/auth/home-path';
 
 export type AdminNavItem = {
   id: string;
@@ -49,6 +51,13 @@ export type AdminNavSection = {
   /** Translation key under `admin.shell.sections.` */
   labelKey: string;
   items: AdminNavItem[];
+};
+
+const home: AdminNavItem = {
+  id: 'home',
+  labelKey: 'home',
+  href: ADMIN_HOME,
+  icon: House,
 };
 
 const users: AdminNavItem = {
@@ -280,7 +289,7 @@ export function adminNavigation(
       {
         id: 'management',
         labelKey: 'management',
-        items: [users, gifts, finance],
+        items: [home, users, gifts, finance],
       },
       { id: 'reports', labelKey: 'reports', items: reportItems },
       { id: 'shop', labelKey: 'shop', items: shopItems },
@@ -320,6 +329,11 @@ export function isAdminNavItemActive(
   }
 
   const href = item.href.split('?')[0];
+
+  // Every admin page lives under the start page.
+  if (item.id === 'home') {
+    return pathname === href;
+  }
 
   return pathname === href || pathname.startsWith(`${href}/`);
 }

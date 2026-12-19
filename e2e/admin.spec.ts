@@ -1,6 +1,7 @@
 import { accounts, signInAndWait, expect, test } from './support';
 
 const ADMIN_PAGES = [
+  '/office/admin',
   '/office/admin/users',
   '/office/admin/products',
   '/office/admin/products/create',
@@ -22,7 +23,7 @@ test.describe('administration', () => {
   });
 
   test('every admin screen renders for an administrator', async ({ page }) => {
-    await signInAndWait(page, accounts.admin.local, /\/office\/admin\/users$/);
+    await signInAndWait(page, accounts.admin.local, /\/office\/admin$/);
 
     for (const path of ADMIN_PAGES) {
       const response = await page.goto(path);
@@ -37,7 +38,7 @@ test.describe('administration', () => {
   test('an administrator impersonates a partner and returns', async ({
     page,
   }) => {
-    await signInAndWait(page, accounts.admin.local, /\/office\/admin\/users$/);
+    await signInAndWait(page, accounts.admin.local, /\/office\/admin$/);
     await page.goto(`/office/admin/users?search=${accounts.partner.publicId}`);
     await page
       .getByRole('button', { name: /Войти как|Войти в аккаунт|Просмотреть/ })
@@ -64,7 +65,7 @@ test.describe('administration', () => {
     browser,
   }) => {
     const admin = await browser.newPage();
-    await signInAndWait(admin, accounts.admin.local, /\/office\/admin\/users$/);
+    await signInAndWait(admin, accounts.admin.local, /\/office\/admin$/);
     await admin.goto('/office/admin/settings/maintenance');
     const toggle = admin.getByRole('switch').first();
     await toggle.check({ force: true });

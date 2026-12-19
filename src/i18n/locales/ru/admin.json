@@ -24,6 +24,7 @@
         "reports": "Отчёты"
       },
       "nav": {
+        "home": "Главная",
         "users": "Пользователи",
         "gifts": "Подарки",
         "finance": "Финансы",
@@ -54,6 +55,52 @@
         "reportInvite": "Invite бонус",
         "reportCashback": "Cashback бонус",
         "reportStep": "Step бонус"
+      }
+    },
+    "dashboard": {
+      "title": "Главная",
+      "description": "Продажи программ и товаров за выбранный период, суммы в у.е.",
+      "summary": "Сводка продаж",
+      "turnover": "Общий товарооборот",
+      "programsTotal": "Программы",
+      "productsTotal": "Товары",
+      "foreverPlus": "Forever Plus (старая система)",
+      "fees": "Региональный сбор (старая система)",
+      "programsTitle": "Программы",
+      "programsDescription": "Покупки и апгрейды с основного баланса",
+      "programs": {
+        "start": "START",
+        "pro": "PRO",
+        "elite": "ELITE",
+        "other": "Архивные пакеты"
+      },
+      "activations": "Активации товарами",
+      "activationsHint": "Сумма товаров, активировавших программу. Входит в раздел «Товары».",
+      "legacyPurchases": "Покупки пакета (старая система)",
+      "purchases": "Покупки",
+      "upgrades": "Апгрейды",
+      "programTotal": "Итого",
+      "purchasesTotal": "Покупки, сумма",
+      "purchasesCount": "Покупки, количество",
+      "upgradesTotal": "Апгрейды, сумма",
+      "upgradesCount": "Апгрейды, количество",
+      "productsTitle": "Товары",
+      "productsDescription": "Отдельные товары, купленные вне наборов программ",
+      "wallets": {
+        "regular": "Основной баланс",
+        "gift": "Подарочный баланс"
+      },
+      "orders": "Заказов",
+      "quantity": "Товаров",
+      "otherTitle": "Дополнительно",
+      "giftOrders": "Заказы с подарочного баланса",
+      "giftOrdersHint": "Все заказы, в товарооборот не входят",
+      "topUp": {
+        "description": "Пополнение бесплатное. Чтобы подтвердить его, введите код, который бот пришлёт вам в Telegram.",
+        "codeDescription": "Введите код из Telegram, чтобы зачислить {{amount}} на баланс.",
+        "getCode": "Получить код",
+        "changeAmount": "Изменить сумму",
+        "resend": "Новый код"
       }
     },
     "roles": {

@@ -12,6 +12,7 @@ import {
 } from '@/features/office/lib/period';
 import { formatMinorUnits, moneyToMinorUnits } from '@/features/wallet/money';
 import { useFormatters } from '@/lib/format';
+import { programName } from '@/lib/program-name';
 
 import type { Activity, Page } from './types';
 
@@ -119,7 +120,7 @@ export function ActivityVolumes({
             {t(activity?.is_active ? 'commerce.active' : 'commerce.inactive')}
           </Badge>
           <Badge tone="lavender" size="sm">
-            {t('commerce.program')} {activity?.program ?? 'A'}
+            {t('commerce.program')} {programName(activity?.program)}
           </Badge>
         </div>
         {activity?.expires_at && (

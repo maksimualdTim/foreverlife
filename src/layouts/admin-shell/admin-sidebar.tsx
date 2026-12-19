@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/components/ui/cn';
 import { Logo } from '@/components/ui/logo';
 import { ShellLink } from '@/layouts/app-shell/shell-link';
+import { ADMIN_HOME } from '@/lib/auth/home-path';
 
 import {
   isAdminNavItemActive,
@@ -74,7 +75,7 @@ export function AdminSidebar({
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-line bg-white lg:flex">
       <div className="flex h-[4.5rem] shrink-0 items-center gap-3 px-6">
         <ShellLink
-          href="/office/admin/users"
+          href={ADMIN_HOME}
           aria-label={t('admin.shell.home')}
           className="rounded-lg"
         >
