@@ -17,7 +17,7 @@ import { cn } from '@/components/ui/cn';
 import { IconTile } from '@/components/ui/icon-tile';
 import { Logo } from '@/components/ui/logo';
 import { useSession } from '@/lib/session/context';
-import { ADMIN_HOME } from '@/lib/auth/home-path';
+import { adminHome } from '@/lib/auth/home-path';
 
 import { LanguageSwitch } from './language-switch';
 import {
@@ -122,6 +122,7 @@ export function MenuDrawer({
 }) {
   const { t } = useTranslation();
   const { user, locale, telegram } = useSession();
+  const panel = adminHome(user?.role);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -203,22 +204,20 @@ export function MenuDrawer({
 
           {isStaff ? (
             <MenuSection title={t('shell.sections.office')}>
-              <MenuItem
-                item={{
-                  id: 'admin',
-                  labelKey: 'admin',
-                  // Managers administer only MITI.
-                  href:
-                    user?.role === 'manager'
-                      ? '/office/admin/miti/learning'
-                      : ADMIN_HOME,
-                  icon: ShieldEllipsis,
-                }}
-                label={t('admin.shell.title')}
-                soonLabel={t('shell.soon')}
-                current={pathname.startsWith('/office/admin')}
-                onNavigate={onClose}
-              />
+              {panel !== null && (
+                <MenuItem
+                  item={{
+                    id: 'admin',
+                    labelKey: 'admin',
+                    href: panel,
+                    icon: ShieldEllipsis,
+                  }}
+                  label={t('admin.shell.title')}
+                  soonLabel={t('shell.soon')}
+                  current={pathname.startsWith('/office/admin')}
+                  onNavigate={onClose}
+                />
+              )}
               <MenuItem
                 item={{
                   id: 'settings',

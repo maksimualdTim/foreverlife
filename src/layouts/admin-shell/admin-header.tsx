@@ -22,7 +22,7 @@ import { NotificationBell } from '@/features/notifications/components/notificati
 import type { CurrentUser } from '@/features/office/types';
 import { LanguageSwitch } from '@/layouts/app-shell/language-switch';
 import { ShellLink } from '@/layouts/app-shell/shell-link';
-import { ADMIN_HOME } from '@/lib/auth/home-path';
+import { homePath } from '@/lib/auth/home-path';
 
 /**
  * The bell sits next to the burger on mobile and next to the user menu on
@@ -89,9 +89,6 @@ function UserMenu({
 
   const handleAction = (key: Key) => {
     switch (key) {
-      case 'office':
-        router.push('/office');
-        break;
       case 'site':
         router.push(`/${locale}`);
         break;
@@ -155,15 +152,6 @@ function UserMenu({
           disabledKeys={isLoggingOut ? ['logout'] : []}
           onAction={handleAction}
         >
-          {user.role === 'admin' ? null : (
-            <Dropdown.Item
-              id="office"
-              textValue={t('admin.shell.nav.toOffice')}
-            >
-              <UserRound aria-hidden="true" size={19} strokeWidth={1.75} />
-              <Label>{t('admin.shell.nav.toOffice')}</Label>
-            </Dropdown.Item>
-          )}
           <Dropdown.Item id="site" textValue={t('admin.shell.nav.toSite')}>
             <Globe aria-hidden="true" size={19} strokeWidth={1.75} />
             <Label>{t('admin.shell.nav.toSite')}</Label>
@@ -228,7 +216,7 @@ export function AdminHeader({
         </div>
 
         <ShellLink
-          href={ADMIN_HOME}
+          href={homePath(user.role)}
           aria-label={t('admin.shell.home')}
           className="justify-self-center rounded-lg lg:hidden"
         >

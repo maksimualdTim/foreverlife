@@ -8,6 +8,8 @@ export type SessionData = {
   cartCount: number;
   impersonation: {
     active: boolean;
+    /** A manager is signed in as the partner: no top-ups, transfers or purchases. */
+    fundsLocked: boolean;
     user: { publicId: string; firstName: string; lastName: string } | null;
   };
   /** The language this page renders in. */

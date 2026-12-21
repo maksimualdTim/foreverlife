@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 
 import { getSession, serverRead } from '@/lib/api/server';
-import { ADMIN_HOME } from '@/lib/auth/home-path';
+import { adminHome } from '@/lib/auth/home-path';
 import { privateMetadata } from '@/lib/metadata';
 import OfficePage from '@/views/office/index';
 
@@ -23,9 +23,11 @@ export default async function Page({ searchParams }: Props) {
     searchParams,
   ]);
 
-  // Administrators have no partner office: every link to it opens the panel.
-  if (user?.role === 'admin') {
-    redirect(ADMIN_HOME);
+  // Staff with admin sections have no partner office: every link to it opens the panel.
+  const panel = adminHome(user?.role);
+
+  if (panel !== null) {
+    redirect(panel);
   }
 
   const query =

@@ -7,6 +7,7 @@ import { LogIn, Lock, LockOpen, Pencil, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { api } from '@/lib/api/client';
+import { useSession } from '@/lib/session/context';
 
 import { buttonClass } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
@@ -73,7 +74,13 @@ export default function UserActions({
 }: Props) {
   const { t } = useTranslation();
   const [impersonating, setImpersonating] = useState(false);
+  const isAdmin = useSession().user?.role === 'admin';
   const fullName = `${user.firstName} ${user.lastName}`.trim();
+
+  // Managers work with partner accounts only.
+  if (!isAdmin && user.role !== 'partner') {
+    return null;
+  }
 
   const impersonate = () => {
     setImpersonating(true);

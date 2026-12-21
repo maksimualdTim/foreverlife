@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { buttonClass } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
 import { Logo } from '@/components/ui/logo';
-import { homePath } from '@/lib/auth/home-path';
+import { adminHome, homePath } from '@/lib/auth/home-path';
 import { useSession } from '@/lib/session/context';
 
 import { LanguageSwitch } from './language-switch';
@@ -173,7 +173,7 @@ export function SiteHeader({
                 {/* Icon-only until there is room next to the site links. */}
                 <span className="sr-only 2xl:not-sr-only">
                   {t(
-                    user.role === 'admin'
+                    adminHome(user.role) !== null
                       ? 'admin.shell.title'
                       : 'shell.profile',
                   )}

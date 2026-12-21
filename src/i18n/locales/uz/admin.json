@@ -38,7 +38,6 @@
         "maintenance": "Texnik ishlar",
         "settings": "Sozlamalar",
         "toSite": "Saytga",
-        "toOffice": "Kabinetga",
         "mitiLearning": "Darslar",
         "mitiMedia": "Mediateka",
         "mitiMaterials": "Materiallar",
@@ -276,7 +275,8 @@
     "impersonation": {
       "label": "Hisobni ko‘rish rejimi",
       "signedInAs": "Siz quyidagi hisobdasiz:",
-      "leave": "Boshqaruv paneliga qaytish"
+      "leave": "Boshqaruv paneliga qaytish",
+      "fundsLocked": "Menejer hamkorning pulini o‘tkaza, to‘ldira yoki sarflay olmaydi"
     },
     "bonuses": {
       "title": "Bonus hisobotlari",

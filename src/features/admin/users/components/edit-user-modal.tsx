@@ -11,6 +11,7 @@ import { useApiForm } from '@/lib/forms/use-api-form';
 import { Button } from '@/components/ui/button';
 import { SelectField, TextField } from '@/features/auth/components/form-field';
 import type { UserRole } from '@/features/office/types';
+import { useSession } from '@/lib/session/context';
 
 import { USER_ROLES } from '../labels';
 import type { AdminUser } from '../types';
@@ -31,13 +32,22 @@ type EditUserForm = {
 export default function EditUserModal({ user, isOpen, onOpenChange }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { data, setData, patch, processing, errors, clearErrors, reset } =
-    useApiForm<EditUserForm>({
-      first_name: '',
-      last_name: '',
-      phone: '',
-      role: 'partner',
-    });
+  const canChangeRole = useSession().user?.role === 'admin';
+  const {
+    data,
+    setData,
+    patch,
+    processing,
+    errors,
+    clearErrors,
+    reset,
+    transform,
+  } = useApiForm<EditUserForm>({
+    first_name: '',
+    last_name: '',
+    phone: '',
+    role: 'partner',
+  });
 
   useEffect(() => {
     if (!user) {
@@ -56,6 +66,11 @@ export default function EditUserModal({ user, isOpen, onOpenChange }: Props) {
   if (!user) {
     return null;
   }
+
+  // Laravel refuses a role from anyone but an administrator.
+  transform(({ role, ...account }) =>
+    canChangeRole ? { ...account, role } : account,
+  );
 
   const submit = () => {
     void patch(`admin/users/${user.id}`, {
@@ -121,20 +136,22 @@ export default function EditUserModal({ user, isOpen, onOpenChange }: Props) {
                   required
                   error={errors.phone}
                 />
-                <SelectField
-                  label={t('admin.users.editModal.role')}
-                  value={data.role}
-                  onChange={(event) =>
-                    setData('role', event.target.value as UserRole)
-                  }
-                  error={errors.role}
-                >
-                  {USER_ROLES.map((role) => (
-                    <option key={role} value={role}>
-                      {t(`admin.roles.${role}`)}
-                    </option>
-                  ))}
-                </SelectField>
+                {canChangeRole && (
+                  <SelectField
+                    label={t('admin.users.editModal.role')}
+                    value={data.role}
+                    onChange={(event) =>
+                      setData('role', event.target.value as UserRole)
+                    }
+                    error={errors.role}
+                  >
+                    {USER_ROLES.map((role) => (
+                      <option key={role} value={role}>
+                        {t(`admin.roles.${role}`)}
+                      </option>
+                    ))}
+                  </SelectField>
+                )}
               </Modal.Body>
 
               <Modal.Footer className="flex flex-col-reverse gap-2 px-5 pb-5 sm:flex-row sm:justify-end sm:px-6 sm:pb-6">

@@ -26,7 +26,6 @@ import {
   ShieldCheck,
   Settings,
   UserPlus,
-  UserRound,
   Users,
   Wallet,
   Wrench,
@@ -34,7 +33,7 @@ import {
 } from 'lucide-react';
 
 import type { UserRole } from '@/features/office/types';
-import { ADMIN_HOME } from '@/lib/auth/home-path';
+import { ADMIN_HOME, canOpenAdmin } from '@/lib/auth/home-path';
 
 export type AdminNavItem = {
   id: string;
@@ -248,83 +247,52 @@ const systemItems: AdminNavItem[] = [
   settings,
 ];
 
-function linkItems(role: UserRole, locale: string): AdminNavItem[] {
+/**
+ * Admin navigation by role: every section the role may open. Links outside
+ * the panel (account settings, the website) are there for everyone.
+ */
+export function adminNavigation(
+  role: UserRole,
+  locale: string,
+): AdminNavSection[] {
   const toSite: AdminNavItem = {
     id: 'toSite',
     labelKey: 'toSite',
     href: `/${locale}`,
     icon: Globe,
   };
-
-  // Administrators have no partner office to go back to.
-  return role === 'admin'
-    ? [toSite]
-    : [
-        toSite,
-        {
-          id: 'toOffice',
-          labelKey: 'toOffice',
-          href: '/office',
-          icon: UserRound,
-        },
-      ];
-}
-
-/**
- * Admin navigation by role. Administrators get every section; the other
- * staff roles keep their previous set (users, upcoming finance, settings).
- */
-export function adminNavigation(
-  role: UserRole,
-  locale: string,
-): AdminNavSection[] {
-  const links = {
-    id: 'links',
-    labelKey: 'links',
-    items: linkItems(role, locale),
-  };
-
-  if (role === 'admin') {
-    return [
-      {
-        id: 'management',
-        labelKey: 'management',
-        items: [home, users, gifts, finance],
-      },
-      { id: 'reports', labelKey: 'reports', items: reportItems },
-      { id: 'shop', labelKey: 'shop', items: shopItems },
-      { id: 'miti', labelKey: 'miti', items: mitiItems },
-      { id: 'system', labelKey: 'system', items: systemItems },
-      links,
-    ];
-  }
-
-  // Managers administer gifts and MITI, as in the legacy dashboard.
-  if (role === 'manager') {
-    return [
-      { id: 'management', labelKey: 'management', items: [gifts] },
-      { id: 'miti', labelKey: 'miti', items: mitiItems },
-      { id: 'system', labelKey: 'system', items: [settings] },
-      links,
-    ];
-  }
-
-  return [
+  const sections: AdminNavSection[] = [
     {
       id: 'management',
       labelKey: 'management',
-      items: [users, finance],
+      items: [home, users, gifts, finance],
     },
-    { id: 'system', labelKey: 'system', items: [settings] },
-    links,
+    { id: 'reports', labelKey: 'reports', items: reportItems },
+    { id: 'shop', labelKey: 'shop', items: shopItems },
+    { id: 'miti', labelKey: 'miti', items: mitiItems },
+    { id: 'system', labelKey: 'system', items: systemItems },
+    { id: 'links', labelKey: 'links', items: [toSite] },
   ];
+
+  return sections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter(
+        ({ href }) => !isAdminPath(href) || canOpenAdmin(role, href),
+      ),
+    }))
+    .filter(({ items }) => items.length > 0);
+}
+
+function isAdminPath(href: string): boolean {
+  return href === ADMIN_HOME || href.startsWith(`${ADMIN_HOME}/`);
 }
 
 export function isAdminNavItemActive(
   item: AdminNavItem,
   pathname: string,
 ): boolean {
-  if (item.id === 'toSite' || item.id === 'toOffice') {
+  if (item.id === 'toSite') {
     return false;
   }
 

@@ -130,7 +130,7 @@ export const getSession = cache(async (): Promise<SessionData> => {
     user: null,
     region: { code: 'UZ', currency: 'UZS', rate: '0', locked: false },
     cartCount: 0,
-    impersonation: { active: false, user: null },
+    impersonation: { active: false, fundsLocked: false, user: null },
   };
   const data = session ?? fallback;
   const accountLocale = data.user?.locale;

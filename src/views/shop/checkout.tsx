@@ -16,6 +16,7 @@ import { useMonths, useShopUrls } from '@/features/shop/use-shop';
 import { api } from '@/lib/api/client';
 import { useFormatters } from '@/lib/format';
 import { useApiForm } from '@/lib/forms/use-api-form';
+import { useSession } from '@/lib/session/context';
 
 type Props = ShopPageProps & {
   quote: Quote;
@@ -78,6 +79,7 @@ export default function Checkout({
   const months = useMonths();
   const urls = useShopUrls();
   const router = useRouter();
+  const { fundsLocked } = useSession().impersonation;
   const form = useApiForm({
     idempotency_key: idempotencyKey,
     wallet: 'regular_balance',
@@ -133,15 +135,22 @@ export default function Checkout({
   };
 
   const payButton = (className?: string) => (
-    <Button
-      type="submit"
-      size="lg"
-      block
-      disabled={form.processing || !quote.available}
-      className={className}
-    >
-      {form.processing ? t('store.checkout.paying') : t('store.checkout.pay')}
-    </Button>
+    <>
+      <Button
+        type="submit"
+        size="lg"
+        block
+        disabled={form.processing || !quote.available || fundsLocked}
+        className={className}
+      >
+        {form.processing ? t('store.checkout.paying') : t('store.checkout.pay')}
+      </Button>
+      {fundsLocked && (
+        <p className="mt-3 text-[15px] text-muted">
+          {t('admin.impersonation.fundsLocked')}
+        </p>
+      )}
+    </>
   );
 
   const describedBy = (id: string, hint = false) =>

@@ -6,6 +6,7 @@ import { Toast } from '@heroui/react';
 import { useTranslation } from 'react-i18next';
 
 import ImpersonationBanner from '@/components/impersonation-banner';
+import { homePath } from '@/lib/auth/home-path';
 import { signOut } from '@/lib/auth/sign-out';
 import { useSession } from '@/lib/session/context';
 import { usePathname } from '@/hooks/use-pathname';
@@ -57,7 +58,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         {t('shell.skipToContent')}
       </a>
 
-      <AdminSidebar sections={sections} pathname={pathname} />
+      <AdminSidebar
+        sections={sections}
+        pathname={pathname}
+        home={homePath(user.role)}
+      />
 
       <div className="flex min-h-dvh flex-col bg-canvas lg:pl-72">
         <ImpersonationBanner />

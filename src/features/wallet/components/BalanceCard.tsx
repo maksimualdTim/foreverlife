@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/components/ui/cn';
 import { Panel } from '@/features/office/components/panel';
 import { useFormatters } from '@/lib/format';
+import { useSession } from '@/lib/session/context';
 
 import { moneyToMinorUnits } from '../money';
 
@@ -18,6 +19,7 @@ type Props = {
 export function BalanceCard({ balance, giftBalance, onTopUp, onSend }: Props) {
   const { t } = useTranslation();
   const { units } = useFormatters();
+  const { fundsLocked } = useSession().impersonation;
   const canSend = moneyToMinorUnits(balance) > 0n;
 
   return (
@@ -50,13 +52,14 @@ export function BalanceCard({ balance, giftBalance, onTopUp, onSend }: Props) {
           icon={CirclePlus}
           label={t('ui.topUp')}
           onClick={onTopUp}
+          disabled={fundsLocked}
         />
         <BalanceAction
           variant="secondary"
           icon={Send}
           label={t('ui.send')}
           onClick={onSend}
-          disabled={!canSend}
+          disabled={fundsLocked || !canSend}
         />
         <BalanceAction
           variant="secondary"
@@ -66,6 +69,11 @@ export function BalanceCard({ balance, giftBalance, onTopUp, onSend }: Props) {
           disabled
         />
       </div>
+      {fundsLocked && (
+        <p className="mt-4 text-center text-[15px] text-muted">
+          {t('admin.impersonation.fundsLocked')}
+        </p>
+      )}
     </Panel>
   );
 }

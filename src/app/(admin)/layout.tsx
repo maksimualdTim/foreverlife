@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import AdminShell from '@/layouts/admin-shell/admin-shell';
 import { getSession, requestContext } from '@/lib/api/server';
+import { canOpenAdmin } from '@/lib/auth/home-path';
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -17,10 +18,8 @@ export default async function AdminLayout({
   children: ReactNode;
 }) {
   const [{ user }, { path }] = await Promise.all([getSession(), requestContext()]);
-  // Managers administer only gifts and the MITI learning module.
-  const isManagerSection = user?.role === 'manager' && /^\/office\/admin\/(miti|gifts)(\/|\?|$)/.test(path);
 
-  if (user?.role !== 'admin' && !isManagerSection) {
+  if (!canOpenAdmin(user?.role, path)) {
     forbidden();
   }
 

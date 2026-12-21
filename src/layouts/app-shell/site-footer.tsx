@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BrandLoop } from '@/components/ui/brand-loop';
 import { cn } from '@/components/ui/cn';
 import { Logo } from '@/components/ui/logo';
-import { ADMIN_HOME } from '@/lib/auth/home-path';
+import { adminHome } from '@/lib/auth/home-path';
 import { useSession } from '@/lib/session/context';
 
 import { siteLinks } from './navigation';
@@ -44,6 +44,7 @@ function FooterColumn({
 export function SiteFooter({ flush = false }: { flush?: boolean }) {
   const { t } = useTranslation();
   const { user, locale } = useSession();
+  const panel = adminHome(user?.role);
   const path = (slug: string) => `/${locale}/${slug}`;
 
   return (
@@ -84,9 +85,9 @@ export function SiteFooter({ flush = false }: { flush?: boolean }) {
         <FooterColumn
           title={t('shell.footer.cabinet')}
           links={
-            user?.role === 'admin'
+            panel !== null
               ? [
-                  { href: ADMIN_HOME, label: t('admin.shell.title') },
+                  { href: panel, label: t('admin.shell.title') },
                   {
                     href: '/office/settings',
                     label: t('admin.shell.nav.settings'),

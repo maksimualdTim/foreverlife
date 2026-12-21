@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '@/lib/api/client';
 import { useSession } from '@/lib/session/context';
 
-/** Gold strip shown while an administrator is signed in as a partner. */
+/** Gold strip shown while an administrator or a manager is signed in as a partner. */
 export default function ImpersonationBanner() {
   const { t } = useTranslation();
   const { impersonation } = useSession();
