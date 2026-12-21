@@ -183,6 +183,36 @@
     },
     "wallet": {
       "confirm": "Bu hamkorga {{amount}} yuborishni tasdiqlaysizmi?"
+    },
+    "linearTree": {
+      "title": "Chiziqli daraxt",
+      "binary": "Binar",
+      "linear": "Chiziqli",
+      "kind": "Daraxt turi",
+      "description": "Darajalar bo‘yicha shaxsiy hamkorlar va ularning jamoalari davr aylanmasi",
+      "teamPv": "Tarmoq aylanmasi",
+      "personalPv": "Shaxsiy PV",
+      "loadLevel": "Darajani ochish ({{count}})",
+      "show": "Ko‘rsatish ({{count}})",
+      "collapse": "Yig‘ish ({{count}})",
+      "noPartners": "Shaxsiy hamkorlar yo‘q",
+      "openTree": "{{name}} daraxtini ochish",
+      "level": "{{level}}-daraja",
+      "moreLevels": "Yana bir daraja",
+      "levelsShown": "Ochilgan darajalar: {{count}}",
+      "view": "Ko‘rinish",
+      "viewTree": "Daraxt",
+      "viewList": "Ro‘yxat",
+      "poolTitle": "Pool-bonus",
+      "poolPartnerTitle": "Hamkorning Pool-bonusi",
+      "poolPeriod": "Davr: {{from}} – {{to}}, to‘lov har oyning 8-sanasida",
+      "largestBranches": "Eng katta {{count}} ta tarmoq",
+      "branch": "{{number}}-tarmoq",
+      "tierRule": "{{count}} ta tarmoq, har biri {{volume}} dan",
+      "qualified": "Ishtirok etadi",
+      "statusRequired": "Status kerak",
+      "branchesProgress": "Tarmoqlar: {{done}} / {{count}}",
+      "poolHint": "Tarmoq aylanmasiga faqat faol hamkorlar kiradi. Hamkor faol bo‘lmasa ham, uning faol jamoasi aylanmasi tarmoqqa qo‘shiladi. Pool — davr uchun kompaniya aylanmasidan foiz, daraja ishtirokchilari o‘rtasida teng bo‘linadi."
     }
   }
 }

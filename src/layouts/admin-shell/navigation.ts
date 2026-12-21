@@ -25,6 +25,7 @@ import {
   Plane,
   ShieldCheck,
   Settings,
+  Trophy,
   UserPlus,
   Users,
   Wallet,
@@ -130,6 +131,12 @@ const reportItems: AdminNavItem[] = [
     labelKey: 'reportStep',
     href: '/office/admin/reports/step-bonuses',
     icon: Footprints,
+  },
+  {
+    id: 'reportPool',
+    labelKey: 'reportPool',
+    href: '/office/admin/reports/pool-bonuses',
+    icon: Trophy,
   },
 ];
 

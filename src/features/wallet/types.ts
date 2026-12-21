@@ -26,6 +26,7 @@ export type LedgerTransaction = {
     | 'cashback_bonus'
     | 'invite_bonus'
     | 'binary_bonus'
+    | 'pool_bonus'
     | 'legacy_import';
 
   subtype: string | null;

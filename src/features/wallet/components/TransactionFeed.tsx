@@ -321,6 +321,7 @@ function transactionTitle(
     return t('cabinet.bonuses.cashback');
   if (transaction.type === 'invite_bonus') return t('cabinet.bonuses.invite');
   if (transaction.type === 'binary_bonus') return t('cabinet.bonuses.step');
+  if (transaction.type === 'pool_bonus') return t('cabinet.bonuses.pool');
   if (transaction.type === 'legacy_import') return t('commerce.legacyImport');
   if (transaction.type === 'balance_top_up') {
     return t('ui.topUpHistory');

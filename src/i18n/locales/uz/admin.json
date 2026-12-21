@@ -53,7 +53,8 @@
         "reportUpgrades": "Yangilangan paketlar",
         "reportInvite": "Invite bonus",
         "reportCashback": "Cashback bonus",
-        "reportStep": "Step bonus"
+        "reportStep": "Step bonus",
+        "reportPool": "Pool bonus"
       }
     },
     "dashboard": {
@@ -412,7 +413,8 @@
           "packages": "Sotib olingan paketlar",
           "upgrades": "Yangilangan paketlar",
           "turnover": "Umumiy tovar aylanmasi",
-          "cards": "Kartalar"
+          "cards": "Kartalar",
+          "pool": "Pool bonus"
         }
       },
       "travelers": {
@@ -486,6 +488,11 @@
           "name": "Step bonus",
           "title": "Step bonus",
           "description": "Kichik shox hajmi uchun binar bonus."
+        },
+        "pool": {
+          "name": "Pool bonus",
+          "title": "Pool bonus",
+          "description": "8–7 davr uchun kompaniya aylanmasidan foiz, chiziqli daraxtda uchta kuchli tarmog‘i bor hamkorlar o‘rtasida bo‘linadi."
         }
       },
       "months": {
@@ -501,6 +508,24 @@
         "10": "Oktyabr",
         "11": "Noyabr",
         "12": "Dekabr"
+      },
+      "pool": {
+        "tier": "Daraja",
+        "rule": "Shart",
+        "rate": "Foiz",
+        "fund": "Fond",
+        "participants": "Ishtirokchilar",
+        "share": "Har biriga ulush",
+        "ruleValue": "3 ta tarmoq, har biri {{volume}} dan",
+        "totalPaid": "Jami to‘langan",
+        "currentCompanyPv": "Hozirgi kompaniya aylanmasi",
+        "currentParticipants": "Joriy davrdagi ishtiroklar",
+        "runs": "O‘tkazilgan to‘lovlar",
+        "currentTitle": "Joriy davr (prognoz)",
+        "currentDescription": "{{period}}: joriy aylanma va statuslar bo‘yicha hisob, yakuniy — 8-sanada.",
+        "runTitle": "Davr {{period}}",
+        "runDescription": "{{date}} hisoblandi · kompaniya aylanmasi {{pv}} · to‘landi {{paid}} · oluvchilar {{recipients}}",
+        "payouts": "Hamkorlarga to‘lovlar"
       }
     }
   }

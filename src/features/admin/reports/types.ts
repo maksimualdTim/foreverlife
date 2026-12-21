@@ -9,6 +9,7 @@ export const STATISTICS_MONEY_COLUMNS = [
   'step',
   'invite',
   'cashback',
+  'pool',
   'packages',
   'upgrades',
   'turnover',
@@ -53,7 +54,7 @@ export type PackageOrdersResponse = {
   filters: { q?: string; package?: string };
 };
 
-export type BonusReportType = 'invite' | 'cashback' | 'step';
+export type BonusReportType = 'invite' | 'cashback' | 'step' | 'pool';
 
 export type BonusRow = {
   id: string;
@@ -132,3 +133,35 @@ export type TravelersResponse = {
 
 /** Ranks that give a trip (Bronze … Emerald). */
 export const TRAVEL_RANKS = [2, 3, 4, 5, 6, 7] as const;
+
+export type PoolTierRow = {
+  code: string;
+  name: string;
+  rank: number;
+  /** PV each of the three largest branches must reach. */
+  minimum: string;
+  rate: string;
+  fund: string;
+  participants: number;
+  share: string;
+};
+
+export type PoolBonusRun = {
+  run_at: string;
+  period: { starts_at: string; ends_at: string };
+  company_pv: string;
+  paid: string;
+  recipients: number;
+  tiers: PoolTierRow[];
+};
+
+/** GET /admin/reports/pool-bonuses */
+export type PoolBonusesResponse = {
+  current: {
+    period: { starts_at: string; ends_at: string };
+    company_pv: string;
+    tiers: PoolTierRow[];
+  };
+  runs: PoolBonusRun[];
+  total_paid: string;
+};

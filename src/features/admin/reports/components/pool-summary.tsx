@@ -1,0 +1,137 @@
+'use client';
+
+import { useTranslation } from 'react-i18next';
+
+import { formatOfficeNumber } from '@/i18n/number';
+import { useFormatters } from '@/lib/format';
+
+import { Panel, PanelHeader } from '../../components/panel';
+import { formatAdminDate } from '../../format';
+import type { PoolBonusesResponse, PoolTierRow } from '../types';
+import { SummaryTiles } from './report-parts';
+
+function periodLabel(period: { starts_at: string; ends_at: string }) {
+  return `${formatAdminDate(period.starts_at)} — ${formatAdminDate(
+    new Date(Date.parse(period.ends_at) - 1000).toISOString(),
+  )}`;
+}
+
+function TiersTable({ tiers }: { tiers: PoolTierRow[] }) {
+  const { t } = useTranslation();
+  const { units, points } = useFormatters();
+  const head = 'px-3 py-2 text-left text-[13px] font-medium text-muted';
+  const cell = 'px-3 py-2 tabular-nums';
+
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[640px] text-sm">
+        <thead className="border-b border-line">
+          <tr>
+            <th className={head}>{t('admin.reports.pool.tier')}</th>
+            <th className={head}>{t('admin.reports.pool.rule')}</th>
+            <th className={`${head} text-right`}>
+              {t('admin.reports.pool.rate')}
+            </th>
+            <th className={`${head} text-right`}>
+              {t('admin.reports.pool.fund')}
+            </th>
+            <th className={`${head} text-right`}>
+              {t('admin.reports.pool.participants')}
+            </th>
+            <th className={`${head} text-right`}>
+              {t('admin.reports.pool.share')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {tiers.map((tier) => (
+            <tr key={tier.code} className="border-b border-line last:border-0">
+              <td className={`${cell} font-bold text-ink`}>{tier.name}</td>
+              <td className={`${cell} text-muted`}>
+                {t('admin.reports.pool.ruleValue', {
+                  volume: points(tier.minimum),
+                })}
+              </td>
+              <td className={`${cell} text-right`}>
+                {tier.rate.replace(/\.?0+$/, '')}%
+              </td>
+              <td className={`${cell} text-right`}>{units(tier.fund)}</td>
+              <td className={`${cell} text-right`}>
+                {formatOfficeNumber(tier.participants)}
+              </td>
+              <td className={`${cell} text-right font-bold text-ink`}>
+                {tier.participants > 0 ? units(tier.share) : '—'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Pool bonus funds: the open period's projection and every past accrual on the 8th. */
+export default function PoolSummary({
+  current,
+  runs,
+  total_paid,
+}: PoolBonusesResponse) {
+  const { t } = useTranslation();
+  const { units, points } = useFormatters();
+  const expected = current.tiers.reduce(
+    (sum, tier) => sum + (tier.participants > 0 ? tier.participants : 0),
+    0,
+  );
+
+  return (
+    <>
+      <SummaryTiles
+        items={[
+          {
+            label: t('admin.reports.pool.totalPaid'),
+            value: units(total_paid),
+          },
+          {
+            label: t('admin.reports.pool.currentCompanyPv'),
+            value: points(current.company_pv),
+          },
+          {
+            label: t('admin.reports.pool.currentParticipants'),
+            value: formatOfficeNumber(expected),
+          },
+          {
+            label: t('admin.reports.pool.runs'),
+            value: formatOfficeNumber(runs.length),
+          },
+        ]}
+      />
+
+      <Panel as="section" padding="md" className="mt-5">
+        <PanelHeader
+          title={t('admin.reports.pool.currentTitle')}
+          description={t('admin.reports.pool.currentDescription', {
+            period: periodLabel(current.period),
+          })}
+        />
+        <TiersTable tiers={current.tiers} />
+      </Panel>
+
+      {runs.map((run) => (
+        <Panel key={run.run_at} as="section" padding="md" className="mt-5">
+          <PanelHeader
+            title={t('admin.reports.pool.runTitle', {
+              period: periodLabel(run.period),
+            })}
+            description={t('admin.reports.pool.runDescription', {
+              date: formatAdminDate(run.run_at),
+              pv: points(run.company_pv),
+              paid: units(run.paid),
+              recipients: formatOfficeNumber(run.recipients),
+            })}
+          />
+          <TiersTable tiers={run.tiers} />
+        </Panel>
+      ))}
+    </>
+  );
+}

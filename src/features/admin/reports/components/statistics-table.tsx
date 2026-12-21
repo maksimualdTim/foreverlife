@@ -81,6 +81,10 @@ export default function StatisticsTable({
             value: units(totals.cashback),
           },
           {
+            label: t('admin.reports.statistics.columns.pool'),
+            value: units(totals.pool),
+          },
+          {
             label: t('admin.reports.statistics.columns.packages'),
             value: units(totals.packages),
           },
@@ -107,7 +111,7 @@ export default function StatisticsTable({
           <Table.ScrollContainer>
             <Table.Content
               aria-label={t('admin.reports.statistics.list')}
-              className="min-w-[1500px] text-sm"
+              className="min-w-[1600px] text-sm"
             >
               <Table.Header>
                 <Table.Column className="w-12">

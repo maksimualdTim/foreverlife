@@ -11,6 +11,7 @@ import { type TreeViewMode } from '../types';
 import { AddPartnerModal } from './add-partner-modal';
 import { PartnerDetailsModal } from './partner-details-modal';
 import { TreeCanvasSkeleton, TreeLoading } from './tree-loading';
+import { TreeKindSwitch } from './tree-kind-switch';
 import { TreeMobileList } from './tree-mobile-list';
 import { TreeToolbar } from './tree-tool-bar';
 
@@ -68,7 +69,10 @@ export function BinaryTree({ currentUserPublicId }: BinaryTreeProps) {
 
   return (
     <section className="flex min-h-0 flex-1 flex-col">
-      <PageTitle subtitle={t('office.tree.description')}>
+      <PageTitle
+        subtitle={t('office.tree.description')}
+        actions={<TreeKindSwitch active="binary" />}
+      >
         {t('office.tree.title')}
       </PageTitle>
 

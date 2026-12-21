@@ -3,7 +3,8 @@
     "bonuses": {
       "cashback": "Cashback",
       "invite": "Invite Bonus",
-      "step": "Step Bonus"
+      "step": "Step Bonus",
+      "pool": "Pool Bonus"
     },
     "payouts": {
       "title": "Ожидаемые выплаты",
