@@ -9,7 +9,7 @@ export type ProductTranslation = {
 };
 export type RegionValues = {
   price: string;
-  pv: number | string;
+  pv: string;
   stock: number | string;
 };
 export type ProductData = {

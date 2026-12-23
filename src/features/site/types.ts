@@ -22,7 +22,7 @@ export function isVideo(item: GalleryItem): item is VideoMedia {
 
 export type Crumb = { label: string; url: string };
 
-export type RegionOffer = { price: string; pv: number; stock: number };
+export type RegionOffer = { price: string; pv: string; stock: number };
 
 export type SiteProduct = {
   slug: string;

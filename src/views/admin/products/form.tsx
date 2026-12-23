@@ -57,8 +57,8 @@ export default function ProductFormPage({
       uz: emptyTranslation(),
     },
     regions: {
-      uz: { price: '0.00', pv: 0, stock: 0, ...product?.regions.uz },
-      kk: { price: '0.00', pv: 0, stock: 0, ...product?.regions.kk },
+      uz: { price: '0.00', pv: '0.00', stock: 0, ...product?.regions.uz },
+      kk: { price: '0.00', pv: '0.00', stock: 0, ...product?.regions.kk },
     },
     gallery: product?.gallery.map((image) => image.src) ?? [],
     images: [] as File[],
@@ -438,8 +438,8 @@ export default function ProductFormPage({
                     <input
                       type="number"
                       min="0"
-                      max={field === 'price' ? '999999999999.99' : '2147483647'}
-                      step={field === 'price' ? '0.01' : '1'}
+                      max={field === 'stock' ? '2147483647' : '999999999999.99'}
+                      step={field === 'stock' ? '1' : '0.01'}
                       required
                       value={form.data.regions[region][field]}
                       onChange={(event) =>
