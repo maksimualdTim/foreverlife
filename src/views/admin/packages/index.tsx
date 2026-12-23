@@ -20,6 +20,7 @@ import {
 } from '@/features/admin/components/panel';
 import { ProductPicker } from '@/features/commerce/product-picker';
 import type { Package, UpgradeRule } from '@/features/commerce/types';
+import { AdminComboBox } from '@/features/shop/components/admin-combo-box';
 import {
   adminInputClass as inputClass,
   FormErrors,
@@ -199,16 +200,6 @@ function RuleEditor({
   rule?: UpgradeRule;
 }) {
   const { t } = useTranslation();
-  const [sourcePackage, setSourcePackage] = useState(
-    String(rule?.source_variant.package_id ?? ''),
-  );
-  const [targetPackage, setTargetPackage] = useState(
-    String(rule?.target_variant.package_id ?? ''),
-  );
-  const [sourceQuery, setSourceQuery] = useState('');
-  const [targetQuery, setTargetQuery] = useState('');
-  const [sourceVariantQuery, setSourceVariantQuery] = useState('');
-  const [targetVariantQuery, setTargetVariantQuery] = useState('');
   const router = useRouter();
   const form = useApiForm({
     source_variant_id: String(rule?.source_variant_id ?? ''),
@@ -222,8 +213,9 @@ function RuleEditor({
         product,
       })) ?? [],
   });
-  const source = packages.find((pkg) => String(pkg.id) === sourcePackage);
-  const target = packages.find((pkg) => String(pkg.id) === targetPackage);
+  // An upgrade always goes from PRO (B) to ELITE (C), so only the variant is chosen.
+  const source = packages.find((pkg) => pkg.program === 'B');
+  const target = packages.find((pkg) => pkg.program === 'C');
   const price =
     moneyToMinorUnits(target?.prices[form.data.market] ?? '0') -
     moneyToMinorUnits(source?.prices[form.data.market] ?? '0');
@@ -247,105 +239,24 @@ function RuleEditor({
         else void form.post('admin/package-upgrade-rules', options);
       }}
     >
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {(['source', 'target'] as const).map((side) => {
-          const selected = side === 'source' ? sourcePackage : targetPackage;
-          const selectedPackage = side === 'source' ? source : target;
-          const query = side === 'source' ? sourceQuery : targetQuery;
-          const variantQuery =
-            side === 'source' ? sourceVariantQuery : targetVariantQuery;
+          const pkg = side === 'source' ? source : target;
+
           return (
-            <fieldset
+            <AdminComboBox
               key={side}
-              className="rounded-card border border-line bg-white p-4"
-            >
-              <legend className="px-2 text-sm font-semibold">
-                {t(`commerce.${side}`)}
-              </legend>
-              <label className="text-sm text-muted">
-                {t('commerce.search')}
-                <input
-                  className={inputClass}
-                  value={query}
-                  onChange={(event) =>
-                    side === 'source'
-                      ? setSourceQuery(event.target.value)
-                      : setTargetQuery(event.target.value)
-                  }
-                />
-              </label>
-              <label className="mt-3 block text-sm">
-                {t('commerce.packages')}
-                <select
-                  className={inputClass}
-                  required
-                  value={selected}
-                  onChange={(event) => {
-                    if (side === 'source') setSourcePackage(event.target.value);
-                    else setTargetPackage(event.target.value);
-                    form.setData(`${side}_variant_id`, '');
-                  }}
-                >
-                  <option value="">{t('commerce.choose')}</option>
-                  {packages
-                    .filter(
-                      (pkg) =>
-                        pkg.program === (side === 'source' ? 'B' : 'C') &&
-                        (String(pkg.id) === selected ||
-                          pkg.name
-                            .toLocaleLowerCase()
-                            .includes(query.toLocaleLowerCase())),
-                    )
-                    .map((pkg) => (
-                      <option key={pkg.id} value={pkg.id}>
-                        {pkg.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-              <label className="mt-3 block text-sm">
-                {t('commerce.search')} · {t('commerce.variant')}
-                <input
-                  type="search"
-                  className={inputClass}
-                  value={variantQuery}
-                  disabled={!selectedPackage}
-                  onChange={(event) =>
-                    side === 'source'
-                      ? setSourceVariantQuery(event.target.value)
-                      : setTargetVariantQuery(event.target.value)
-                  }
-                />
-              </label>
-              <label className="mt-3 block text-sm">
-                {t('commerce.variant')}
-                <select
-                  className={inputClass}
-                  required
-                  disabled={!selectedPackage}
-                  value={form.data[`${side}_variant_id`]}
-                  onChange={(event) =>
-                    form.setData(`${side}_variant_id`, event.target.value)
-                  }
-                >
-                  <option value="">{t('commerce.choose')}</option>
-                  {selectedPackage?.variants
-                    .filter(
-                      (variant) =>
-                        String(variant.id) ===
-                          form.data[`${side}_variant_id`] ||
-                        variant.name
-                          .toLocaleLowerCase()
-                          .includes(variantQuery.toLocaleLowerCase()),
-                    )
-                    .map((variant) => (
-                      <option key={variant.id} value={variant.id}>
-                        {variant.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-            </fieldset>
+              label={[t(`commerce.${side}`), pkg?.name]
+                .filter(Boolean)
+                .join(' · ')}
+              options={(pkg?.variants ?? []).map((variant) => ({
+                id: String(variant.id),
+                label: variant.name,
+                hint: variant.is_active ? undefined : t('commerce.inactive'),
+              }))}
+              value={form.data[`${side}_variant_id`]}
+              onChange={(value) => form.setData(`${side}_variant_id`, value)}
+            />
           );
         })}
       </div>

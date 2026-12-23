@@ -5,9 +5,12 @@ import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/components/ui/cn';
 
+/** The control itself, for fields that place it under the label on their own. */
+export const adminControlClass =
+  'block min-h-13 w-full rounded-control border border-(--field-border) bg-white px-4 py-3 text-[17px] text-ink outline-none transition-[border-color,box-shadow] duration-150 hover:border-(--field-border-hover) focus:border-primary focus:ring-4 focus:ring-primary/15 aria-invalid:border-red-600 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted';
+
 /** Text inputs and selects of the catalogue admin forms. */
-export const adminInputClass =
-  'mt-2 block min-h-13 w-full rounded-control border border-(--field-border) bg-white px-4 py-3 text-[17px] text-ink outline-none transition-[border-color,box-shadow] duration-150 hover:border-(--field-border-hover) focus:border-primary focus:ring-4 focus:ring-primary/15 aria-invalid:border-red-600 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted';
+export const adminInputClass = `mt-2 ${adminControlClass}`;
 
 export function AdminField({
   label,
