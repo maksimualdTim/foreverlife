@@ -2,21 +2,42 @@ import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/components/ui/badge';
 import { useFormatters } from '@/lib/format';
+import { programName } from '@/lib/program-name';
 
+import { formatAdminDate } from '../../format';
 import { marketCode, rankCode } from '../labels';
 import type { AdminUser } from '../types';
 
-export function AccessBadge({ user }: { user: AdminUser }) {
+export function BlockedBadge() {
   const { t } = useTranslation();
 
-  return user.isBanned ? (
+  return (
     <Badge tone="danger" size="sm">
       {t('admin.users.blocked')}
     </Badge>
-  ) : (
-    <Badge tone="success" size="sm">
-      {t('admin.users.active')}
-    </Badge>
+  );
+}
+
+/** Whether the partner is active, with the package in effect and its last day below. */
+export function ProgramValue({ user }: { user: AdminUser }) {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Badge tone={user.isActive ? 'success' : 'muted'} size="sm">
+        {t(user.isActive ? 'admin.users.active' : 'admin.users.inactive')}
+      </Badge>
+      {user.program && (
+        <span className="mt-0.5 block text-[13px] leading-5 whitespace-nowrap text-muted tabular-nums">
+          <span className="font-bold text-ink">
+            {programName(user.program)}
+          </span>{' '}
+          {t('admin.users.programUntil', {
+            date: formatAdminDate(user.programExpiresAt),
+          })}
+        </span>
+      )}
+    </>
   );
 }
 

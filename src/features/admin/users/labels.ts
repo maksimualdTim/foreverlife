@@ -1,4 +1,4 @@
-import type { AdminUserSort, UserRankValue } from './types';
+import type { AdminUserSort, UserProgram, UserRankValue } from './types';
 
 /** PartnerRank values (App\Enums\PartnerRank) → translation codes. */
 export const RANK_CODES: Record<UserRankValue, string> = {
@@ -34,7 +34,10 @@ export const SORT_KEYS: AdminUserSort[] = [
   'right_volume',
   'left_volume_without_upgrade',
   'right_volume_without_upgrade',
+  'program_expires_at',
 ];
+
+export const PROGRAMS: UserProgram[] = ['A', 'B', 'C'];
 
 export function rankCode(value: number | null | undefined): string {
   if (value === null || value === undefined) {

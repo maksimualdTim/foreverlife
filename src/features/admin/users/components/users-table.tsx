@@ -9,18 +9,21 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
 import { EmptyState } from '@/components/ui/empty-state';
-import { SelectField } from '@/features/auth/components/form-field';
+import { SelectField, TextField } from '@/features/auth/components/form-field';
+import { programName } from '@/lib/program-name';
 
 import { Panel } from '../../components/panel';
 
-import { RANK_CODES, RANK_VALUES, SORT_KEYS } from '../labels';
+import { PROGRAMS, RANK_CODES, RANK_VALUES, SORT_KEYS } from '../labels';
 import type {
+  ActivityFilter,
   AdminUser,
   AdminUserSort,
   BanFilter,
   Market,
   Pagination,
   SortDirection,
+  UserProgram,
   UserRankValue,
   UsersFilters,
 } from '../types';
@@ -42,10 +45,50 @@ type NavigateParams = {
   rank?: UserRankValue | null;
   ban?: Exclude<BanFilter, 'all'> | null;
   market?: Market | null;
+  activity?: ActivityFilter | null;
+  program?: UserProgram | null;
+  expires_from?: string | null;
+  expires_to?: string | null;
   sort?: AdminUserSort | null;
   direction?: SortDirection;
   page?: number;
 };
+
+/** A date filter that applies only complete dates, so a year can be typed digit by digit. */
+function DateFilter({
+  label,
+  value,
+  onApply,
+}: {
+  label: string;
+  value: string | null;
+  onApply: (value: string | null) => void;
+}) {
+  const [applied, setApplied] = useState(value);
+  const [draft, setDraft] = useState(value ?? '');
+
+  if (applied !== value) {
+    setApplied(value);
+    setDraft(value ?? '');
+  }
+
+  return (
+    <TextField
+      type="date"
+      label={label}
+      value={draft}
+      onChange={(event) => {
+        const next = event.target.value;
+
+        setDraft(next);
+
+        if (next === '' || next >= '2000') {
+          onApply(next || null);
+        }
+      }}
+    />
+  );
+}
 
 /** Users list: filters, desktop table / mobile cards, pages and modals. */
 export default function UsersTable({ users, filters }: Props) {
@@ -77,6 +120,18 @@ export default function UsersTable({ users, filters }: Props) {
       rank: changes.rank !== undefined ? changes.rank : filters.rank,
       ban: changes.ban !== undefined ? changes.ban : filters.ban,
       market: changes.market !== undefined ? changes.market : filters.market,
+      activity:
+        changes.activity !== undefined ? changes.activity : filters.activity,
+      program:
+        changes.program !== undefined ? changes.program : filters.program,
+      expires_from:
+        changes.expires_from !== undefined
+          ? changes.expires_from
+          : filters.expires_from,
+      expires_to:
+        changes.expires_to !== undefined
+          ? changes.expires_to
+          : filters.expires_to,
       sort: changes.sort !== undefined ? changes.sort : filters.sort,
       direction: changes.direction ?? filters.direction,
       page: changes.page ?? 1,
@@ -98,6 +153,22 @@ export default function UsersTable({ users, filters }: Props) {
 
     if (next.market) {
       params.market = next.market;
+    }
+
+    if (next.activity) {
+      params.activity = next.activity;
+    }
+
+    if (next.program) {
+      params.program = next.program;
+    }
+
+    if (next.expires_from) {
+      params.expires_from = next.expires_from;
+    }
+
+    if (next.expires_to) {
+      params.expires_to = next.expires_to;
     }
 
     if (next.sort) {
@@ -134,6 +205,10 @@ export default function UsersTable({ users, filters }: Props) {
     filters.rank,
     filters.ban,
     filters.market,
+    filters.activity,
+    filters.program,
+    filters.expires_from,
+    filters.expires_to,
     filters.sort,
   ].filter((value) => value !== null).length;
   const hasFilters = Boolean(filters.search) || activeSelects > 0;
@@ -279,6 +354,69 @@ export default function UsersTable({ users, filters }: Props) {
                 )),
               )}
             </SelectField>
+
+            <SelectField
+              label={t('admin.users.activityFilter')}
+              value={filters.activity ?? ''}
+              onChange={(event) =>
+                navigate({
+                  activity:
+                    event.target.value === ''
+                      ? null
+                      : (event.target.value as ActivityFilter),
+                })
+              }
+            >
+              <option value="">{t('admin.users.banAll')}</option>
+              <option value="active">{t('admin.users.onlyActive')}</option>
+              <option value="inactive">{t('admin.users.onlyInactive')}</option>
+            </SelectField>
+
+            <SelectField
+              label={t('admin.users.program')}
+              value={filters.program ?? ''}
+              onChange={(event) =>
+                navigate({
+                  program:
+                    event.target.value === ''
+                      ? null
+                      : (event.target.value as UserProgram),
+                })
+              }
+            >
+              <option value="">{t('admin.users.allPrograms')}</option>
+              {PROGRAMS.map((program) => (
+                <option key={program} value={program}>
+                  {programName(program)}
+                </option>
+              ))}
+            </SelectField>
+
+            {/* A date past the other end replaces the range instead of asking the API for an impossible one. */}
+            <DateFilter
+              label={t('admin.users.expiresFrom')}
+              value={filters.expires_from}
+              onApply={(from) =>
+                navigate({
+                  expires_from: from,
+                  ...(from && filters.expires_to && from > filters.expires_to
+                    ? { expires_to: null }
+                    : {}),
+                })
+              }
+            />
+            <DateFilter
+              label={t('admin.users.expiresTo')}
+              value={filters.expires_to}
+              onApply={(to) =>
+                navigate({
+                  expires_to: to,
+                  ...(to && filters.expires_from && to < filters.expires_from
+                    ? { expires_from: null }
+                    : {}),
+                })
+              }
+            />
           </div>
         </div>
 

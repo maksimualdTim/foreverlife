@@ -146,21 +146,26 @@ export type PoolTierRow = {
   share: string;
 };
 
+/** Funds of one network; accruals made before the networks were split have no market. */
+export type PoolMarket = {
+  market: 'UZ' | 'KZ' | null;
+  company_pv: string;
+  tiers: PoolTierRow[];
+};
+
 export type PoolBonusRun = {
   run_at: string;
   period: { starts_at: string; ends_at: string };
-  company_pv: string;
   paid: string;
   recipients: number;
-  tiers: PoolTierRow[];
+  markets: PoolMarket[];
 };
 
 /** GET /admin/reports/pool-bonuses */
 export type PoolBonusesResponse = {
   current: {
     period: { starts_at: string; ends_at: string };
-    company_pv: string;
-    tiers: PoolTierRow[];
+    markets: PoolMarket[];
   };
   runs: PoolBonusRun[];
   total_paid: string;

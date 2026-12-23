@@ -32,10 +32,20 @@ export type AdminUser = {
   leftVolumeWithoutUpgrade: string;
   rightVolumeWithoutUpgrade: string;
 
+  /** Has a running package right now. */
+  isActive: boolean;
+  /** The package in effect: A (Start), B (Pro) or C (Elite). */
+  program: UserProgram | null;
+  programExpiresAt: string | null;
+
   isBanned: boolean;
 
   registeredAt: string;
 };
+
+export type UserProgram = 'A' | 'B' | 'C';
+
+export type ActivityFilter = 'active' | 'inactive';
 
 export type BanFilter = 'all' | 'banned' | 'not_banned';
 
@@ -45,7 +55,8 @@ export type AdminUserSort =
   | 'left_volume'
   | 'right_volume'
   | 'left_volume_without_upgrade'
-  | 'right_volume_without_upgrade';
+  | 'right_volume_without_upgrade'
+  | 'program_expires_at';
 
 export type SortDirection = 'asc' | 'desc';
 
@@ -57,6 +68,14 @@ export type UsersFilters = {
   ban: 'banned' | 'not_banned' | null;
 
   market: Market | null;
+
+  activity: ActivityFilter | null;
+
+  program: UserProgram | null;
+
+  /** Office dates (YYYY-MM-DD), both inclusive. */
+  expires_from: string | null;
+  expires_to: string | null;
 
   sort: AdminUserSort | null;
 

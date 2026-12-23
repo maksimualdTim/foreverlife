@@ -7,7 +7,7 @@ import { useFormatters } from '@/lib/format';
 
 import { Panel, PanelHeader } from '../../components/panel';
 import { formatAdminDate } from '../../format';
-import type { PoolBonusesResponse, PoolTierRow } from '../types';
+import type { PoolBonusesResponse, PoolMarket, PoolTierRow } from '../types';
 import { SummaryTiles } from './report-parts';
 
 function periodLabel(period: { starts_at: string; ends_at: string }) {
@@ -70,6 +70,30 @@ function TiersTable({ tiers }: { tiers: PoolTierRow[] }) {
   );
 }
 
+/** One table of funds per country, each under its own turnover. */
+function MarketFunds({ markets }: { markets: PoolMarket[] }) {
+  const { t } = useTranslation();
+  const { points } = useFormatters();
+
+  return (
+    <div className="grid gap-5">
+      {markets.map(({ market, company_pv, tiers }) => (
+        <section key={market ?? 'all'}>
+          <h3 className="mb-1 font-bold text-ink">
+            {t('admin.reports.pool.marketTitle', {
+              market: market
+                ? t(`admin.markets.${market}`)
+                : t('admin.reports.pool.bothMarkets'),
+              pv: points(company_pv),
+            })}
+          </h3>
+          <TiersTable tiers={tiers} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /** Pool bonus funds: the open period's projection and every past accrual on the 8th. */
 export default function PoolSummary({
   current,
@@ -77,11 +101,10 @@ export default function PoolSummary({
   total_paid,
 }: PoolBonusesResponse) {
   const { t } = useTranslation();
-  const { units, points } = useFormatters();
-  const expected = current.tiers.reduce(
-    (sum, tier) => sum + (tier.participants > 0 ? tier.participants : 0),
-    0,
-  );
+  const { units } = useFormatters();
+  const expected = current.markets
+    .flatMap(({ tiers }) => tiers)
+    .reduce((sum, tier) => sum + tier.participants, 0);
 
   return (
     <>
@@ -90,10 +113,6 @@ export default function PoolSummary({
           {
             label: t('admin.reports.pool.totalPaid'),
             value: units(total_paid),
-          },
-          {
-            label: t('admin.reports.pool.currentCompanyPv'),
-            value: points(current.company_pv),
           },
           {
             label: t('admin.reports.pool.currentParticipants'),
@@ -113,7 +132,7 @@ export default function PoolSummary({
             period: periodLabel(current.period),
           })}
         />
-        <TiersTable tiers={current.tiers} />
+        <MarketFunds markets={current.markets} />
       </Panel>
 
       {runs.map((run) => (
@@ -124,12 +143,11 @@ export default function PoolSummary({
             })}
             description={t('admin.reports.pool.runDescription', {
               date: formatAdminDate(run.run_at),
-              pv: points(run.company_pv),
               paid: units(run.paid),
               recipients: formatOfficeNumber(run.recipients),
             })}
           />
-          <TiersTable tiers={run.tiers} />
+          <MarketFunds markets={run.markets} />
         </Panel>
       ))}
     </>

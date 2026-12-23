@@ -46,6 +46,8 @@ export type UpgradeRule = {
   target_variant_id: number;
   market: string;
   is_active: boolean;
+  /** Also offered to partners who bought Pro in the legacy system. */
+  allows_legacy: boolean;
   products: Product[];
   source_variant: Variant;
   target_variant: Variant;

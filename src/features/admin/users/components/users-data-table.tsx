@@ -11,9 +11,10 @@ import type { AdminUser, AdminUserSort, UsersFilters } from '../types';
 
 import UserActions from './user-actions';
 import {
-  AccessBadge,
   BalanceValue,
+  BlockedBadge,
   MarketLabel,
+  ProgramValue,
   RankBadge,
   VolumeValue,
 } from './user-cells';
@@ -112,12 +113,18 @@ export function UsersDataTable({
   return (
     <div className="hidden overflow-hidden rounded-card border border-line bg-white xl:block">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[980px] border-collapse text-sm">
+        <table className="w-full min-w-[1080px] border-collapse text-sm">
           <caption className="sr-only">{t('admin.users.list')}</caption>
           <thead className="border-b border-line bg-canvas text-[13px]">
             <tr>
               <Header className="pl-5">{t('admin.users.columns.user')}</Header>
               <Header>{t('admin.users.columns.status')}</Header>
+              <SortHeader
+                label={t('admin.users.columns.program')}
+                sort="program_expires_at"
+                filters={filters}
+                onSort={onSort}
+              />
               <SortHeader
                 label={t('admin.users.columns.balance')}
                 sort="balance"
@@ -176,7 +183,7 @@ export function UsersDataTable({
                 <td className="px-3 py-3">
                   <span className="flex flex-wrap gap-1">
                     <RankBadge user={user} />
-                    {user.isBanned && <AccessBadge user={user} />}
+                    {user.isBanned && <BlockedBadge />}
                   </span>
                   <span className="mt-0.5 block text-[13px] whitespace-nowrap text-muted">
                     {t(`admin.roles.${user.role}`)}
@@ -184,6 +191,9 @@ export function UsersDataTable({
                   <span className="block text-[13px] whitespace-nowrap text-muted tabular-nums">
                     {formatAdminDate(user.registeredAt)}
                   </span>
+                </td>
+                <td className="px-3 py-3">
+                  <ProgramValue user={user} />
                 </td>
                 <td className="px-3 py-3">
                   <BalanceValue user={user} />

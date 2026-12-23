@@ -176,6 +176,8 @@ export default function Packages({ packages, rules }: Props) {
                     {t(
                       rule.is_active ? 'commerce.active' : 'commerce.inactive',
                     )}
+                    {rule.allows_legacy &&
+                      ` · ${t('commerce.programsAdmin.legacyRule')}`}
                   </span>
                 </span>
                 <span className="font-bold text-primary">
@@ -206,6 +208,7 @@ function RuleEditor({
     target_variant_id: String(rule?.target_variant_id ?? ''),
     market: rule?.market ?? 'UZ',
     is_active: rule?.is_active ?? true,
+    allows_legacy: rule?.allows_legacy ?? false,
     products:
       rule?.products.map((product) => ({
         product_id: String(product.id),
@@ -283,6 +286,22 @@ function RuleEditor({
           {t('commerce.active')}
         </label>
       </div>
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="mt-0.5"
+          checked={form.data.allows_legacy}
+          onChange={(event) =>
+            form.setData('allows_legacy', event.target.checked)
+          }
+        />
+        <span>
+          {t('commerce.programsAdmin.allowsLegacy')}
+          <span className="mt-0.5 block text-muted">
+            {t('commerce.programsAdmin.allowsLegacyHint')}
+          </span>
+        </span>
+      </label>
       <h3 className="font-semibold">{t('commerce.additionalProducts')}</h3>
       <ProductPicker
         value={form.data.products}

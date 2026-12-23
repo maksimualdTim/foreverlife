@@ -161,7 +161,7 @@
       "ban": "Bloklash",
       "banAll": "Hammasi",
       "banned": "Bloklanganlar",
-      "notBanned": "Faollar",
+      "notBanned": "Bloklanmaganlar",
       "sort": "Saralash",
       "sortDefault": "Avval yangilari",
       "sortBy": {
@@ -170,7 +170,8 @@
         "left_volume": "Chap hajm",
         "right_volume": "O‘ng hajm",
         "left_volume_without_upgrade": "Chap, apgreydsiz",
-        "right_volume_without_upgrade": "O‘ng, apgreydsiz"
+        "right_volume_without_upgrade": "O‘ng, apgreydsiz",
+        "program_expires_at": "Paket tugashi"
       },
       "direction": "Tartib",
       "desc": "Kamayish bo‘yicha",
@@ -187,7 +188,8 @@
         "right": "O‘ng",
         "access": "Kirish",
         "registered": "Ro‘yxatdan o‘tgan",
-        "actions": "Amallar"
+        "actions": "Amallar",
+        "program": "Faollik va paket"
       },
       "sortColumn": "Saralash: {{column}}",
       "gift": "Sovg‘a: {{amount}}",
@@ -224,7 +226,16 @@
         "unbanText": "Blokdan chiqarilgandan so‘ng foydalanuvchi yana shaxsiy kabinetga kira oladi.",
         "banned": "Foydalanuvchi bloklandi",
         "unbanned": "Foydalanuvchi blokdan chiqarildi"
-      }
+      },
+      "inactive": "Faol emas",
+      "activityFilter": "Faollik",
+      "onlyActive": "Faollar",
+      "onlyInactive": "Faol emaslar",
+      "program": "Paket",
+      "allPrograms": "Barcha paketlar",
+      "programUntil": "{{date}} gacha",
+      "expiresFrom": "Tugashi, dan",
+      "expiresTo": "Tugashi, gacha"
     },
     "gifts": {
       "title": "Sovg‘alar",
@@ -492,7 +503,7 @@
         "pool": {
           "name": "Pool bonus",
           "title": "Pool bonus",
-          "description": "8–7 davr uchun kompaniya aylanmasidan foiz, chiziqli daraxtda uchta kuchli tarmog‘i bor hamkorlar o‘rtasida bo‘linadi."
+          "description": "8–7 davr uchun har bir mamlakat aylanmasidan foiz, chiziqli daraxtda uchta kuchli tarmog‘i bor hamkorlar o‘rtasida bo‘linadi."
         }
       },
       "months": {
@@ -518,14 +529,15 @@
         "share": "Har biriga ulush",
         "ruleValue": "3 ta tarmoq, har biri {{volume}} dan",
         "totalPaid": "Jami to‘langan",
-        "currentCompanyPv": "Hozirgi kompaniya aylanmasi",
         "currentParticipants": "Joriy davrdagi ishtiroklar",
         "runs": "O‘tkazilgan to‘lovlar",
         "currentTitle": "Joriy davr (prognoz)",
         "currentDescription": "{{period}}: joriy aylanma va statuslar bo‘yicha hisob, yakuniy — 8-sanada.",
         "runTitle": "Davr {{period}}",
-        "runDescription": "{{date}} hisoblandi · kompaniya aylanmasi {{pv}} · to‘landi {{paid}} · oluvchilar {{recipients}}",
-        "payouts": "Hamkorlarga to‘lovlar"
+        "runDescription": "{{date}} hisoblandi · to‘landi {{paid}} · oluvchilar {{recipients}}",
+        "payouts": "Hamkorlarga to‘lovlar",
+        "marketTitle": "{{market}} · aylanma {{pv}}",
+        "bothMarkets": "O‘zbekiston va Qozog‘iston"
       }
     }
   }

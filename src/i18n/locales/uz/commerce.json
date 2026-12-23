@@ -97,7 +97,7 @@
     "right": "O‘ng tarmoq",
     "matched": "Mos hajm",
     "expected": "Kutilayotgan bonuslar",
-    "expectedRule": "Kutilayotgan bonuslar. Binar va taklif bonusi har oyning 1, 8, 16 va 24-kunlari, sovg‘a bonusi (keshbek) esa 8-kuni hisoblanadi.",
+    "expectedRule": "Kutilayotgan bonuslar. Binar va taklif bonusi har oyning 1, 8, 16 va 24-kunlari, sovg‘a bonusi (keshbek) esa 8-kuni hisoblanadi. Bonuslarni faqat hisoblash kunida faol bo‘lgan hamkor oladi: faol bo‘lmagan hamkorning binar uchun yig‘ilgan hajmi kuyadi.",
     "cashback": "Keshbek",
     "invite": "Taklif bonusi",
     "binary": "Binar",
@@ -161,7 +161,10 @@
       "inactiveHint": "Faol bo‘lmagan dastur do‘konda ko‘rsatilmaydi.",
       "points": "Ballar",
       "pricesHint": "Narxlar shartli birlikda; do‘konda ichki kurs bo‘yicha davlat valyutasida ko‘rsatiladi.",
-      "saved": "Dastur saqlandi."
+      "saved": "Dastur saqlandi.",
+      "legacyRule": "eski PRO uchun ochiq",
+      "allowsLegacy": "Eski tizimda PRO olgan hamkorlar uchun ochiq",
+      "allowsLegacyHint": "Hamkor ELITE’ga oddiy o‘tishni ko‘radi, eski tizim haqida belgi bo‘lmaydi. Qo‘shimcha to‘lov va ballar shu qoidadagidek."
     },
     "legacyOrder": "Eski tizimdagi buyurtma: yangi kabinetda u uchun ballar va faollik hisoblanmaydi."
   }

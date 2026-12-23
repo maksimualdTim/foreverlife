@@ -212,7 +212,7 @@
       "qualified": "Ishtirok etadi",
       "statusRequired": "Status kerak",
       "branchesProgress": "Tarmoqlar: {{done}} / {{count}}",
-      "poolHint": "Tarmoq aylanmasiga faqat faol hamkorlar kiradi. Hamkor faol bo‘lmasa ham, uning faol jamoasi aylanmasi tarmoqqa qo‘shiladi. Pool — davr uchun kompaniya aylanmasidan foiz, daraja ishtirokchilari o‘rtasida teng bo‘linadi."
+      "poolHint": "Tarmoq aylanmasiga faqat faol hamkorlar kiradi. Hamkor faol bo‘lmasa ham, uning faol jamoasi aylanmasi tarmoqqa qo‘shiladi. Pool — davr uchun mamlakatingizdagi faol hamkorlar aylanmasidan foiz. Uni 8-sanada faol bo‘lgan hamkorlar oladi, daraja ishtirokchilari o‘rtasida teng bo‘linadi."
     }
   }
 }

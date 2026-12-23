@@ -10,9 +10,10 @@ import type { AdminUser } from '../types';
 
 import UserActions from './user-actions';
 import {
-  AccessBadge,
   BalanceValue,
+  BlockedBadge,
   MarketLabel,
+  ProgramValue,
   RankBadge,
   VolumeValue,
 } from './user-cells';
@@ -51,7 +52,7 @@ export function UserCard({
             ID {user.id} · <MarketLabel user={user} />
           </p>
         </div>
-        <AccessBadge user={user} />
+        {user.isBanned && <BlockedBadge />}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -62,6 +63,11 @@ export function UserCard({
       </div>
 
       <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-4 text-[15px]">
+        <div className="col-span-2">
+          <Figure label={t('admin.users.columns.program')}>
+            <ProgramValue user={user} />
+          </Figure>
+        </div>
         <Figure label={t('admin.users.columns.balance')}>
           <BalanceValue user={user} />
         </Figure>
