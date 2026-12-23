@@ -61,7 +61,7 @@ function BonusTitle({ row, type }: { row: BonusRow; type: BonusReportType }) {
   );
 }
 
-/** Invite (hamkor), cashback and step bonuses: legacy rows and monthly payouts. */
+/** Hamkor (stored as invite), cashback and step bonuses: legacy rows and monthly payouts. */
 export default function BonusesTable({
   type,
   bonuses,

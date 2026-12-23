@@ -1,3 +1,4 @@
+/** Stored package letters: A — Start, B — Pro, C — Elite. */
 const PROGRAM_NAMES: Record<string, string> = {
   A: 'START',
   B: 'PRO',

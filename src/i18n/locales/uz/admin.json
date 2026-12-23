@@ -51,7 +51,7 @@
         "reportRanks": "Foydalanuvchi statusi",
         "reportPackages": "Sotib olingan paketlar",
         "reportUpgrades": "Yangilangan paketlar",
-        "reportInvite": "Invite bonus",
+        "reportInvite": "Hamkor bonus",
         "reportCashback": "Cashback bonus",
         "reportStep": "Step bonus",
         "reportPool": "Pool bonus"
@@ -303,7 +303,7 @@
       },
       "credited": "Davr uchun hisoblandi",
       "cashback": "Cashback",
-      "invite": "Invite Bonus",
+      "invite": "Hamkor Bonus",
       "binary": "Step Bonus",
       "recipients": "Oluvchilar: {{count}}",
       "activity": "Hamkorlar faolligi",
@@ -419,7 +419,7 @@
           "islambek": "Islombek",
           "shohida": "Shohida",
           "step": "Step bonus",
-          "invite": "Invite bonus",
+          "invite": "Hamkor bonus",
           "cashback": "Cashback bonus",
           "packages": "Sotib olingan paketlar",
           "upgrades": "Yangilangan paketlar",
@@ -486,9 +486,9 @@
         "from": "{{name}} dan",
         "period": "Davr {{from}} — {{to}}",
         "invite": {
-          "name": "Invite bonus",
-          "title": "Invite bonus",
-          "description": "Taklif qilingan hamkorlar uchun bonus (avvalgi Hamkor bonus)."
+          "name": "Hamkor bonus",
+          "title": "Hamkor bonus",
+          "description": "Taklif qilingan hamkorlar uchun bonus."
         },
         "cashback": {
           "name": "Cashback bonus",

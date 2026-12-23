@@ -51,7 +51,7 @@
         "reportRanks": "Пайдаланушы мәртебесі",
         "reportPackages": "Сатып алынған пакеттер",
         "reportUpgrades": "Жаңартылған пакеттер",
-        "reportInvite": "Invite бонус",
+        "reportInvite": "Hamkor бонус",
         "reportCashback": "Cashback бонус",
         "reportStep": "Step бонус",
         "reportPool": "Pool бонус"
@@ -303,7 +303,7 @@
       },
       "credited": "Кезең үшін есептелді",
       "cashback": "Cashback",
-      "invite": "Invite Bonus",
+      "invite": "Hamkor Bonus",
       "binary": "Step Bonus",
       "recipients": "Алушылар: {{count}}",
       "activity": "Серіктестер белсенділігі",
@@ -419,7 +419,7 @@
           "islambek": "Исламбек",
           "shohida": "Шохида",
           "step": "Step бонус",
-          "invite": "Invite бонус",
+          "invite": "Hamkor бонус",
           "cashback": "Cashback бонус",
           "packages": "Сатып алынған пакеттер",
           "upgrades": "Жаңартылған пакеттер",
@@ -486,9 +486,9 @@
         "from": "{{name}} арқылы",
         "period": "Кезең {{from}} — {{to}}",
         "invite": {
-          "name": "Invite бонус",
-          "title": "Invite бонус",
-          "description": "Шақырылған серіктестер үшін бонус (бұрынғы Hamkor бонус)."
+          "name": "Hamkor бонус",
+          "title": "Hamkor бонус",
+          "description": "Шақырылған серіктестер үшін бонус."
         },
         "cashback": {
           "name": "Cashback бонус",
