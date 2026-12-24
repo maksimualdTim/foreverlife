@@ -10,6 +10,7 @@ import type {
   ProductCardData,
   ProductDetailsData,
   ProgramData,
+  PurchaseTerms,
   VariantCardData,
   VariantDetailsData,
 } from '@/features/shop/types';
@@ -281,7 +282,7 @@ type VariantPage = {
   variant: VariantDetailsData;
   canPurchase: boolean;
   region: { code: 'UZ' | 'KZ' };
-};
+} & PurchaseTerms;
 
 export const variantPage = cache(
   async (locale: Locale, code: string, variant: string) => {

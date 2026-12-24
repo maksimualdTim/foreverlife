@@ -77,6 +77,27 @@ export type VariantDetailsData = VariantCardData & {
   available: boolean;
 };
 
+/** What buying a package does to the partner's running one; the text comes from the server. */
+export type PackageNotice = {
+  type: 'extension' | 'downgrade';
+  message: string;
+};
+
+/** How the partner's running package changes the purchase of a set. */
+export type PurchaseTerms = {
+  /** On a running PRO an ELITE set is sold only as an upgrade. */
+  upgradeOnly: boolean;
+  upgrade: {
+    source: string;
+    unitsTotal: string;
+    localTotal: string;
+    points: string;
+    expiresAt: string;
+    contents: Array<{ name: string; quantity: number; image: string | null }>;
+  } | null;
+  notice: PackageNotice | null;
+};
+
 export type CategoryTileData = {
   slug: string;
   name: string;
@@ -98,6 +119,7 @@ export type QuoteLine = {
   quantity: number;
   available: boolean;
   error: string | null;
+  notice: PackageNotice | null;
   unitPrice: string | null;
   lineTotal: string | null;
   unitsTotal: string | null;

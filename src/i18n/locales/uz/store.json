@@ -32,6 +32,10 @@
       "paying": "Qo‘shilmoqda…",
       "unavailable": "Hozircha bu to‘plam mintaqangizda mavjud emas.",
       "upgrade": "PRO dasturidamisiz? ELITE’ga o‘ting",
+      "upgradePay": "{{name}}’ga o‘tish",
+      "upgradeCost": "Qo‘shimcha to‘lov",
+      "upgradeNote": "Sizda PRO amal qilmoqda, shuning uchun faqat farqni to‘laysiz: {{amount}}, +{{points}}. Muddat PRO xarid qilingan kundan hisoblanadi, faollik {{date}} gacha.",
+      "upgradeUnavailable": "Sizda PRO amal qilmoqda, shuning uchun ELITE faqat paketni yangilash sifatida mavjud. Bu to‘plam uchun hozircha yangilash yo‘q: boshqa to‘plamni tanlang yoki menejerga murojaat qiling.",
       "pieces": "{{count}} dona"
     },
     "categories": {

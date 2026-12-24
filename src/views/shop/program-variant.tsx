@@ -8,40 +8,74 @@ import { Seo } from '@/components/seo';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { BackLink, SectionTitle } from '@/components/ui/typography';
+import { PackageNotice } from '@/features/shop/components/package-notice';
 import { LocalPrice } from '@/features/shop/components/product-card';
 import { RegionSelect } from '@/features/shop/components/region-select';
 import { ShopImg } from '@/features/shop/components/shop-image';
 import type {
   ProgramData,
   PublicShopPageProps,
+  PurchaseTerms,
+  ShopImage,
   VariantDetailsData,
 } from '@/features/shop/types';
 import { useAddToCart, useMonths } from '@/features/shop/use-shop';
+import { officeDateParts } from '@/i18n/date';
 import { useFormatters } from '@/lib/format';
 
-type Props = PublicShopPageProps & {
-  program: ProgramData;
-  variant: VariantDetailsData;
-  canPurchase: boolean;
-};
+type Props = PublicShopPageProps &
+  PurchaseTerms & {
+    program: ProgramData;
+    variant: VariantDetailsData;
+    canPurchase: boolean;
+  };
 
-/** A ready-made set: fixed contents, cost in the visitor's currency, «Оплатить». */
+/**
+ * A ready-made set: fixed contents, cost in the visitor's currency, «Оплатить».
+ * A partner on a running PRO sees an ELITE set as an upgrade: the difference in
+ * price and the additional products; the server puts the upgrade in the cart.
+ */
 export default function ProgramVariant({
   program,
   variant,
   canPurchase,
+  upgradeOnly,
+  upgrade,
+  notice,
   seo,
   locale,
 }: Props) {
   const { t } = useTranslation();
-  const { points } = useFormatters();
+  const { points, units } = useFormatters();
   const months = useMonths();
   const { add, pending, error } = useAddToCart();
   const blocked = !canPurchase
     ? t('store.staffOnly')
-    : !variant.available || variant.price === null
-      ? t('store.programs.unavailable')
-      : null;
+    : upgradeOnly
+      ? upgrade === null
+        ? t('store.programs.upgradeUnavailable')
+        : null
+      : !variant.available || variant.price === null
+        ? t('store.programs.unavailable')
+        : null;
+  const contents: Array<{
+    key: string | number;
+    name: string;
+    quantity: number;
+    image: ShopImage | null;
+    url: string | null;
+  }> = upgrade
+    ? upgrade.contents.map((item, index) => ({
+        ...item,
+        key: index,
+        image:
+          item.image === null
+            ? null
+            : { src: item.image, srcset: null, width: null, height: null },
+        url: null,
+      }))
+    : variant.contents.map((item) => ({ ...item, key: item.id }));
+  const expires = upgrade && officeDateParts(new Date(upgrade.expiresAt));
 
   return (
     <>
@@ -90,21 +124,29 @@ export default function ProgramVariant({
 
           <section aria-labelledby="composition-title">
             <SectionTitle id="composition-title" className="mb-3">
-              {t('store.programs.composition')}
+              {upgrade
+                ? t('store.upgrades.additional')
+                : t('store.programs.composition')}
             </SectionTitle>
             <Card padding="none">
               <ul className="divide-y divide-line px-3 sm:px-4">
-                {variant.contents.map((item) => (
-                  <li key={item.id} className="flex items-center gap-4 py-3">
+                {contents.map((item) => (
+                  <li key={item.key} className="flex items-center gap-4 py-3">
                     <span className="size-14 shrink-0 overflow-hidden rounded-xl bg-lavender-soft sm:size-16">
                       <ShopImg image={item.image} alt="" sizes="64px" />
                     </span>
-                    <Link
-                      href={item.url}
-                      className="min-w-0 flex-1 text-[17px] font-bold text-ink hover:text-primary"
-                    >
-                      {item.name}
-                    </Link>
+                    {item.url === null ? (
+                      <span className="min-w-0 flex-1 text-[17px] font-bold text-ink">
+                        {item.name}
+                      </span>
+                    ) : (
+                      <Link
+                        href={item.url}
+                        className="min-w-0 flex-1 text-[17px] font-bold text-ink hover:text-primary"
+                      >
+                        {item.name}
+                      </Link>
+                    )}
                     <span className="shrink-0 text-[15px] text-muted tabular-nums">
                       {t('store.programs.pieces', { count: item.quantity })}
                     </span>
@@ -128,13 +170,26 @@ export default function ProgramVariant({
             className="flex flex-wrap items-center justify-between gap-3"
           >
             <h2 className="text-lg font-bold text-ink sm:text-xl">
-              {t('store.programs.cost')}
+              {upgrade
+                ? t('store.programs.upgradeCost')
+                : t('store.programs.cost')}
             </h2>
             <LocalPrice
-              value={variant.price}
+              value={upgrade ? upgrade.localTotal : variant.price}
               className="text-2xl font-extrabold text-primary-deep sm:text-[1.75rem]"
             />
+            {upgrade && expires && (
+              <p className="w-full text-[15px] text-muted">
+                {t('store.programs.upgradeNote', {
+                  amount: units(upgrade.unitsTotal),
+                  points: points(upgrade.points),
+                  date: `${expires.day}.${expires.month}.${expires.year}`,
+                })}
+              </p>
+            )}
           </Card>
+
+          <PackageNotice notice={notice} />
 
           <Button
             size="lg"
@@ -147,7 +202,11 @@ export default function ProgramVariant({
               )
             }
           >
-            {pending ? t('store.programs.paying') : t('store.programs.pay')}
+            {pending
+              ? t('store.programs.paying')
+              : upgrade
+                ? t('store.programs.upgradePay', { name: program.label })
+                : t('store.programs.pay')}
           </Button>
           {blocked !== null && (
             <p className="text-center text-[15px] text-muted">{blocked}</p>

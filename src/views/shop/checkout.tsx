@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/components/ui/cn';
 import { RadioCard } from '@/components/ui/radio-card';
 import { BackLink, PageTitle, SectionTitle } from '@/components/ui/typography';
+import { PackageNotice } from '@/features/shop/components/package-notice';
 import type { Quote, ShopPageProps } from '@/features/shop/types';
 import { useMonths, useShopUrls } from '@/features/shop/use-shop';
 import { api } from '@/lib/api/client';
@@ -136,6 +137,11 @@ export default function Checkout({
 
   const payButton = (className?: string) => (
     <>
+      {/* Paid from the gift balance, a package activates nothing. */}
+      {form.data.wallet === 'regular_balance' &&
+        quote.lines.map((line) => (
+          <PackageNotice key={line.id} notice={line.notice} className="mb-3" />
+        ))}
       <Button
         type="submit"
         size="lg"

@@ -12,6 +12,7 @@ import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { StatList, StatRow } from '@/components/ui/stat-list';
 import { BackLink, PageTitle } from '@/components/ui/typography';
+import { PackageNotice } from '@/features/shop/components/package-notice';
 import { QuantityStepper } from '@/features/shop/components/quantity-stepper';
 import type { Quote, QuoteLine, ShopPageProps } from '@/features/shop/types';
 import { useMonths, useShopUrls } from '@/features/shop/use-shop';
@@ -95,6 +96,7 @@ function CartLine({
               .join(', ')}
           </p>
         )}
+        <PackageNotice notice={line.notice} className="mt-3" />
         {!line.available && line.error && (
           <p role="alert" className="mt-2 text-[15px] font-medium text-red-700">
             {line.error}

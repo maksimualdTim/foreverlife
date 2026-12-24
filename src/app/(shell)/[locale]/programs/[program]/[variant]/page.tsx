@@ -40,6 +40,9 @@ export default async function Page(props: Props) {
       program={data.program}
       variant={data.variant}
       canPurchase={data.canPurchase}
+      upgradeOnly={data.upgradeOnly}
+      upgrade={data.upgrade}
+      notice={data.notice}
       seo={seo}
       locale={locale}
     />
