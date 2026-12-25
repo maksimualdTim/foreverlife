@@ -28,7 +28,6 @@ import {
   Trophy,
   UserPlus,
   Users,
-  Wallet,
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
@@ -72,14 +71,6 @@ const gifts: AdminNavItem = {
   labelKey: 'gifts',
   href: '/office/admin/gifts',
   icon: Gift,
-};
-
-const finance: AdminNavItem = {
-  id: 'finance',
-  labelKey: 'finance',
-  href: '/office/admin/finance',
-  icon: Wallet,
-  soon: true,
 };
 
 /** Reports restored from the legacy dashboard (/admin/reports/*, /admin/ranks). */
@@ -272,7 +263,7 @@ export function adminNavigation(
     {
       id: 'management',
       labelKey: 'management',
-      items: [home, users, gifts, finance],
+      items: [home, users, gifts],
     },
     { id: 'reports', labelKey: 'reports', items: reportItems },
     { id: 'shop', labelKey: 'shop', items: shopItems },

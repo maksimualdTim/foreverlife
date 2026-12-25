@@ -95,15 +95,14 @@ export function CabinetSidebar({
   }
 
   const [payouts, balance, shop, tree] = shellTabs(locale);
-  const [miti, status, verification, orders, withdrawals, partners, settings] =
-    officeLinks;
+  const [miti, status, orders, partners, settings] = officeLinks;
 
   const items: Array<{ item: ShellLinkItem; active: boolean }> = [
     { item: payouts, active: payouts.isActive(pathname) },
     { item: balance, active: balance.isActive(pathname) },
     { item: shop, active: shop.isActive(pathname) },
     { item: tree, active: tree.isActive(pathname) },
-    ...[miti, status, partners, orders, verification, withdrawals].map((item) => ({
+    ...[miti, status, partners, orders].map((item) => ({
       item,
       active: pathname.startsWith(item.href),
     })),

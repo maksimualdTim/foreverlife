@@ -42,9 +42,7 @@
     "office": {
       "miti": "Обучение MITI",
       "status": "Мой статус",
-      "verification": "Верификация",
       "orders": "История заказов",
-      "withdrawals": "Заявки на вывод",
       "partners": "Личные партнёры"
     },
     "regions": {

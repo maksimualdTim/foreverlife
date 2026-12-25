@@ -42,9 +42,7 @@
     "office": {
       "miti": "MITI ta’limi",
       "status": "Mening statusim",
-      "verification": "Verifikatsiya",
       "orders": "Buyurtmalar tarixi",
-      "withdrawals": "Pul yechish arizalari",
       "partners": "Shaxsiy hamkorlar"
     },
     "regions": {
