@@ -70,7 +70,7 @@ function TiersTable({ tiers }: { tiers: PoolTierRow[] }) {
   );
 }
 
-/** One table of funds per country, each under its own turnover. */
+/** The funds under their turnover: one table for both countries together, or one per country in accruals that kept them apart. */
 function MarketFunds({ markets }: { markets: PoolMarket[] }) {
   const { t } = useTranslation();
   const { points } = useFormatters();

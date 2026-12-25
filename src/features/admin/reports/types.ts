@@ -146,7 +146,7 @@ export type PoolTierRow = {
   share: string;
 };
 
-/** Funds of one network; accruals made before the networks were split have no market. */
+/** Pool funds; without a market they cover both networks. */
 export type PoolMarket = {
   market: 'UZ' | 'KZ' | null;
   company_pv: string;
