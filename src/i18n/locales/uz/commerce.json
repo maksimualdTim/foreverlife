@@ -97,7 +97,7 @@
     "right": "O‘ng tarmoq",
     "matched": "Mos hajm",
     "expected": "Kutilayotgan bonuslar",
-    "expectedRule": "Kutilayotgan bonuslar. Binar va Hamkor bonus har oyning 1, 8, 16 va 24-kunlari, sovg‘a bonusi (keshbek) esa 8-kuni hisoblanadi. Bonuslarni faqat hisoblash kunida faol bo‘lgan hamkor oladi: faol bo‘lmagan hamkorning binar uchun yig‘ilgan hajmi kuyadi.",
+    "expectedRule": "Kutilayotgan bonuslar. Binar va Hamkor bonus har oyning 1, 8, 16 va 24-kunlari, sovg‘a bonusi (keshbek) va Pool bonus esa 8-kuni hisoblanadi. Bonuslarni faqat hisoblash kunida faol bo‘lgan hamkor oladi: faol bo‘lmagan hamkorning binar uchun yig‘ilgan hajmi kuyadi.",
     "cashback": "Keshbek",
     "invite": "Hamkor bonus",
     "binary": "Binar",

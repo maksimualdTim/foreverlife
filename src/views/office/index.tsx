@@ -31,6 +31,7 @@ type Bonuses = {
   cashback: string;
   invite: string;
   binary: string;
+  pool: string;
   /** Actual payouts of a settled period, or the projection. */
   source: 'payouts' | 'projection';
 };
@@ -172,7 +173,7 @@ function PartnerPayouts({
             >
               {t('cabinet.payouts.bonusList')}
             </h2>
-            <StatList>
+            <StatList className="lg:mb-5">
               <StatRow
                 label={t('cabinet.bonuses.cashback')}
                 value={units(bonuses.cashback)}
@@ -184,6 +185,10 @@ function PartnerPayouts({
               <StatRow
                 label={t('cabinet.bonuses.step')}
                 value={units(bonuses.binary)}
+              />
+              <StatRow
+                label={t('cabinet.bonuses.pool')}
+                value={units(bonuses.pool)}
               />
             </StatList>
             <p className="mt-5 border-t border-line pt-4 text-sm leading-6 text-muted lg:mt-auto">
